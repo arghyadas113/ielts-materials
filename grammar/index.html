@@ -3,7 +3,7 @@
 <head>
 <script>
 (function(){
-  var BUILD = "49494cdbcfa8", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/grammar/";
+  var BUILD = "bb79dd5e7acb", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/grammar/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
@@ -171814,7 +171814,7 @@ A's
 <section class="sheet checker" id="checker" aria-labelledby="ck-h">
   <h2 id="ck-h">Grammar Checker</h2>
   <p class="sub">Write a sentence or a paragraph and check it instantly</p>
-  <p style="max-width:78ch;margin:0">Type or paste your text. The checker runs entirely in your browser, with no AI and no internet needed. It looks for the most common IELTS learner errors (<span id="ck-rules">over 400</span> rules and spellings): agreement, articles, tenses, verb forms, prepositions, plurals, word choice, punctuation, capitals and spelling. Every word is also checked against a spelling dictionary of about 170,000 words (British and American spellings), and misspelt words get the closest suggestions. A meaning check also tells you whether every sentence is complete (subject + main verb) and flags things that do not make sense, such as a missing subject, a half sentence, impossible word order, “drink rice” or “Yesterday I will”. Each error is marked, explained and linked to the chapter that teaches the rule, and you also get style tips for a Band 7+ version. It cannot catch every possible mistake, so always reread your work.</p>
+  <p style="max-width:78ch;margin:0">Type or paste your text. The checker runs entirely in your browser, with no AI and no internet needed. It looks for the most common IELTS learner errors (<span id="ck-rules">over 400</span> rules and spellings): agreement, articles, tenses, verb forms, prepositions, plurals, word choice, punctuation, capitals and spelling. Every word is also checked against a spelling dictionary of about 170,000 words (British and American spellings), and misspelt words get the closest suggestions. A meaning check also tells you whether every sentence is complete (subject + main verb) and flags things that do not make sense, such as a missing subject, a half sentence, impossible word order, “The cow is flying”, “drink rice” or “Yesterday I will”. Each error is marked, explained and linked to the chapter that teaches the rule, and you also get style tips for a Band 7+ version. It cannot catch every possible mistake, so always reread your work.</p>
   <div class="ck-in">
     <label class="sr" for="ck-text">Your text</label>
     <textarea id="ck-text" maxlength="3000" placeholder="e.g. Nowadays many people is using smartphone for study, it help them to learn more faster." spellcheck="false"></textarea>
@@ -174237,6 +174237,8 @@ function run(){
 
 
 
+
+
 /* grammar checker: a rule-based engine that runs entirely in the browser */
 const GC = (() => {
   const W = s => s.trim().split(/\s+/);
@@ -174569,16 +174571,16 @@ const GC = (() => {
       const lead = sent.match(/^\s*/)[0].length;
       // 1. missing subject: "Is very important…", "Are many people…"
       const f = toks[0].w, s2 = toks[1].w;
-      if (!q && /^(is|was)$/.test(f) && /^(very|so|really|quite|too|extremely|important|necessary|essential|possible|impossible|difficult|easy|hard|true|clear|obvious|good|bad|better|best|a|an|common|crucial|vital|beneficial|harmful|dangerous|useful|interesting|boring)$/.test(s2)) { add(toks[0].s, toks[0].e, "It " + f, `This sentence has no subject. English needs one: "It ${f} ${s2}…".`, 1, true, "Missing subject"); continue; }
-      if (!q && /^(are|were)$/.test(f) && /^(many|several|some|few|lots|numerous|various|two|three|four|five|a)$/.test(s2)) { add(toks[0].s, toks[0].e, "There " + f, `This sentence has no subject. Use "There ${f} …" to say that something exists.`, 1, true, "Missing subject"); continue; }
-      if (!q && f === "is" && s2 === "a" && toks[2] && toks[2].w === "lot") { add(toks[0].s, toks[0].e, "There is", `Use "There is a lot of…" to say that something exists.`, 1, true, "Missing subject"); continue; }
+      if (!q && /^(is|was)$/.test(f) && /^(very|so|really|quite|too|extremely|important|necessary|essential|possible|impossible|difficult|easy|hard|true|clear|obvious|good|bad|better|best|a|an|common|crucial|vital|beneficial|harmful|dangerous|useful|interesting|boring)$/.test(s2)) { add(toks[0].s, toks[0].e, "It " + f, `This sentence has no subject. English needs one: "It ${f} ${s2}…".`, 27, true, "Missing subject"); continue; }
+      if (!q && /^(are|were)$/.test(f) && /^(many|several|some|few|lots|numerous|various|two|three|four|five|a)$/.test(s2)) { add(toks[0].s, toks[0].e, "There " + f, `This sentence has no subject. Use "There ${f} …" to say that something exists.`, 27, true, "Missing subject"); continue; }
+      if (!q && f === "is" && s2 === "a" && toks[2] && toks[2].w === "lot") { add(toks[0].s, toks[0].e, "There is", `Use "There is a lot of…" to say that something exists.`, 27, true, "Missing subject"); continue; }
       // 2. no main verb (fragment)
       let finite = 0, ing = null;
       toks.forEach((k, i) => { if (canBeFinite(k.w, i ? toks[i - 1].w : null)) finite++; if (!ing && /ing$/.test(k.w) && /g/.test(tagOf(k.w))) ing = k; });
       const sentEnd = base + lead + sent.trim().replace(/[.!?]+$/, "").length;
       const excl = /^(what an?|how)\b/i.test(sent.trim()) && /!\s*$/.test(sent);
       if (!finite && !q && !excl && !/:/.test(sent)) {
-        if (ing) add(ing.s, ing.e, "am/is/are " + ing.raw, `This sentence has no main verb. An -ing word cannot be the verb on its own: use "is/are ${ing.raw}" or the present simple.`, 15, false, "Incomplete sentence");
+        if (ing) add(ing.s, ing.e, "am/is/are " + ing.raw, `This sentence has no main verb. An -ing word cannot be the verb on its own: use "is/are ${ing.raw}" or the present simple.`, 12, false, "Incomplete sentence");
         else add(toks[0].s, toks[0].e, "add a verb", `This is not a full sentence: it has no main verb, so it does not make complete sense. Add a verb such as "is", "are", "has" or "can", e.g. "Technology is very important for students."`, 1, false, "Incomplete sentence");
         continue;
       }
@@ -174603,7 +174605,7 @@ const GC = (() => {
       if (tm && wm) add(base + wm.index, base + wm.index + wm[0].length, "past tense", `"${tm[0]}" is in the past, but "${wm[0]}" talks about the future. The time and the tense contradict each other; use the past simple (e.g. "went", "was").`, 12, false, "Tense");
       const fm = sent.match(FUT_T);
       if (fm) { const pv = toks.find((k, i) => (PAST_BASE[k.w] || (/ed$/.test(k.w) && /d/.test(tagOf(k.w)) && i && SUBJW.has(toks[i - 1].w))) && !/^(had|did|was|were)$/.test(k.w) || /^(was|were)$/.test(k.w) && !/\b(going to|supposed to)\b/i.test(sent));
-        if (pv && !/\b(will|shall|going to|would|could|might|should|if)\b/i.test(sent)) add(pv.s, pv.e, "will + verb", `"${fm[0]}" is in the future, but "${pv.raw}" is past tense. Use "will" or "am/is/are going to" for the future.`, 13, false, "Tense"); }
+        if (pv && !/\b(will|shall|going to|would|could|might|should|if)\b/i.test(sent)) add(pv.s, pv.e, "will + verb", `"${fm[0]}" is in the future, but "${pv.raw}" is past tense. Use "will" or "am/is/are going to" for the future.`, 12, false, "Tense"); }
     }
     // 7. things that cannot do actions
     const a7 = new RegExp(`\\b(?:the|a|an|my|your|his|her|our|their|this|that)\\s+(?:[a-z]+\\s+)?(${INANIM})s?\\s+(?:can |will |could |is |are |was |were |does |did |do |always |often |never )?(?:not )?(${ANIM_VERB})\\b`, "gi");
@@ -174626,6 +174628,89 @@ const GC = (() => {
     g(new RegExp(`\\b(she)\\s+(?:is|was|became|is not|isn't)\\s+(?:a|an|my|the|her|our|their|very|good|kind|young|handsome|famous)?\\s*(?:[a-z]+\\s)?(${MASC})\\b`, "gi"), m => `Meaning problem: "she" is female, but "${m[2]}" is a male word. Use "he" or a female word.`);
     return out;
   }
+  /* subject–verb agreement for "det (+adj) + noun + verb" and things that cannot do an action */
+  const IRR_PL = WS("people children men women police cattle teeth feet mice geese");
+  const AMBIG_N = WS("sheep fish deer species series aircraft means data media news physics mathematics maths economics politics athletics measles crossroads headquarters");
+  const NO_SUBJ_BEFORE = WS("of in on at for with from by about into over under between through during before after without within among against across behind and or than that which who whom like as to");
+  const ADJ0 = WS("big good bad new old young hot cold nice great little long short high low fine huge tiny clever lazy busy happy sad poor rich");
+  const VERB_BE = WS("is are was were has have");
+  const SG_DET = WS("a an this each every"), PL_DET = WS("these those many several few both");
+  function nounNumber(w) {
+    if (AMBIG_N.has(w) || !POS) return null;
+    if (IRR_PL.has(w)) return "pl";
+    const t = POS.get(w) || "";
+    if (/s$/.test(w) && !/(ss|us|is)$/.test(w)) {
+      for (const st of [w.slice(0, -1), w.slice(0, -2), w.slice(0, -3) + "y", w.slice(0, -3) + "f", w.slice(0, -3) + "fe"]) if (st.length > 1 && /n/.test(POS.get(st) || "")) return "pl";
+    }
+    return /n/.test(t) ? "sg" : null;
+  }
+  const BE_FIX = { sg: { are: "is", were: "was", have: "has", do: "does", "don't": "doesn't", "aren't": "isn't", "weren't": "wasn't", "haven't": "hasn't" }, pl: { is: "are", was: "were", has: "have", does: "do", "doesn't": "don't", "isn't": "aren't", "wasn't": "weren't", "hasn't": "haven't" } };
+  const THIRD_TO_BASE = {}; Object.keys(BASE).forEach(b => { THIRD_TO_BASE[BASE[b]] = b; });
+  const NOFLY = "cows?|dogs?|cats?|horses?|elephants?|pigs?|goats?|sheep|lions?|tigers?|buffalo(?:es)?|monkeys?|rabbits?|cattle|camels?|donkeys?|bears?|fish|fishes|snakes?|frogs?|mice|mouse|rats?|deer|zebras?|giraffes?|tables?|chairs?|houses?|stones?|rocks?|trees?|buildings?|walls?|mountains?";
+  const ANIMALS = "cows?|dogs?|cats?|horses?|elephants?|pigs?|goats?|sheep|lions?|tigers?|buffalo(?:es)?|monkeys?|rabbits?|cattle|camels?|donkeys?|bears?|fish|snakes?|frogs?|mice|mouse|rats?|birds?|ducks?|hens?|chickens?|cocks?|crows?";
+  function agreePass(text) {
+    const out = [];
+    const tr = /[A-Za-z][A-Za-z'’-]*/g; let t; const toks = [];
+    while ((t = tr.exec(text))) toks.push({ w: t[0].toLowerCase().replace(/’/g, "'"), raw: t[0], s: t.index, e: t.index + t[0].length });
+    const gapOk = (a, b) => !/[.,;:!?()"“”]/.test(text.slice(a.e, b.s));
+    for (let i = 0; i < toks.length; i++) {
+      const d = toks[i].w;
+      if (d === "the" && toks[i + 1] && /^(young|old|rich|poor|elderly|unemployed|homeless|disabled|wealthy|sick|injured|dead|blind|deaf)$/.test(toks[i + 1].w) && toks[i + 2] && VERB_BE.has(toks[i + 2].w)) continue;
+      if (!(d === "the" || SG_DET.has(d) || PL_DET.has(d) || /^(my|your|his|her|its|our|their)$/.test(d))) continue;
+      const prev = toks[i - 1];
+      if (prev && gapOk(prev, toks[i]) && NO_SUBJ_BEFORE.has(prev.w)) continue;
+      const VERBY = w => !!(BE_FIX.sg[w] || BE_FIX.pl[w] || BASE[w] || THIRD_TO_BASE[w]);
+      let j = i + 1;
+      const NPW = w => !VERBY(w) && !CLOSED.has(w) && !AUXW.has(w) && (/[an]/.test((POS && POS.get(w)) || "") || ADJ0.has(w) || !(POS && POS.get(w)) && /(ful|ous|ive|al|able|ible|ic|less|ish|ary)$/.test(w));
+      while (j < toks.length && j - i <= 3 && NPW(toks[j].w) && gapOk(toks[j - 1], toks[j])) j++;
+      if (j === i + 1 || j >= toks.length || !gapOk(toks[j - 1], toks[j])) continue;
+      const n = toks[j - 1];
+      // skip a short prepositional phrase after the head noun: "The book on the table are…"
+      if (!VERBY(toks[j].w) && /^(on|in|at|with|for|from|near|under|of|behind|beside|inside|outside)$/.test(toks[j].w) && !/^(number|lot|lots|majority|most|half|part|percentage|proportion|rest|kind|kinds|type|types|sort|series|couple|group|range|variety|one|none|all|some|each|amount|bunch|pair|set|total|plenty|minority)$/.test(n.w)) {
+        let k = j + 1; if (k < toks.length && (DETW.has(toks[k].w) || toks[k].w === "the")) k++;
+        const k0 = k; while (k < toks.length && k - k0 < 3 && NPW(toks[k].w)) k++;
+        if (k > k0 && k < toks.length && VERBY(toks[k].w) && !/[,;:]/.test(text.slice(toks[j].s, toks[k].s))) j = k; else continue;
+      }
+      if (!VERBY(toks[j].w)) continue;
+      const v = toks[j];
+      const sEnd = text.slice(v.e).search(/[.!?]/), clause = text.slice(v.e, sEnd < 0 ? undefined : v.e + sEnd + 1), qn = /\?$/.test(clause.trim());
+      const after = toks[j + 1], afterGap = after ? text.slice(v.e, after.s) : ".";
+      if (after && SUBJW.has(after.w) && !/[,;]/.test(afterGap)) continue;              // inversion: "do they", "are you"
+      if (v.w === "were" && /\bif\b/i.test(text.slice(Math.max(0, toks[i].s - 40), toks[i].s))) continue;
+      if (/^[A-Z]/.test(n.raw) && !/^[A-Z][a-z]/.test(toks[i].raw)) continue;
+      let num = nounNumber(n.w); if (!num) continue;
+      const detNum = SG_DET.has(d) ? "sg" : PL_DET.has(d) ? "pl" : null;
+      if (detNum && detNum !== num) {
+        let to = null;
+        if (detNum === "sg") { for (const st of [n.w.slice(0, -1), n.w.slice(0, -2), n.w.slice(0, -3) + "y"]) if (/n/.test(POS.get(st) || "")) { to = st; break; } }
+        else if (!UNCOUNT.has(n.w)) { for (const pl of [n.w + "s", n.w + "es", n.w.replace(/y$/, "ies")]) if (pl !== n.w && DICT && DICT.has(pl) && nounNumber(pl) === "pl") { to = pl; break; } }
+        if (!to) continue;
+        out.push({ start: n.s, end: n.e, original: n.raw, correction: cap(n.raw, to), type: "Singular/plural", explanation: detNum === "sg" ? `"${toks[i].raw}" is used with a singular noun: "${toks[i].raw} ${to}".` : `"${toks[i].raw}" is used with a plural noun: "${toks[i].raw} ${to}".`, chapter: 4, sure: true });
+        num = detNum;
+      }
+      const COLL = /^(government|team|family|class|staff|committee|audience|crew|company|public|jury|band|group|majority|council|army|club|board|management|police)$/.test(n.w);
+      const vw = v.w, fx = BE_FIX[num][vw];
+      if (COLL) continue;
+      if (fx && COLL && num === "sg") { out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, fx), type: "Subject–verb agreement", explanation: `"${n.raw}" is a group noun. In British English a plural verb is possible when you mean the members, but "${fx}" (singular) is the safer choice in IELTS writing.`, chapter: 13, sure: false }); continue; }
+      if (fx) { out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, fx), type: "Subject–verb agreement", explanation: num === "sg" ? `"${n.raw}" is singular (one), so the verb must be singular: "${fx}", not "${v.raw}".` : `"${n.raw}" is plural (more than one), so the verb must be plural: "${fx}", not "${v.raw}".`, chapter: 13, sure: true }); continue; }
+      const nounish = /n/.test((POS && POS.get(vw)) || "") && (!after || /[,;:.!?]/.test(afterGap) || PREPW.has(after.w) || after.w === "to");
+      if ((qn || nounish) && !fx) continue;
+      if (num === "sg" && BASE[vw] && !(POS && /n/.test(POS.get(vw) || "") && !/v/.test(POS.get(vw) || ""))) {
+        const nx = toks[j + 2]; if (nx && /^(to)$/.test(nx.w) && vw === "need") {}
+        out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, BASE[vw]), type: "Subject–verb agreement", explanation: `"${n.raw}" is singular, so a present-simple verb needs -s: "${BASE[vw]}".`, chapter: 13, sure: true });
+      } else if (num === "pl" && THIRD_TO_BASE[vw]) {
+        out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, THIRD_TO_BASE[vw]), type: "Subject–verb agreement", explanation: `"${n.raw}" is plural, so the verb takes no -s: "${THIRD_TO_BASE[vw]}".`, chapter: 13, sure: true });
+      }
+    }
+    let m;
+    const fly = new RegExp(`\\b(?:the|a|an|my|your|his|her|our|their|this|that|these|those|some|many|two|three)\\s+(?:[a-z]+\\s+)?(${NOFLY})\\s+(?:is |are |was |were |can |could |will |do |does |did |)(?:not |n't )?(?:also |always |often |sometimes )?(fly|flies|flew|flown|flying)\\b(?!\\s+(?:to|from|in a|by|on a|with)\\b)`, "gi");
+    while ((m = fly.exec(text))) { const i = m.index + m[0].length - m[2].length; if (/\bnot\b|n't/i.test(m[0])) continue; out.push({ start: i, end: i + m[2].length, original: m[2], correction: "a real action", type: "Meaning", explanation: `Meaning problem: a ${m[1].toLowerCase().replace(/s$/, "")} cannot fly, so this sentence does not make sense in real life. Use an action it can really do (e.g. "The cow is eating grass.") or a subject that can fly (a bird, a plane).`, chapter: 1, sure: false }); }
+    const hum = new RegExp(`\\b(?:the|a|an|my|your|his|her|our|their|this|that|these|those)\\s+(?:[a-z]+\\s+)?(${ANIMALS})\\s+(?:is |are |was |were |can |could |will |does |did |do )?(?:also |always |often )?(speak|speaks|spoke|speaking|write|writes|wrote|writing|read|reads|reading|drive|drives|drove|driving|cook|cooks|cooked|cooking|study|studies|studied|studying|type|types|typing|vote|votes|voted)\\b`, "gi");
+    while ((m = hum.exec(text))) { const i = m.index + m[0].length - m[2].length; out.push({ start: i, end: i + m[2].length, original: m[2], correction: "a real action", type: "Meaning", explanation: `Meaning problem: a ${m[1].toLowerCase().replace(/s$/, "")} cannot "${m[2].toLowerCase()}" like a person, so the sentence does not make sense (unless it is a story or a joke).`, chapter: 1, sure: false }); }
+    const fishwalk = /\b(?:the|a|my|this|these)\s+(fish|fishes)\s+(?:is |are |was |were |can )?(walk|walks|walked|walking|run|runs|ran|running|climb|climbs|climbing)\b/gi;
+    while ((m = fishwalk.exec(text))) { const i = m.index + m[0].length - m[2].length; out.push({ start: i, end: i + m[2].length, original: m[2], correction: "swim", type: "Meaning", explanation: `Meaning problem: fish cannot ${m[2].toLowerCase().replace(/s$|ed$|ing$/, "")}; they swim.`, chapter: 1, sure: false }); }
+    return out;
+  }
   function check(text) {
     const found = [];
     R.forEach(r => {
@@ -174643,6 +174728,7 @@ const GC = (() => {
     });
     spellPass(text).forEach(f => found.push(f));
     meaningPass(text).forEach(f => found.push(f));
+    agreePass(text).forEach(f => found.push(f));
     found.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
     const issues = [];
     [true, false].forEach(pass => found.forEach(f => { if (f.sure === pass && !issues.some(i => i.sure === pass && f.start < i.end && f.end > i.start)) issues.push(f); }));
@@ -174740,7 +174826,7 @@ function runCheck(scroll) {
     r.notes.forEach(n => { const li = el("li"); li.append(el("span", "n", n)); li.lastChild.style.color = "var(--ink)"; ol.append(li); });
     b4.append(ol); ck.out.append(b4);
   }
-  ck.out.append(el("p", "ck-note", "Rule-based checker with a spelling dictionary and a meaning check: it tests whether every sentence is complete and spots common nonsense patterns (a thing that eats, \u201cdrink rice\u201d, \u201cYesterday I will\u201d), but it cannot judge whether your ideas are true or logical, so always reread your work."));
+  ck.out.append(el("p", "ck-note", "Rule-based checker with a spelling dictionary and a meaning check: it tests whether every sentence is complete and spots common nonsense patterns (a thing that eats, a cow that flies, \u201cdrink rice\u201d, \u201cYesterday I will\u201d), but it cannot judge whether your ideas are true or logical, so always reread your work."));
   if (scroll) ck.out.scrollIntoView({ block: "nearest" });
 }
 ck.text.addEventListener("input", () => { updCount(); store.set("gram-ck-last", ck.text.value); clearTimeout(ckTimer); if (ck.live.checked) ckTimer = setTimeout(() => runCheck(false), 500); });
