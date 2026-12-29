@@ -3,7 +3,7 @@
 <head>
 <script>
 (function(){
-  var BUILD = "bb79dd5e7acb", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/grammar/";
+  var BUILD = "fd759e6e64fe", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/grammar/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
@@ -222,6 +222,8 @@ html[data-theme="dark"] .chapter h3 .n{color:var(--gilt)}
 .ck-mean{margin:10px 0 0;padding:10px 16px;border-radius:6px;border-left:4px solid var(--good);background:var(--tint)}
 .ck-mean.bad{border-left-color:#c9a24a}
 .ck-mean b{color:var(--ink)}
+.ck-paras{margin:6px 0 0;padding-left:22px}.ck-paras li{margin:10px 0}.ck-paras .ck-sent{margin:0}
+.ck-chg{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .ck-box{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;background:var(--page)}
 .ck-box .lbl{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7a5d1d;display:block;margin-bottom:6px}
 .ck-sent{font-family:var(--body);font-size:17px;line-height:1.7}
@@ -171814,7 +171816,7 @@ A's
 <section class="sheet checker" id="checker" aria-labelledby="ck-h">
   <h2 id="ck-h">Grammar Checker</h2>
   <p class="sub">Write a sentence or a paragraph and check it instantly</p>
-  <p style="max-width:78ch;margin:0">Type or paste your text. The checker runs entirely in your browser, with no AI and no internet needed. It looks for the most common IELTS learner errors (<span id="ck-rules">over 400</span> rules and spellings): agreement, articles, tenses, verb forms, prepositions, plurals, word choice, punctuation, capitals and spelling. Every word is also checked against a spelling dictionary of about 170,000 words (British and American spellings), and misspelt words get the closest suggestions. A meaning check also tells you whether every sentence is complete (subject + main verb) and flags things that do not make sense, such as a missing subject, a half sentence, impossible word order, “The cow is flying”, “drink rice” or “Yesterday I will”. Each error is marked, explained and linked to the chapter that teaches the rule, and you also get style tips for a Band 7+ version. It cannot catch every possible mistake, so always reread your work.</p>
+  <p style="max-width:78ch;margin:0">Type or paste your text. The checker runs entirely in your browser, with no AI and no internet needed. It looks for the most common IELTS learner errors (<span id="ck-rules">over 400</span> rules and spellings): agreement, articles, tenses, verb forms, prepositions, plurals, word choice, punctuation, capitals and spelling. Every word is also checked against a spelling dictionary of about 170,000 words (British and American spellings), and misspelt words get the closest suggestions. A meaning check also tells you whether every sentence is complete (subject + main verb) and flags things that do not make sense, such as a missing subject, a half sentence, impossible word order, “The cow is flying”, “drink rice” or “Yesterday I will”. It also suggests up to three paraphrases of your sentences with more academic vocabulary and structures. Each error is marked, explained and linked to the chapter that teaches the rule, and you also get style tips for a Band 7+ version. It cannot catch every possible mistake, so always reread your work.</p>
   <div class="ck-in">
     <label class="sr" for="ck-text">Your text</label>
     <textarea id="ck-text" maxlength="3000" placeholder="e.g. Nowadays many people is using smartphone for study, it help them to learn more faster." spellcheck="false"></textarea>
@@ -174239,6 +174241,7 @@ function run(){
 
 
 
+
 /* grammar checker: a rule-based engine that runs entirely in the browser */
 const GC = (() => {
   const W = s => s.trim().split(/\s+/);
@@ -174711,6 +174714,114 @@ const GC = (() => {
     while ((m = fishwalk.exec(text))) { const i = m.index + m[0].length - m[2].length; out.push({ start: i, end: i + m[2].length, original: m[2], correction: "swim", type: "Meaning", explanation: `Meaning problem: fish cannot ${m[2].toLowerCase().replace(/s$|ed$|ing$/, "")}; they swim.`, chapter: 1, sure: false }); }
     return out;
   }
+  /* paraphrase ideas: rule-based rewrites of a correct sentence (no AI) */
+  const PV = [ // [from forms base,s,past,pp,ing], [to forms], label
+    [["find out","finds out","found out","found out","finding out"], ["discover","discovers","discovered","discovered","discovering"]],
+    [["look for","looks for","looked for","looked for","looking for"], ["seek","seeks","sought","sought","seeking"]],
+    [["make sure","makes sure","made sure","made sure","making sure"], ["ensure","ensures","ensured","ensured","ensuring"]],
+    [["talk about","talks about","talked about","talked about","talking about"], ["discuss","discusses","discussed","discussed","discussing"]],
+    [["give up","gives up","gave up","given up","giving up"], ["abandon","abandons","abandoned","abandoned","abandoning"]],
+    [["set up","sets up","set up","set up","setting up"], ["establish","establishes","established","established","establishing"]],
+    [["cut down on","cuts down on","cut down on","cut down on","cutting down on"], ["reduce","reduces","reduced","reduced","reducing"]],
+    [["deal with","deals with","dealt with","dealt with","dealing with"], ["tackle","tackles","tackled","tackled","tackling"]],
+    [["carry out","carries out","carried out","carried out","carrying out"], ["conduct","conducts","conducted","conducted","conducting"]],
+    [["point out","points out","pointed out","pointed out","pointing out"], ["highlight","highlights","highlighted","highlighted","highlighting"]],
+    [["think about","thinks about","thought about","thought about","thinking about"], ["consider","considers","considered","considered","considering"]],
+    [["get better","gets better","got better","got better","getting better"], ["improve","improves","improved","improved","improving"]],
+    [["go up","goes up","went up","gone up","going up"], ["rise","rises","rose","risen","rising"]],
+    [["go down","goes down","went down","gone down","going down"], ["decline","declines","declined","declined","declining"]],
+    [["put off","puts off","put off","put off","putting off"], ["postpone","postpones","postponed","postponed","postponing"]],
+    [["come up with","comes up with","came up with","come up with","coming up with"], ["devise","devises","devised","devised","devising"]],
+    [["show","shows","showed","shown","showing"], ["illustrate","illustrates","illustrated","illustrated","illustrating"]],
+    [["buy","buys","bought","bought","buying"], ["purchase","purchases","purchased","purchased","purchasing"]],
+    [["try to","tries to","tried to","tried to","trying to"], ["attempt to","attempts to","attempted to","attempted to","attempting to"]],
+    [["think that","thinks that","thought that","thought that","thinking that"], ["believe that","believes that","believed that","believed that","believing that"]],
+    [["get","gets","got","got","getting"], ["obtain","obtains","obtained","obtained","obtaining"], /^(?:a|an|the|more|better|good|enough|information|money|jobs?|help|support|knowledge|access|qualifications?|marks|grades)\b/i],
+    [["use","uses","used","used","using"], ["make use of","makes use of","made use of","made use of","making use of"], /^(?:the|their|his|her|my|our|your|smartphones?|computers?|technology|the internet|public transport|cars?|energy|water|social media)\b/i],
+  ];
+  const ADJ_UP = [ // very + adjective, and plain words
+    [/\bvery important\b/gi, ["crucial", "vital"]], [/\bvery big\b/gi, ["enormous", "huge"]], [/\bvery good\b/gi, ["excellent", "outstanding"]],
+    [/\bvery bad\b/gi, ["terrible", "dreadful"]], [/\bvery difficult\b/gi, ["extremely challenging", "highly demanding"]], [/\bvery small\b/gi, ["tiny", "minute"]],
+    [/\bvery happy\b/gi, ["delighted", "overjoyed"]], [/\bvery tired\b/gi, ["exhausted", "worn out"]], [/\bvery interesting\b/gi, ["fascinating", "intriguing"]],
+    [/\bvery useful\b/gi, ["invaluable", "extremely beneficial"]], [/\bvery expensive\b/gi, ["prohibitively expensive", "extremely costly"]], [/\bvery common\b/gi, ["widespread", "extremely common"]],
+    [/\bvery popular\b/gi, ["hugely popular", "extremely popular"]], [/\bvery fast\b/gi, ["extremely rapid", "remarkably fast"]], [/\bvery clear\b/gi, ["evident", "obvious"]],
+    [/\bvery dangerous\b/gi, ["hazardous", "extremely dangerous"]], [/\bvery old\b/gi, ["ancient", "extremely old"]], [/\bvery hard\b/gi, ["arduous", "extremely hard"]],
+    [/\bvery\b/gi, ["extremely", "extremely"]],
+    [/\bimportant\b/gi, ["essential", "significant"]], [/\bbig\b/gi, ["significant", "substantial"]], [/\bdifficult\b/gi, ["challenging", "demanding"]],
+    [/\bgood for\b/gi, ["beneficial for", "advantageous for"]], [/\bbad for\b/gi, ["harmful to", "detrimental to"]], [/\bmain\b/gi, ["primary", "principal"]],
+    [/\bmany\b/gi, ["numerous", "a great many"]], [/\bpeople\b/g, ["individuals", "individuals"]], [/\bkids\b/gi, ["children", "youngsters"]],
+    [/\bproblem\b/gi, ["issue", "challenge"]], [/\bproblems\b/gi, ["issues", "challenges"]], [/\bnowadays\b/g, ["these days", "these days"]], [/\b(rose|risen|increased|fell|fallen|decreased|changed|improved|grew|grown|declined|dropped|helped|helps|help|differ|differs|varied|vary|varies) a lot\b(?! of)/gi, null],
+    [/\bhelps? to\b/gi, null], [/\bfor example\b/gi, ["for instance", "to illustrate"]], [/\bbecause of\b/gi, ["owing to", "as a result of"]], [/\bin addition\b/gi, ["furthermore", "moreover"]],
+  ];
+  const START_UP = [[/^And\b,?\s*/, ["Moreover, ", "In addition, "]], [/^But\b,?\s*/, ["However, ", "Nevertheless, "]], [/^So\b,?\s*/, ["Therefore, ", "As a result, "]], [/^Also,?\s*/, ["Furthermore, ", "Additionally, "]], [/^Nowadays,?\s*/, ["In today's world, ", "These days, "]], [/^In my opinion,\s*/i, ["From my perspective, ", "In my view, "]]];
+  const fixArticles = s => s.replace(/\b([Aa]) (?=[aeiouAEIOU])(?!(?:use|usu|uni|eu|one|once)\w*)/g, "$1n ").replace(/\b([Aa])n (?=[^aeiouAEIOU\s])(?!(?:hour|honest|honou?r|heir)\w*)/g, "$1 ");
+  const lowerFirst = s => { const w = s.match(/^[A-Za-z']+/); if (!w) return s; if (w[0] === "I" || /^I'/.test(w[0])) return s; const lw = w[0].toLowerCase(); return DICT && !DICT.has(lw) && DICT.has(w[0]) ? s : lw + s.slice(w[0].length); };
+  const upperFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
+  function vocab(sent, alt, changes) {
+    let s = sent;
+    START_UP.forEach(([re, to]) => { s = s.replace(re, m => { const r = to[alt % to.length]; changes.push(`${m.trim()} → ${r.trim()}`); return r; }); });
+    PV.forEach(([from, to, guard]) => {
+      from.forEach((f, k) => { const re = new RegExp(`\\b${f}\\b(?=\\s+(.*))?`, "gi"); s = s.replace(re, (m, rest, off, all) => { const after = all.slice(off + m.length).trim(); if (guard && !guard.test(after)) return m; if (/^(that)$/i.test(f.split(" ").pop()) === false && /^(use|get)$/.test(from[0]) && /^(to)\b/i.test(after)) return m; const r = cap(m, to[k]); changes.push(`${m} → ${r}`); return r; }); });
+    });
+    s = s.replace(/\b(a lot of|lots of)\s+([A-Za-z]+)/gi, (m, q, n, off, all) => { const nx = (n + " " + all.slice(off + m.length)).toLowerCase().match(/[a-z]+/g) || []; let num = null; for (const w of nx.slice(0, 4)) { num = nounNumber(w); if (num && !/a/.test((POS && POS.get(w)) || "") || num === "pl") break; } const pl = num === "pl"; const r = pl ? (alt ? "numerous" : "a large number of") : (alt ? "a considerable amount of" : "a great deal of"); changes.push(`${q} → ${r}`); return cap(q, r) + " " + n; });
+    s = s.replace(/\b(rose|risen|increased|fell|fallen|decreased|changed|improved|grew|grown|declined|dropped|helped|helps|help|differ|differs|varied|vary|varies) a lot\b(?! of)/gi, (m, v) => { const r = alt ? "considerably" : "significantly"; changes.push(`${v} a lot → ${v} ${r}`); return v + " " + r; });
+    ADJ_UP.forEach(([re, to]) => { if (!to) return; re.lastIndex = 0; s = s.replace(re, (m, off, all) => { if (/^very$/i.test(m) && /^\s*(much|many|well|few|little|often|soon|first|last|same|own|end)\b/i.test(all.slice(off + m.length))) return m; if (/^people$/.test(m) && /^'/.test(all.slice(off + m.length))) return m; if (/^many$/i.test(m) && /\b(how|so|too|as)\s*$/i.test(all.slice(0, off))) return m; if (/^important$|^big$|^difficult$/i.test(m) && /\b(very|most|more|so|too|extremely|highly)\s*$/i.test(all.slice(0, off))) return m; const r = cap(m, to[alt % to.length]); changes.push(`${m} → ${r}`); return r; }); });
+    return fixArticles(s);
+  }
+  const PASS_SUBJ = "the government|governments|the authorities|people|many people|most people|we|they|companies|schools|parents|teachers|scientists|researchers|the city council|the council|employers|students|young people|the police";
+  const PPF = { build: "built", make: "made", take: "taken", give: "given", buy: "bought", sell: "sold", teach: "taught", write: "written", find: "found", keep: "kept", spend: "spent", pay: "paid", send: "sent", bring: "brought", hold: "held", set: "set", put: "put", cut: "cut", choose: "chosen", see: "seen", do: "done", grow: "grown", know: "known", show: "shown", speak: "spoken", eat: "eaten", drive: "driven", break: "broken", leave: "left", lose: "lost", run: "run", read: "read", hear: "heard", tell: "told", say: "said", feel: "felt", meet: "met", win: "won", throw: "thrown", draw: "drawn", forget: "forgotten" };
+  const PAST2BASE = { built: "build", made: "make", took: "take", gave: "give", bought: "buy", sold: "sell", taught: "teach", wrote: "write", found: "find", kept: "keep", spent: "spend", paid: "pay", sent: "send", brought: "bring", held: "hold", chose: "choose", saw: "see", did: "do", grew: "grow", knew: "know", showed: "show", spoke: "speak", ate: "eat", drove: "drive", broke: "break", left: "leave", lost: "lose", read: "read", heard: "hear", told: "tell", said: "say", met: "meet", won: "win", threw: "throw", drew: "draw" };
+  const ppOf = b => PPF[b] || (/e$/.test(b) ? b + "d" : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ied" : /^[^aeiou]*[aeiou][bdgmnprt]$/.test(b) && b.length <= 4 ? b + b.slice(-1) + "ed" : b + "ed");
+  function passive(sent) {
+    const m = sent.match(new RegExp(`^(${PASS_SUBJ})\\s+(should|must|can|could|will|would|need to|have to|has to|ought to)?\\s*([a-z]+)\\s+((?:the|a|an|more|their|its|this|these|those|some|many|new|better|strict|stricter|free|public|modern|local|tougher|higher|lower|[a-z]+er)\\s+(?:[a-z]+\\s+){0,2}?[a-z]+?)(\\s+(?:in|for|to|at|on|by|from|with|across|within|throughout|because|so that|in order to|every|each|before|after)\\b.*)?([.!?])$`, "i"));
+    if (!m) return null;
+    let [, subj, modal, verb, obj, rest, end] = m; rest = rest || "";
+    const lv = verb.toLowerCase(); let base = lv, tense = "pres";
+    if (modal) tense = "modal";
+    else if (PAST2BASE[lv]) { base = PAST2BASE[lv]; tense = "past"; }
+    else if (/ed$/.test(lv) && POS && /d/.test(POS.get(lv) || "")) { base = null; tense = "past"; }
+    else if (THIRD_TO_BASE[lv]) { base = THIRD_TO_BASE[lv]; }
+    else if (!(POS && /v/.test(POS.get(lv) || ""))) return null;
+    if (AUXW.has(lv) || /^(have|has|had|get|gets|got|go|goes|went|be|become|feel|seem|like|want|need|think|believe|know)$/.test(lv)) return null;
+    const pp = tense === "past" && !base ? lv : ppOf(base);
+    const head = obj.trim().split(/\s+/).pop().toLowerCase();
+    const pl = nounNumber(head) === "pl" || /^(more|many|these|those|some)\b/i.test(obj);
+    const aux = modal ? (/^(need to|have to|has to)$/i.test(modal) ? (pl ? "need to be" : "needs to be") : modal.toLowerCase() + " be") : tense === "past" ? (pl ? "were" : "was") : (pl ? "are" : "is");
+    const by = /^(people|many people|most people|we|they)$/i.test(subj) ? "" : " by " + lowerFirst(subj);
+    return upperFirst(lowerFirst(obj)) + " " + aux + " " + pp + by + rest + end;
+  }
+  function structures(sent) {
+    const out = []; const s = sent.trim(); const end = (s.match(/[.!?]$/) || ["."])[0]; const body = s.replace(/[.!?]$/, "");
+    let m;
+    if ((m = body.match(/^I (?:think|believe|feel) (?:that )?(.+)$/i))) out.push([`In my view, ${m[1]}${end}`, "I think … → In my view, …"], [`It could be argued that ${m[1]}${end}`, "I think … → It could be argued that … (impersonal)"]);
+    if ((m = body.match(/^(.+?),? because (.+)$/i)) && !/^because/i.test(body)) out.push([`Because ${m[2]}, ${lowerFirst(m[1])}${end}`, "clause order reversed (Because … , …)"], [`${upperFirst(m[2])}; as a result, ${lowerFirst(m[1])}${end}`, "because → ; as a result, (cause first)"]);
+    if ((m = body.match(/^(.+?),? but (.+)$/i)) && !/\bnot only\b|\bbut also\b/i.test(body)) out.push([`Although ${lowerFirst(m[1])}, ${m[2]}${end}`, "… but … → Although …, …"], [`${m[1]}; however, ${m[2]}${end}`, "but → ; however,"]);
+    if ((m = body.match(/^(.+?), so (.+)$/i))) out.push([`${m[1]}; consequently, ${m[2]}${end}`, ", so → ; consequently,"], [`As ${lowerFirst(m[1])}, ${m[2]}${end}`, "… so … → As …, …"]);
+    if ((m = body.match(/^(.+?) (is|are) (?:very |extremely |really )?important (for) (.+)$/i)) && !/^it$/i.test(m[1])) out.push([`${m[1]} ${m[2]} of great importance ${m[3]} ${m[4]}${end}`, "important → of great importance"], [`${m[1]} ${m[2] === "is" ? "plays" : "play"} a vital role in the lives of ${m[4]}${end}`, "is important for → plays a vital role in the lives of"]);
+    if ((m = body.match(/^It is (?:very |really )?important to (.+)$/i))) out.push([`It is essential to ${m[1]}${end}`, "important → essential"], [`One should ${m[1]}${end}`, "It is important to … → One should …"]);
+    if ((m = body.match(/^There (is|are) (?:a lot of|lots of|many) (.+)$/i))) out.push([`There ${m[1]} a considerable number of ${m[2]}${end}`, "many → a considerable number of"]);
+    if ((m = body.match(/^If (.+?), (.+)$/i))) out.push([`${upperFirst(m[2])} if ${lowerFirst(m[1])}${end}`, "if-clause moved to the end"]);
+    const pv = passive(s); if (pv) out.push([pv, "active → passive voice (more academic)"]);
+    return out;
+  }
+  function paraphrase(text) {
+    const sents = text.match(/\S[\s\S]*?(?:[.!?]+(?=\s|$)|$)/g) || [];
+    const usable = sents.filter(x => x.trim().split(/\s+/).length >= 4);
+    if (!usable.length) return [];
+    const versions = [0, 1, 2].map(v => {
+      const changes = [];
+      const out = sents.map(x => {
+        if (x.trim().split(/\s+/).length < 4) return x;
+        const st = structures(x);
+        let base = x;
+        if (v > 0 && st.length) { const pick = st[(v - 1) % st.length]; if (v === 2 && st.length < 2) return vocab(pick[0], 1, changes) === vocab(x, 0, []) ? x : (changes.push(pick[1]), vocab(pick[0], 1, changes)); base = pick[0]; changes.push(pick[1]); }
+        return vocab(base, v === 2 ? 1 : v, changes);
+      }).join(" ");
+      return { text: out.replace(/\s+/g, " ").trim(), changes: [...new Set(changes)] };
+    });
+    const seen = new Set([text.replace(/\s+/g, " ").trim()]);
+    return versions.filter(x => x.changes.length && !seen.has(x.text) && (seen.add(x.text), true));
+  }
   function check(text) {
     const found = [];
     R.forEach(r => {
@@ -174754,7 +174865,7 @@ const GC = (() => {
     if (sentences.some(x => x.split(/\s+/).length > 40)) notes.push(`One sentence is over 40 words. Long sentences hide errors; split it into two.`);
     return { issues, corrected, suggestions, notes, stats: { words, sentences: sentences.length || (words ? 1 : 0) } };
   }
-  return { check, setDict: (d, f, p) => { DICT = d; POS = p || null; FREQ = f || new Map(); COMMON.split(" ").forEach(w => FREQ.set(w, (FREQ.get(w) || 0) + 25)); }, hasDict: () => !!DICT, meaningTypes: ["Meaning", "Incomplete sentence", "Missing subject", "Word order"], ruleCount: R.length + S.length, spellCount: Object.keys(SPELL).length };
+  return { check, setDict: (d, f, p) => { DICT = d; POS = p || null; FREQ = f || new Map(); COMMON.split(" ").forEach(w => FREQ.set(w, (FREQ.get(w) || 0) + 25)); }, hasDict: () => !!DICT, paraphrase, meaningTypes: ["Meaning", "Incomplete sentence", "Missing subject", "Word order"], ruleCount: R.length + S.length, spellCount: Object.keys(SPELL).length };
 })();
 const PAST_SIMPLE = { gone: "went", been: "was/were", seen: "saw", done: "did", visited: "visited", finished: "finished", started: "started", bought: "bought", met: "met", eaten: "ate", written: "wrote", taken: "took", given: "gave", made: "made", come: "came", lost: "lost", won: "won", studied: "studied", worked: "worked", lived: "lived", travelled: "travelled", traveled: "traveled", left: "left", arrived: "arrived", moved: "moved", changed: "changed", increased: "increased", decreased: "decreased", risen: "rose", fallen: "fell" };
 const PP = { live: "lived", liv: "lived", work: "worked", study: "studied", studi: "studied", stay: "stayed", know: "known", teach: "taught", teach_: "taught", learn: "learned", learnt: "learnt" };
@@ -174826,6 +174937,18 @@ function runCheck(scroll) {
     r.notes.forEach(n => { const li = el("li"); li.append(el("span", "n", n)); li.lastChild.style.color = "var(--ink)"; ol.append(li); });
     b4.append(ol); ck.out.append(b4);
   }
+  { const sentsOk = (r.corrected.match(/[^.!?]+/g) || []).some(x => x.trim().split(/\s+/).length >= 4);
+    if (sentsOk) {
+      const pv = GC.paraphrase(r.corrected);
+      const b5 = el("div", "ck-box ck-para"); b5.append(el("span", "lbl", "Paraphrase ideas for a Band 7+ version"));
+      if (pv.length) {
+        b5.append(el("p", "ck-note", (issues.some(i => i.sure) ? "Based on the corrected version. " : "") + "Each version says the same thing in a more academic way. Pick the one you like and check that it still means what you want to say."));
+        const ol = el("ol", "ck-paras");
+        pv.forEach(x => { const li = el("li"); const p1 = el("p", "ck-sent fixed", x.text); li.append(p1); const meta = el("p", "ck-chg", "Changes: " + x.changes.join(" · ")); meta.append(" ", copyBtn(x.text)); li.append(meta); ol.append(li); });
+        b5.append(ol);
+      } else b5.append(el("p", "ck-note", "No ready-made paraphrase pattern fits this text. Ideas: start with a linker (However, As a result), join two short sentences with because/although/which, use the passive (\u201cMore hospitals should be built\u201d), or swap a basic word for an academic one (important \u2192 crucial, show \u2192 illustrate, find out \u2192 discover)."));
+      ck.out.append(b5);
+    } }
   ck.out.append(el("p", "ck-note", "Rule-based checker with a spelling dictionary and a meaning check: it tests whether every sentence is complete and spots common nonsense patterns (a thing that eats, a cow that flies, \u201cdrink rice\u201d, \u201cYesterday I will\u201d), but it cannot judge whether your ideas are true or logical, so always reread your work."));
   if (scroll) ck.out.scrollIntoView({ block: "nearest" });
 }
