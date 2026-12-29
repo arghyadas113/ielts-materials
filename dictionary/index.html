@@ -312,6 +312,10 @@ html[data-theme="dark"] .sense { border-top-color: #333c50; }
 html[data-theme="dark"] mark { background: #7a5d10; color: #fff; }
 html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.on { color: #f2c200; }
 @media print { html[data-theme="dark"] { --accent: #14264a; --paper: #fff; --page: #fff; --ink: #1b2130; --rule: #d9dde6; --tint: #eef1f7; color-scheme: light; } }
+
+/* Performance: let the browser skip layout/paint of sections that are off screen */
+main section.chapter, main section.topic { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
+@media print { main section.chapter, main section.topic { content-visibility: visible; } }
 </style>
 </head>
 <body>
@@ -76920,18 +76924,39 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     });
     refreshCounts();
   }
+  var _gIndex = null;
+  function rowGroups(i){
+    var r = rows[i];
+    if (r._g) return r._g;
+    if (!_gIndex) { _gIndex = new Map(); groups.forEach(function(g, k){ _gIndex.set(g, k); }); }
+    var out = [], el = r.parentElement;
+    while (el && el.tagName !== "MAIN") { if (_gIndex.has(el)) out.push(_gIndex.get(el)); el = el.parentElement; }
+    r._g = out; return out;
+  }
+  var _byKey = null;
+  function paintKey(k){
+    if (!_byKey) { _byKey = {}; rows.forEach(function(r, i){ var kk = keys[i]; if (kk) (_byKey[kk] = _byKey[kk] || []).push(i); }); }
+    (_byKey[k] || []).forEach(function(i){
+      var r = rows[i], s = r.querySelector(".star"), l = r.querySelector(".learn");
+      var on = !!stars[k], dn = !!learned[k];
+      if (s) { s.classList.toggle("on", on); s.textContent = on ? "★" : "☆"; s.setAttribute("aria-pressed", on ? "true" : "false"); }
+      if (l) { l.classList.toggle("on", dn); l.setAttribute("aria-pressed", dn ? "true" : "false"); }
+      r.classList.toggle("done", dn);
+    });
+    refreshCounts();
+  }
   function run(){
     var v = q.value.trim().toLowerCase(), b = bandsel.value, tp = topicsel.value, vw = viewsel.value, ps = possel ? possel.value : "";
     var psv = ps ? ps.split("|") : null;
     var active = !!(v || b || tp || vw || ps);
     if (!active) {
       document.body.classList.remove("searching");
-      rows.forEach(function(r){ r.classList.remove("hide"); });
-      groups.forEach(function(g){ g.classList.remove("hide"); });
+      for (var j = 0; j < rows.length; j++) { if (rows[j]._h) { rows[j].classList.remove("hide"); rows[j]._h = false; } }
+      groups.forEach(function(g){ if (g._h) { g.classList.remove("hide"); g._h = false; } });
       qc.textContent = ""; nr.classList.add("hide"); return;
     }
     document.body.classList.add("searching");
-    var n = 0;
+    var n = 0, gcount = new Array(groups.length).fill(0);
     for (var i = 0; i < rows.length; i++) {
       var k = keys[i];
       var r = rows[i];
@@ -76943,10 +76968,10 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
         && (!tp || r._nt || topics[i].indexOf(" " + tp + " ") !== -1)
         && (!psv || poss[i] === " " || psv.some(function(x){ return poss[i].indexOf(" " + x + " ") !== -1; }))
         && (vw !== "star" || stars[k]) && (vw !== "learned" || learned[k]) && (vw !== "todo" || !learned[k]);
-      rows[i].classList.toggle("hide", !hit);
-      if (hit) n++;
+      if (r._h !== !hit) { r.classList.toggle("hide", !hit); r._h = !hit; }
+      if (hit) { n++; var gl = rowGroups(i); for (var gi = 0; gi < gl.length; gi++) gcount[gl[gi]]++; }
     }
-    groups.forEach(function(g){ g.classList.toggle("hide", !g.querySelector("tbody tr:not(.hide)")); });
+    for (var g2 = 0; g2 < groups.length; g2++) { var hid = !gcount[g2]; if (groups[g2]._h !== hid) { groups[g2].classList.toggle("hide", hid); groups[g2]._h = hid; } }
     qc.textContent = fmt(n) + (n === 1 ? " match" : " matches");
     nr.classList.toggle("hide", n !== 0);
     window.scrollTo(0, 0);
@@ -76976,7 +77001,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     if (!s) return;
     var k = s.dataset.k, m = s.classList.contains("star") ? stars : learned;
     if (m[k]) delete m[k]; else m[k] = 1;
-    updated = Date.now(); saveLocal(); paint();
+    updated = Date.now(); saveLocal(); paintKey(k);
     if (sync) sync.push();
     if (viewsel.value) run();
   });
@@ -77011,6 +77036,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
       if (el.classList.contains("hide")) el.classList.remove("hide");
     }
     el.scrollIntoView({ behavior: "auto", block: "start" });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.scrollIntoView({ behavior: "auto", block: "start" }); }); });
     try { history.replaceState(null, "", "#" + id); } catch (err) {}
   });
   var tt = document.createElement("button");
@@ -77264,7 +77290,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     return out.join(" ");
   }
   function registerRow(tr){
-    var k = rowKey(tr); rows.push(tr); idx.push(tr.textContent.toLowerCase()); keys.push(k); topics.push(" " + topicTags(tr) + " "); poss.push(posOf(tr)); clearTimeout(window._pct); window._pct = setTimeout(posCounts, 300);
+    var k = rowKey(tr); if (typeof _byKey !== "undefined") _byKey = null; rows.push(tr); idx.push(tr.textContent.toLowerCase()); keys.push(k); topics.push(" " + topicTags(tr) + " "); poss.push(posOf(tr)); clearTimeout(window._pct); window._pct = setTimeout(posCounts, 300);
     var w = tr.querySelector("th .word");
     var l = el("button", "learn", "✔"); l.type = "button"; l.title = "Mark as learned"; l.setAttribute("aria-label", "Mark as learned: " + w.textContent); l.dataset.k = k;
     var s = el("button", "star", "☆"); s.type = "button"; s.title = "Star as difficult"; s.setAttribute("aria-label", "Star as difficult: " + w.textContent); s.dataset.k = k;
@@ -77442,7 +77468,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 <script>
 (function(){
-  var BUILD = "117546a101b5", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/dictionary/";
+  var BUILD = "9ebed6f8484f", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/dictionary/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
