@@ -316,7 +316,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 /* Performance: let the browser skip layout/paint of sections that are off screen */
 main section.chapter, main section.topic { content-visibility: auto; contain-intrinsic-width: none; contain-intrinsic-height: auto 1400px; }
 @media print { main section.chapter, main section.topic { content-visibility: visible; } }
-.book, main, main section.chapter, main section.topic { min-width: 0; max-width: 100%; }
+.book > *, main, main section.chapter, main section.topic { min-width: 0; }
 .table-wrap { max-width: 100%; }
 </style>
 </head>
@@ -78430,7 +78430,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 </script>
 <script>
 (function(){
-  var BUILD = "8213e4b1bca0", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/dictionary/";
+  var BUILD = "a75016eb2b7b", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/dictionary/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
