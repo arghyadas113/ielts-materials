@@ -316,6 +316,8 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 /* Performance: let the browser skip layout/paint of sections that are off screen */
 main section.chapter, main section.topic { content-visibility: auto; contain-intrinsic-width: none; contain-intrinsic-height: auto 1400px; }
 @media print { main section.chapter, main section.topic { content-visibility: visible; } }
+.book, main, main section.chapter, main section.topic { min-width: 0; max-width: 100%; }
+.table-wrap { max-width: 100%; }
 </style>
 </head>
 <body>
@@ -328,15 +330,15 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
     <option value="">All bands</option><option value="6">Band 6</option><option value="7">Band 7</option><option value="8+">Band 8+</option>
   </select>
   <select id="topicsel" class="tbtn" aria-label="Filter by IELTS topic" title="Filter by IELTS topic">
-    <option value="">All topics</option><optgroup label="1. Education &amp; Learning"><option value="t1">Education &amp; Learning — all (200)</option><option value="t1.1">&nbsp;&nbsp;School and University (47)</option><option value="t1.2">&nbsp;&nbsp;Higher Education (43)</option><option value="t1.3">&nbsp;&nbsp;Online Learning (13)</option><option value="t1.4">&nbsp;&nbsp;Examinations (26)</option><option value="t1.5">&nbsp;&nbsp;Academic Performance (33)</option><option value="t1.6">&nbsp;&nbsp;Educational System (40)</option></optgroup><optgroup label="2. Environment &amp; Nature"><option value="t2">Environment &amp; Nature — all (440)</option><option value="t2.1">&nbsp;&nbsp;Climate Change (74)</option><option value="t2.2">&nbsp;&nbsp;Water &amp; Natural Resources (64)</option><option value="t2.3">&nbsp;&nbsp;Pollution (79)</option><option value="t2.4">&nbsp;&nbsp;Weather &amp; Natural Disasters (88)</option><option value="t2.5">&nbsp;&nbsp;Wildlife (110)</option><option value="t2.6">&nbsp;&nbsp;Renewable Energy (43)</option></optgroup><optgroup label="3. Technology &amp; Innovation"><option value="t3">Technology &amp; Innovation — all (171)</option><option value="t3.1">&nbsp;&nbsp;Artificial Intelligence (16)</option><option value="t3.2">&nbsp;&nbsp;Internet &amp; Social Media (28)</option><option value="t3.3">&nbsp;&nbsp;Robotics (13)</option><option value="t3.4">&nbsp;&nbsp;Digital Communication (22)</option><option value="t3.5">&nbsp;&nbsp;Modern Technology (70)</option><option value="t3.6">&nbsp;&nbsp;Technological Development (31)</option></optgroup><optgroup label="4. Health &amp; Medicine"><option value="t4">Health &amp; Medicine — all (350)</option><option value="t4.1">&nbsp;&nbsp;Physical Health (82)</option><option value="t4.2">&nbsp;&nbsp;Mental Health (50)</option><option value="t4.3">&nbsp;&nbsp;Diseases (92)</option><option value="t4.4">&nbsp;&nbsp;Healthcare System (32)</option><option value="t4.5">&nbsp;&nbsp;Medical Treatment (73)</option><option value="t4.6">&nbsp;&nbsp;Healthy Lifestyle (30)</option></optgroup><optgroup label="5. Society &amp; Social Issues"><option value="t5">Society &amp; Social Issues — all (211)</option><option value="t5.1">&nbsp;&nbsp;Poverty (59)</option><option value="t5.2">&nbsp;&nbsp;Gender Equality (25)</option><option value="t5.3">&nbsp;&nbsp;Inequality (51)</option><option value="t5.4">&nbsp;&nbsp;Ageing Population (26)</option><option value="t5.5">&nbsp;&nbsp;Social Problems (40)</option><option value="t5.6">&nbsp;&nbsp;Community Development (22)</option></optgroup><optgroup label="6. Crime &amp; Law"><option value="t6">Crime &amp; Law — all (279)</option><option value="t6.1">&nbsp;&nbsp;Criminal Activities (97)</option><option value="t6.2">&nbsp;&nbsp;Punishment (50)</option><option value="t6.3">&nbsp;&nbsp;Law Enforcement (32)</option><option value="t6.4">&nbsp;&nbsp;Juvenile Crime (15)</option><option value="t6.5">&nbsp;&nbsp;Cybercrime (34)</option><option value="t6.6">&nbsp;&nbsp;Justice System (60)</option></optgroup><optgroup label="7. Economy &amp; Finance"><option value="t7">Economy &amp; Finance — all (313)</option><option value="t7.1">&nbsp;&nbsp;Economic Growth (82)</option><option value="t7.2">&nbsp;&nbsp;Inflation (27)</option><option value="t7.3">&nbsp;&nbsp;Banking (49)</option><option value="t7.4">&nbsp;&nbsp;Consumerism (58)</option><option value="t7.5">&nbsp;&nbsp;Shopping &amp; Money (81)</option><option value="t7.6">&nbsp;&nbsp;International Trade (35)</option></optgroup><optgroup label="8. Work &amp; Employment"><option value="t8">Work &amp; Employment — all (232)</option><option value="t8.1">&nbsp;&nbsp;Career Development (87)</option><option value="t8.2">&nbsp;&nbsp;Unemployment (24)</option><option value="t8.3">&nbsp;&nbsp;Job Satisfaction (24)</option><option value="t8.4">&nbsp;&nbsp;Workplace (61)</option><option value="t8.5">&nbsp;&nbsp;Remote Working (13)</option><option value="t8.6">&nbsp;&nbsp;Work-Life Balance (27)</option></optgroup><optgroup label="9. Government &amp; Politics"><option value="t9">Government &amp; Politics — all (288)</option><option value="t9.1">&nbsp;&nbsp;Public Services (23)</option><option value="t9.2">&nbsp;&nbsp;Government Policies (78)</option><option value="t9.3">&nbsp;&nbsp;Taxation (21)</option><option value="t9.4">&nbsp;&nbsp;Citizens&#x27; Rights &amp; Rules (32)</option><option value="t9.5">&nbsp;&nbsp;Public Spending (30)</option><option value="t9.6">&nbsp;&nbsp;Political Leadership (115)</option></optgroup><optgroup label="10. Science &amp; Research"><option value="t10">Science &amp; Research — all (220)</option><option value="t10.1">&nbsp;&nbsp;Scientific Discoveries (66)</option><option value="t10.2">&nbsp;&nbsp;Space Exploration (25)</option><option value="t10.3">&nbsp;&nbsp;Medical Research (37)</option><option value="t10.4">&nbsp;&nbsp;Experiments (36)</option><option value="t10.5">&nbsp;&nbsp;Animal Testing &amp; Ethics (19)</option><option value="t10.6">&nbsp;&nbsp;Scientific Development (40)</option></optgroup><optgroup label="11. Media &amp; Communication"><option value="t11">Media &amp; Communication — all (181)</option><option value="t11.1">&nbsp;&nbsp;Television (22)</option><option value="t11.2">&nbsp;&nbsp;Newspapers (26)</option><option value="t11.3">&nbsp;&nbsp;Journalism (29)</option><option value="t11.4">&nbsp;&nbsp;Advertising (35)</option><option value="t11.5">&nbsp;&nbsp;Social Media (20)</option><option value="t11.6">&nbsp;&nbsp;Mass Communication (53)</option></optgroup><optgroup label="12. Globalization &amp; Culture"><option value="t12">Globalization &amp; Culture — all (246)</option><option value="t12.1">&nbsp;&nbsp;Cultural Diversity (33)</option><option value="t12.2">&nbsp;&nbsp;Global Trade (18)</option><option value="t12.3">&nbsp;&nbsp;Cultural Identity (38)</option><option value="t12.4">&nbsp;&nbsp;International Relations (48)</option><option value="t12.5">&nbsp;&nbsp;Traditional Values (66)</option><option value="t12.6">&nbsp;&nbsp;Language Learning (46)</option></optgroup><optgroup label="13. Family &amp; Relationships"><option value="t13">Family &amp; Relationships — all (164)</option><option value="t13.1">&nbsp;&nbsp;Parenting (34)</option><option value="t13.2">&nbsp;&nbsp;Childhood (32)</option><option value="t13.3">&nbsp;&nbsp;Marriage (18)</option><option value="t13.4">&nbsp;&nbsp;Family Structure (34)</option><option value="t13.5">&nbsp;&nbsp;Generation Gap (18)</option><option value="t13.6">&nbsp;&nbsp;Social Relationships (36)</option></optgroup><optgroup label="14. Food &amp; Agriculture"><option value="t14">Food &amp; Agriculture — all (173)</option><option value="t14.1">&nbsp;&nbsp;Healthy Eating (54)</option><option value="t14.2">&nbsp;&nbsp;Fast Food (12)</option><option value="t14.3">&nbsp;&nbsp;Organic Food (12)</option><option value="t14.4">&nbsp;&nbsp;Food Production (26)</option><option value="t14.5">&nbsp;&nbsp;Farming (60)</option><option value="t14.6">&nbsp;&nbsp;Food Security (21)</option></optgroup><optgroup label="15. Transport &amp; Travel"><option value="t15">Transport &amp; Travel — all (178)</option><option value="t15.1">&nbsp;&nbsp;Public Transport (23)</option><option value="t15.2">&nbsp;&nbsp;Traffic Congestion (21)</option><option value="t15.3">&nbsp;&nbsp;Road Safety (29)</option><option value="t15.4">&nbsp;&nbsp;Tourism (58)</option><option value="t15.5">&nbsp;&nbsp;Air Travel (32)</option><option value="t15.6">&nbsp;&nbsp;Urban Transportation (22)</option></optgroup><optgroup label="16. Cities &amp; Urbanization"><option value="t16">Cities &amp; Urbanization — all (193)</option><option value="t16.1">&nbsp;&nbsp;Urban Development (30)</option><option value="t16.2">&nbsp;&nbsp;Rural Life (26)</option><option value="t16.3">&nbsp;&nbsp;Housing (57)</option><option value="t16.4">&nbsp;&nbsp;Infrastructure (37)</option><option value="t16.5">&nbsp;&nbsp;Urban Planning (30)</option><option value="t16.6">&nbsp;&nbsp;Overpopulation (21)</option></optgroup><optgroup label="17. History &amp; Heritage"><option value="t17">History &amp; Heritage — all (142)</option><option value="t17.1">&nbsp;&nbsp;Historical Events (45)</option><option value="t17.2">&nbsp;&nbsp;Cultural Heritage (33)</option><option value="t17.3">&nbsp;&nbsp;Museums (12)</option><option value="t17.4">&nbsp;&nbsp;Historical Buildings (29)</option><option value="t17.5">&nbsp;&nbsp;Ancient Civilizations (20)</option><option value="t17.6">&nbsp;&nbsp;Preservation (15)</option></optgroup><optgroup label="18. Sports &amp; Entertainment"><option value="t18">Sports &amp; Entertainment — all (169)</option><option value="t18.1">&nbsp;&nbsp;Professional Sports (57)</option><option value="t18.2">&nbsp;&nbsp;Physical Activities (26)</option><option value="t18.3">&nbsp;&nbsp;Cinema (32)</option><option value="t18.4">&nbsp;&nbsp;Music (25)</option><option value="t18.5">&nbsp;&nbsp;Video Games (9)</option><option value="t18.6">&nbsp;&nbsp;Leisure Activities (21)</option></optgroup><optgroup label="19. Art &amp; Creativity"><option value="t19">Art &amp; Creativity — all (166)</option><option value="t19.1">&nbsp;&nbsp;Painting (27)</option><option value="t19.2">&nbsp;&nbsp;Literature (54)</option><option value="t19.3">&nbsp;&nbsp;Photography (10)</option><option value="t19.4">&nbsp;&nbsp;Architecture (20)</option><option value="t19.5">&nbsp;&nbsp;Creative Industries (31)</option><option value="t19.6">&nbsp;&nbsp;Performing Arts (28)</option></optgroup><optgroup label="20. Personal Life &amp; Lifestyle"><option value="t20">Personal Life &amp; Lifestyle — all (353)</option><option value="t20.1">&nbsp;&nbsp;Daily Routine (27)</option><option value="t20.2">&nbsp;&nbsp;Hobbies (16)</option><option value="t20.3">&nbsp;&nbsp;Personality (128)</option><option value="t20.4">&nbsp;&nbsp;Emotions (124)</option><option value="t20.5">&nbsp;&nbsp;Friendship (36)</option><option value="t20.6">&nbsp;&nbsp;Time Management (24)</option></optgroup>
+    <option value="">All topics</option><optgroup label="1. Education &amp; Learning"><option value="t1">Education &amp; Learning — all (200)</option><option value="t1.1">&nbsp;&nbsp;School and University (47)</option><option value="t1.2">&nbsp;&nbsp;Higher Education (43)</option><option value="t1.3">&nbsp;&nbsp;Online Learning (13)</option><option value="t1.4">&nbsp;&nbsp;Examinations (26)</option><option value="t1.5">&nbsp;&nbsp;Academic Performance (33)</option><option value="t1.6">&nbsp;&nbsp;Educational System (40)</option></optgroup><optgroup label="2. Environment &amp; Nature"><option value="t2">Environment &amp; Nature — all (440)</option><option value="t2.1">&nbsp;&nbsp;Climate Change (74)</option><option value="t2.2">&nbsp;&nbsp;Water &amp; Natural Resources (64)</option><option value="t2.3">&nbsp;&nbsp;Pollution (79)</option><option value="t2.4">&nbsp;&nbsp;Weather &amp; Natural Disasters (88)</option><option value="t2.5">&nbsp;&nbsp;Wildlife (110)</option><option value="t2.6">&nbsp;&nbsp;Renewable Energy (43)</option></optgroup><optgroup label="3. Technology &amp; Innovation"><option value="t3">Technology &amp; Innovation — all (171)</option><option value="t3.1">&nbsp;&nbsp;Artificial Intelligence (16)</option><option value="t3.2">&nbsp;&nbsp;Internet &amp; Social Media (28)</option><option value="t3.3">&nbsp;&nbsp;Robotics (13)</option><option value="t3.4">&nbsp;&nbsp;Digital Communication (22)</option><option value="t3.5">&nbsp;&nbsp;Modern Technology (70)</option><option value="t3.6">&nbsp;&nbsp;Technological Development (31)</option></optgroup><optgroup label="4. Health &amp; Medicine"><option value="t4">Health &amp; Medicine — all (351)</option><option value="t4.1">&nbsp;&nbsp;Physical Health (82)</option><option value="t4.2">&nbsp;&nbsp;Mental Health (50)</option><option value="t4.3">&nbsp;&nbsp;Diseases (92)</option><option value="t4.4">&nbsp;&nbsp;Healthcare System (32)</option><option value="t4.5">&nbsp;&nbsp;Medical Treatment (73)</option><option value="t4.6">&nbsp;&nbsp;Healthy Lifestyle (31)</option></optgroup><optgroup label="5. Society &amp; Social Issues"><option value="t5">Society &amp; Social Issues — all (212)</option><option value="t5.1">&nbsp;&nbsp;Poverty (59)</option><option value="t5.2">&nbsp;&nbsp;Gender Equality (25)</option><option value="t5.3">&nbsp;&nbsp;Inequality (51)</option><option value="t5.4">&nbsp;&nbsp;Ageing Population (27)</option><option value="t5.5">&nbsp;&nbsp;Social Problems (40)</option><option value="t5.6">&nbsp;&nbsp;Community Development (22)</option></optgroup><optgroup label="6. Crime &amp; Law"><option value="t6">Crime &amp; Law — all (279)</option><option value="t6.1">&nbsp;&nbsp;Criminal Activities (97)</option><option value="t6.2">&nbsp;&nbsp;Punishment (50)</option><option value="t6.3">&nbsp;&nbsp;Law Enforcement (32)</option><option value="t6.4">&nbsp;&nbsp;Juvenile Crime (15)</option><option value="t6.5">&nbsp;&nbsp;Cybercrime (34)</option><option value="t6.6">&nbsp;&nbsp;Justice System (60)</option></optgroup><optgroup label="7. Economy &amp; Finance"><option value="t7">Economy &amp; Finance — all (313)</option><option value="t7.1">&nbsp;&nbsp;Economic Growth (82)</option><option value="t7.2">&nbsp;&nbsp;Inflation (27)</option><option value="t7.3">&nbsp;&nbsp;Banking (49)</option><option value="t7.4">&nbsp;&nbsp;Consumerism (58)</option><option value="t7.5">&nbsp;&nbsp;Shopping &amp; Money (81)</option><option value="t7.6">&nbsp;&nbsp;International Trade (35)</option></optgroup><optgroup label="8. Work &amp; Employment"><option value="t8">Work &amp; Employment — all (232)</option><option value="t8.1">&nbsp;&nbsp;Career Development (87)</option><option value="t8.2">&nbsp;&nbsp;Unemployment (24)</option><option value="t8.3">&nbsp;&nbsp;Job Satisfaction (24)</option><option value="t8.4">&nbsp;&nbsp;Workplace (61)</option><option value="t8.5">&nbsp;&nbsp;Remote Working (13)</option><option value="t8.6">&nbsp;&nbsp;Work-Life Balance (27)</option></optgroup><optgroup label="9. Government &amp; Politics"><option value="t9">Government &amp; Politics — all (288)</option><option value="t9.1">&nbsp;&nbsp;Public Services (23)</option><option value="t9.2">&nbsp;&nbsp;Government Policies (78)</option><option value="t9.3">&nbsp;&nbsp;Taxation (21)</option><option value="t9.4">&nbsp;&nbsp;Citizens&#x27; Rights &amp; Rules (32)</option><option value="t9.5">&nbsp;&nbsp;Public Spending (30)</option><option value="t9.6">&nbsp;&nbsp;Political Leadership (115)</option></optgroup><optgroup label="10. Science &amp; Research"><option value="t10">Science &amp; Research — all (220)</option><option value="t10.1">&nbsp;&nbsp;Scientific Discoveries (66)</option><option value="t10.2">&nbsp;&nbsp;Space Exploration (25)</option><option value="t10.3">&nbsp;&nbsp;Medical Research (37)</option><option value="t10.4">&nbsp;&nbsp;Experiments (36)</option><option value="t10.5">&nbsp;&nbsp;Animal Testing &amp; Ethics (19)</option><option value="t10.6">&nbsp;&nbsp;Scientific Development (40)</option></optgroup><optgroup label="11. Media &amp; Communication"><option value="t11">Media &amp; Communication — all (181)</option><option value="t11.1">&nbsp;&nbsp;Television (22)</option><option value="t11.2">&nbsp;&nbsp;Newspapers (26)</option><option value="t11.3">&nbsp;&nbsp;Journalism (29)</option><option value="t11.4">&nbsp;&nbsp;Advertising (35)</option><option value="t11.5">&nbsp;&nbsp;Social Media (20)</option><option value="t11.6">&nbsp;&nbsp;Mass Communication (53)</option></optgroup><optgroup label="12. Globalization &amp; Culture"><option value="t12">Globalization &amp; Culture — all (246)</option><option value="t12.1">&nbsp;&nbsp;Cultural Diversity (33)</option><option value="t12.2">&nbsp;&nbsp;Global Trade (18)</option><option value="t12.3">&nbsp;&nbsp;Cultural Identity (38)</option><option value="t12.4">&nbsp;&nbsp;International Relations (48)</option><option value="t12.5">&nbsp;&nbsp;Traditional Values (66)</option><option value="t12.6">&nbsp;&nbsp;Language Learning (46)</option></optgroup><optgroup label="13. Family &amp; Relationships"><option value="t13">Family &amp; Relationships — all (164)</option><option value="t13.1">&nbsp;&nbsp;Parenting (34)</option><option value="t13.2">&nbsp;&nbsp;Childhood (32)</option><option value="t13.3">&nbsp;&nbsp;Marriage (18)</option><option value="t13.4">&nbsp;&nbsp;Family Structure (34)</option><option value="t13.5">&nbsp;&nbsp;Generation Gap (18)</option><option value="t13.6">&nbsp;&nbsp;Social Relationships (36)</option></optgroup><optgroup label="14. Food &amp; Agriculture"><option value="t14">Food &amp; Agriculture — all (187)</option><option value="t14.1">&nbsp;&nbsp;Healthy Eating (68)</option><option value="t14.2">&nbsp;&nbsp;Fast Food (12)</option><option value="t14.3">&nbsp;&nbsp;Organic Food (12)</option><option value="t14.4">&nbsp;&nbsp;Food Production (26)</option><option value="t14.5">&nbsp;&nbsp;Farming (60)</option><option value="t14.6">&nbsp;&nbsp;Food Security (21)</option></optgroup><optgroup label="15. Transport &amp; Travel"><option value="t15">Transport &amp; Travel — all (178)</option><option value="t15.1">&nbsp;&nbsp;Public Transport (23)</option><option value="t15.2">&nbsp;&nbsp;Traffic Congestion (21)</option><option value="t15.3">&nbsp;&nbsp;Road Safety (29)</option><option value="t15.4">&nbsp;&nbsp;Tourism (58)</option><option value="t15.5">&nbsp;&nbsp;Air Travel (32)</option><option value="t15.6">&nbsp;&nbsp;Urban Transportation (22)</option></optgroup><optgroup label="16. Cities &amp; Urbanization"><option value="t16">Cities &amp; Urbanization — all (197)</option><option value="t16.1">&nbsp;&nbsp;Urban Development (30)</option><option value="t16.2">&nbsp;&nbsp;Rural Life (26)</option><option value="t16.3">&nbsp;&nbsp;Housing (61)</option><option value="t16.4">&nbsp;&nbsp;Infrastructure (37)</option><option value="t16.5">&nbsp;&nbsp;Urban Planning (30)</option><option value="t16.6">&nbsp;&nbsp;Overpopulation (21)</option></optgroup><optgroup label="17. History &amp; Heritage"><option value="t17">History &amp; Heritage — all (142)</option><option value="t17.1">&nbsp;&nbsp;Historical Events (45)</option><option value="t17.2">&nbsp;&nbsp;Cultural Heritage (33)</option><option value="t17.3">&nbsp;&nbsp;Museums (12)</option><option value="t17.4">&nbsp;&nbsp;Historical Buildings (29)</option><option value="t17.5">&nbsp;&nbsp;Ancient Civilizations (20)</option><option value="t17.6">&nbsp;&nbsp;Preservation (15)</option></optgroup><optgroup label="18. Sports &amp; Entertainment"><option value="t18">Sports &amp; Entertainment — all (169)</option><option value="t18.1">&nbsp;&nbsp;Professional Sports (57)</option><option value="t18.2">&nbsp;&nbsp;Physical Activities (26)</option><option value="t18.3">&nbsp;&nbsp;Cinema (32)</option><option value="t18.4">&nbsp;&nbsp;Music (25)</option><option value="t18.5">&nbsp;&nbsp;Video Games (9)</option><option value="t18.6">&nbsp;&nbsp;Leisure Activities (21)</option></optgroup><optgroup label="19. Art &amp; Creativity"><option value="t19">Art &amp; Creativity — all (166)</option><option value="t19.1">&nbsp;&nbsp;Painting (27)</option><option value="t19.2">&nbsp;&nbsp;Literature (54)</option><option value="t19.3">&nbsp;&nbsp;Photography (10)</option><option value="t19.4">&nbsp;&nbsp;Architecture (20)</option><option value="t19.5">&nbsp;&nbsp;Creative Industries (31)</option><option value="t19.6">&nbsp;&nbsp;Performing Arts (28)</option></optgroup><optgroup label="20. Personal Life &amp; Lifestyle"><option value="t20">Personal Life &amp; Lifestyle — all (390)</option><option value="t20.1">&nbsp;&nbsp;Daily Routine (27)</option><option value="t20.2">&nbsp;&nbsp;Hobbies (16)</option><option value="t20.3">&nbsp;&nbsp;Personality (157)</option><option value="t20.4">&nbsp;&nbsp;Emotions (132)</option><option value="t20.5">&nbsp;&nbsp;Friendship (36)</option><option value="t20.6">&nbsp;&nbsp;Time Management (24)</option></optgroup>
   </select>
   <select id="possel" class="tbtn" aria-label="Filter by part of speech" title="Filter words, collocations and idioms by part of speech">
-    <option value="">All parts of speech</option><option value="noun">Noun (3,901)</option><option value="verb">Verb (2,194)</option><option value="adjective">Adjective (2,092)</option><option value="adverb">Adverb (165)</option><option value="preposition">Preposition (15)</option><option value="conjunction">Conjunction (3)</option><option value="sentence">Sentence / linking phrase (137)</option>
+    <option value="">All parts of speech</option><option value="noun">Noun (3,909)</option><option value="verb">Verb (2,200)</option><option value="adjective">Adjective (2,188)</option><option value="adverb">Adverb (166)</option><option value="preposition">Preposition (15)</option><option value="conjunction">Conjunction (3)</option><option value="sentence">Sentence / linking phrase (137)</option>
   </select>
   <select id="viewsel" class="tbtn" aria-label="Show starred or learned items" title="Show starred or learned items">
     <option value="">All entries</option><option value="star">⭐ Starred (0)</option><option value="learned">✔ Learned (0)</option><option value="todo">Not learned yet</option>
   </select>
-  <span id="progress" class="progress" title="Dictionary entries marked as learned (IELTS Parts are counted separately)"><span class="pbar"><span id="pfill"></span></span><span id="ptext">0 / 7,759 learned</span></span>
+  <span id="progress" class="progress" title="Dictionary entries marked as learned (IELTS Parts are counted separately)"><span class="pbar"><span id="pfill"></span></span><span id="ptext">0 / 7,855 learned</span></span>
   <span id="progress2" class="progress" title="IELTS Parts entries marked as learned"><span class="pbar"><span id="pfill2"></span></span><span id="ptext2">IELTS Parts: 0 / 742</span></span>
   <span id="sync" class="sync" title="Where your marks are saved">💾 This device</span>
   <button type="button" id="addbtn" class="tbtn" title="Check a new word's IELTS importance and add it to the book">➕ Check a word</button>
@@ -387,13 +389,13 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
   <div class="cover-az" aria-hidden="true">A–Z</div>
   <div class="ornament" aria-hidden="true">❦</div>
   <div class="cover-facts">
-    <span><b>5802</b> words</span>
+    <span><b>5898</b> words</span>
     <span><b>30</b> chapters</span>
     <span><b>819</b> collocations</span>
     <span><b>638</b> idioms &amp; phrases</span>
     <span><b>500</b> phrasal verbs</span>
     <span><b>742</b> IELTS Parts entries</span>
-    <span><b>8501</b> entries in total</span>
+    <span><b>8597</b> entries in total</span>
     <span>Pronunciation · Meaning · Examples · Synonyms · Antonyms</span>
   </div>
   <p class="cover-foot">English and Bangla meanings, British pronunciation in Bangla script and IPA, and example sentences on IELTS topics.</p>
@@ -446,32 +448,32 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
   <h2 id="toc-h">Contents</h2>
   <p class="sub" lang="en" style="font-family:var(--display);font-style:italic;color:var(--muted);margin:0">Letters, word ranges and number of entries</p>
   <ol>
-<li><a href="#letter-a"><span class="t-letter">A</span><span class="t-range" lang="en">abandon – axis</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">372</span></a></li>
-<li><a href="#letter-b"><span class="t-letter">B</span><span class="t-range" lang="en">backbone – byword</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">301</span></a></li>
-<li><a href="#letter-c"><span class="t-letter">C</span><span class="t-range" lang="en">cabinet – cynical</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">560</span></a></li>
-<li><a href="#letter-d"><span class="t-letter">D</span><span class="t-range" lang="en">dairy – dystopia</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">375</span></a></li>
-<li><a href="#letter-e"><span class="t-letter">E</span><span class="t-range" lang="en">e-learning – eyewitness</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">268</span></a></li>
-<li><a href="#letter-f"><span class="t-letter">F</span><span class="t-range" lang="en">fable – futile</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">246</span></a></li>
-<li><a href="#letter-g"><span class="t-letter">G</span><span class="t-range" lang="en">gadget – gym</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">164</span></a></li>
-<li><a href="#letter-h"><span class="t-letter">H</span><span class="t-range" lang="en">habitat – hysteria</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">191</span></a></li>
-<li><a href="#letter-i"><span class="t-letter">I</span><span class="t-range" lang="en">icon – itinerary</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">305</span></a></li>
-<li><a href="#letter-j"><span class="t-letter">J</span><span class="t-range" lang="en">jackpot – juxtaposition</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">38</span></a></li>
+<li><a href="#letter-a"><span class="t-letter">A</span><span class="t-range" lang="en">abandon – axis</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">378</span></a></li>
+<li><a href="#letter-b"><span class="t-letter">B</span><span class="t-range" lang="en">backbone – byword</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">305</span></a></li>
+<li><a href="#letter-c"><span class="t-letter">C</span><span class="t-range" lang="en">cabinet – cynical</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">574</span></a></li>
+<li><a href="#letter-d"><span class="t-letter">D</span><span class="t-range" lang="en">dainty – dystopia</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">380</span></a></li>
+<li><a href="#letter-e"><span class="t-letter">E</span><span class="t-range" lang="en">e-learning – eyewitness</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">272</span></a></li>
+<li><a href="#letter-f"><span class="t-letter">F</span><span class="t-range" lang="en">fable – futile</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">252</span></a></li>
+<li><a href="#letter-g"><span class="t-letter">G</span><span class="t-range" lang="en">gadget – gym</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">168</span></a></li>
+<li><a href="#letter-h"><span class="t-letter">H</span><span class="t-range" lang="en">habitat – hysteria</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">197</span></a></li>
+<li><a href="#letter-i"><span class="t-letter">I</span><span class="t-range" lang="en">icon – itinerary</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">306</span></a></li>
+<li><a href="#letter-j"><span class="t-letter">J</span><span class="t-range" lang="en">jackpot – juxtaposition</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">41</span></a></li>
 <li><a href="#letter-k"><span class="t-letter">K</span><span class="t-range" lang="en">kaleidoscope – kudos</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">31</span></a></li>
-<li><a href="#letter-l"><span class="t-letter">L</span><span class="t-range" lang="en">label – lyric</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">167</span></a></li>
-<li><a href="#letter-m"><span class="t-letter">M</span><span class="t-range" lang="en">macabre – myth</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">314</span></a></li>
+<li><a href="#letter-l"><span class="t-letter">L</span><span class="t-range" lang="en">label – lyric</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">171</span></a></li>
+<li><a href="#letter-m"><span class="t-letter">M</span><span class="t-range" lang="en">macabre – myth</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">318</span></a></li>
 <li><a href="#letter-n"><span class="t-letter">N</span><span class="t-range" lang="en">nadir – nutrition</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">112</span></a></li>
-<li><a href="#letter-o"><span class="t-letter">O</span><span class="t-range" lang="en">oasis – ozone</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">140</span></a></li>
-<li><a href="#letter-p"><span class="t-letter">P</span><span class="t-range" lang="en">pace – pyramid</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">481</span></a></li>
-<li><a href="#letter-q"><span class="t-letter">Q</span><span class="t-range" lang="en">quadruple – quotient</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">28</span></a></li>
-<li><a href="#letter-r"><span class="t-letter">R</span><span class="t-range" lang="en">racial – ruthless</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">334</span></a></li>
-<li><a href="#letter-s"><span class="t-letter">S</span><span class="t-range" lang="en">sabbatical – systematic</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">659</span></a></li>
-<li><a href="#letter-t"><span class="t-letter">T</span><span class="t-range" lang="en">tablet – tyranny</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">299</span></a></li>
-<li><a href="#letter-u"><span class="t-letter">U</span><span class="t-range" lang="en">U-turn – utter</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">149</span></a></li>
+<li><a href="#letter-o"><span class="t-letter">O</span><span class="t-range" lang="en">oasis – ozone</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">141</span></a></li>
+<li><a href="#letter-p"><span class="t-letter">P</span><span class="t-range" lang="en">pace – pyramid</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">489</span></a></li>
+<li><a href="#letter-q"><span class="t-letter">Q</span><span class="t-range" lang="en">quadruple – quotient</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">29</span></a></li>
+<li><a href="#letter-r"><span class="t-letter">R</span><span class="t-range" lang="en">racial – ruthless</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">337</span></a></li>
+<li><a href="#letter-s"><span class="t-letter">S</span><span class="t-range" lang="en">sabbatical – systematic</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">671</span></a></li>
+<li><a href="#letter-t"><span class="t-letter">T</span><span class="t-range" lang="en">tablet – tyranny</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">304</span></a></li>
+<li><a href="#letter-u"><span class="t-letter">U</span><span class="t-range" lang="en">U-turn – utter</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">150</span></a></li>
 <li><a href="#letter-v"><span class="t-letter">V</span><span class="t-range" lang="en">vacancy – vulnerable</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">100</span></a></li>
-<li><a href="#letter-w"><span class="t-letter">W</span><span class="t-range" lang="en">wage – wry</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">130</span></a></li>
+<li><a href="#letter-w"><span class="t-letter">W</span><span class="t-range" lang="en">wage – wry</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">132</span></a></li>
 <li><a href="#letter-x"><span class="t-letter">X</span><span class="t-range" lang="en">xenophobia – xerox</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">5</span></a></li>
-<li><a href="#letter-y"><span class="t-letter">Y</span><span class="t-range" lang="en">yacht – youthful</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">17</span></a></li>
-<li><a href="#letter-z"><span class="t-letter">Z</span><span class="t-range" lang="en">zany – zygote</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">16</span></a></li>
+<li><a href="#letter-y"><span class="t-letter">Y</span><span class="t-range" lang="en">yacht – yummy</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">18</span></a></li>
+<li><a href="#letter-z"><span class="t-letter">Z</span><span class="t-range" lang="en">zany – zygote</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">17</span></a></li>
 <li><a href="#collocations"><span class="t-letter" style="width:auto;font-size:18px">Collocations</span><span class="t-range">Words that go together</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">819</span></a></li>
 <li><a href="#idioms"><span class="t-letter" style="width:auto;font-size:18px">Idioms &amp; Phrases</span><span class="t-range">Speaking and writing expressions</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">638</span></a></li>
 <li><a href="#phrasal-verbs"><span class="t-letter" style="width:auto;font-size:18px">Phrasal Verbs</span><span class="t-range">Verbs with particles and prepositions</span><span class="t-dots" aria-hidden="true"></span><span class="t-count">500</span></a></li>
@@ -486,7 +488,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 1</p>
       <h2 id="h-A">A<span class="lc">a</span></h2>
       <p class="chap-range" lang="en"><span>abandon</span> — <span>axis</span></p>
-      <p class="chap-count">372 words</p>
+      <p class="chap-count">378 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -762,6 +764,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Pupils who are absent for more than a week need a doctor's note.<span class="sense"><span class="sn">2.</span> Basic facilities are completely absent in many rural clinics.</span><span class="sense"><span class="sn">3.</span> He gave me an absent smile and went on reading.</span><span class="sense"><span class="sn">4.</span> Several ministers absented themselves from the vote.</span></td>
 <td class="syn" lang="en">away, missing, not present; lacking; distracted</td>
 <td class="ant" lang="en">present, attending</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">absent-minded</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> absent-mindedly</span></th>
+<td class="pron"><span class="bpron" lang="bn">অ্যাবসেন্ট-মাইন্ডেড</span><span class="ipa" lang="en">/ˌæbsənt ˈmaɪndɪd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">tending to forget things, often because thinking of something else</td>
+<td class="bn" lang="bn">ভুলোমনা</td>
+<td class="ex" lang="en">My absent-minded uncle often leaves his glasses in the fridge.</td>
+<td class="syn" lang="en">forgetful, distracted, scatterbrained</td>
+<td class="ant" lang="en">attentive, alert</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">absolute</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> absolutely, absolutism</span></th>
@@ -1643,6 +1655,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">embrace, take up, accept</td>
 <td class="ant" lang="en">reject, abandon</td>
 </tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">adorable</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> adore, adoration, adorably, adoring</span></th>
+<td class="pron"><span class="bpron" lang="bn">অ্যাডোরেবল</span><span class="ipa" lang="en">/əˈdɔːrəbl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">very attractive and easy to love, especially because small or young</td>
+<td class="bn" lang="bn">খুবই আদুরে, মনকাড়া</td>
+<td class="ex" lang="en">My neighbour's baby is absolutely adorable with her chubby cheeks.</td>
+<td class="syn" lang="en">lovable, cute, charming, sweet</td>
+<td class="ant" lang="en">unlovable, repulsive</td>
+</tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">adorn</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> adornment, adorned</span></th>
 <td class="pron"><span class="bpron" lang="bn">অ্যাডর্ন</span><span class="ipa" lang="en">/əˈdɔːn/</span></td>
@@ -2102,6 +2124,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Violent games may make children aggressive.<span class="sense"><span class="sn">2.</span> The company launched an aggressive marketing campaign.</span></td>
 <td class="syn" lang="en">hostile, violent, combative</td>
 <td class="ant" lang="en">peaceful, gentle, calm</td>
+</tr>
+<tr data-topics="t20 t20.4" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">aghast</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
+<td class="pron"><span class="bpron" lang="bn">আগাস্ট</span><span class="ipa" lang="en">/əˈɡɑːst/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">filled with horror and shock</td>
+<td class="bn" lang="bn">আতঙ্কে স্তম্ভিত</td>
+<td class="ex" lang="en">She stared aghast at the damage the flood had caused.</td>
+<td class="syn" lang="en">horrified, appalled, shocked</td>
+<td class="ant" lang="en">pleased, unmoved</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">agility</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> agile, agilely</span></th>
@@ -2712,6 +2744,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Use a personal anecdote in Speaking Part 2.</td>
 <td class="syn" lang="en">story, tale, account</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">angelic</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> angel, angelically</span></th>
+<td class="pron"><span class="bpron" lang="bn">অ্যানজেলিক</span><span class="ipa" lang="en">/ænˈdʒelɪk/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">very good, kind or beautiful, like an angel</td>
+<td class="bn" lang="bn">দেবদূতের মতো নিষ্পাপ</td>
+<td class="ex" lang="en">The child had an angelic smile.</td>
+<td class="syn" lang="en">innocent, cherubic, saintly</td>
+<td class="ant" lang="en">devilish, wicked</td>
 </tr>
 <tr data-topics="t20 t20.4" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">anguished</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> anguish</span></th>
@@ -3342,6 +3384,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Problems arise when cities grow too fast.<span class="sense"><span class="sn">2.</span> The congregation arose to sing.</span></td>
 <td class="syn" lang="en">occur, emerge, appear</td>
 <td class="ant" lang="en">disappear</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">aromatic</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> aroma</span></th>
+<td class="pron"><span class="bpron" lang="bn">অ্যারোম্যাটিক</span><span class="ipa" lang="en">/ˌærəˈmætɪk/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">having a pleasant, noticeable smell</td>
+<td class="bn" lang="bn">সুগন্ধি</td>
+<td class="ex" lang="en">Bangladeshi biryani is cooked with aromatic spices like cardamom.</td>
+<td class="syn" lang="en">fragrant, scented, perfumed</td>
+<td class="ant" lang="en">odourless, foul</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">arrogant</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> arrogance, arrogantly</span></th>
@@ -4204,6 +4256,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ant" lang="en">ignorance, unawareness</td>
 </tr>
 <tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">awesome</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> awe, awesomely</span></th>
+<td class="pron"><span class="bpron" lang="bn">অসাম</span><span class="ipa" lang="en">/ˈɔːsəm/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> very impressive and causing feelings of admiration or fear<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (informal) extremely good</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> বিস্ময়কর ও ভয়জাগানো<span class="sense"><span class="sn">2.</span> দারুণ</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The awesome power of the waves destroyed the sea wall.<span class="sense"><span class="sn">2.</span> The concert last night was awesome!</span></td>
+<td class="syn" lang="en">amazing, impressive, breathtaking</td>
+<td class="ant" lang="en">ordinary, unimpressive</td>
+</tr>
+<tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">awkward</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> awkwardly, awkwardness</span></th>
 <td class="pron"><span class="bpron" lang="bn">অকওয়ার্ড</span><span class="ipa" lang="en">/ˈɔː.kwəd/</span></td>
 <td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
@@ -4235,7 +4297,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 2</p>
       <h2 id="h-B">B<span class="lc">b</span></h2>
       <p class="chap-range" lang="en"><span>backbone</span> — <span>byword</span></p>
-      <p class="chap-count">301 words</p>
+      <p class="chap-count">305 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -5281,6 +5343,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Shoppers face a bewildering range of choices.</td>
 <td class="syn" lang="en">confusing, baffling, perplexing</td>
 <td class="ant" lang="en">clear</td>
+</tr>
+<tr data-topics="" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">bewitching</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> bewitch, bewitched</span></th>
+<td class="pron"><span class="bpron" lang="bn">বিউইচিং</span><span class="ipa" lang="en">/bɪˈwɪtʃɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">so beautiful or attractive that you cannot think of anything else</td>
+<td class="bn" lang="bn">মোহময়, বশ করা</td>
+<td class="ex" lang="en">The sunset over the Bay of Bengal was bewitching.</td>
+<td class="syn" lang="en">enchanting, captivating, alluring</td>
+<td class="ant" lang="en">repellent, dull</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">beyond</span><span class="band b6" title="IELTS Band 6">6</span></th>
@@ -6432,6 +6504,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">fight, scuffle, fracas, clash</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">brawny</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> brawn</span></th>
+<td class="pron"><span class="bpron" lang="bn">ব্রনি</span><span class="ipa" lang="en">/ˈbrɔːni/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">big and strong with powerful muscles</td>
+<td class="bn" lang="bn">পেশিবহুল</td>
+<td class="ex" lang="en">The brawny workers lifted the heavy logs with ease.</td>
+<td class="syn" lang="en">muscular, burly, strong</td>
+<td class="ant" lang="en">weak, puny</td>
+</tr>
 <tr data-topics="t6 t6.1" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">brazen</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> brazenly, brazenness</span></th>
 <td class="pron"><span class="bpron" lang="bn">ব্রেইজ্‌ন</span><span class="ipa" lang="en">/ˈbreɪzn/</span></td>
@@ -6842,6 +6924,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">globule, blister; boom</td>
 <td class="ant" lang="en">crash</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">bubbly</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">বাবলি</span><span class="ipa" lang="en">/ˈbʌbli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (of a person) lively and cheerful<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> full of bubbles</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> প্রাণোচ্ছল<span class="sense"><span class="sn">2.</span> বুদবুদে ভরা</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> My cousin has a bubbly personality and makes friends easily.<span class="sense"><span class="sn">2.</span> She ordered a bubbly fruit drink.</span></td>
+<td class="syn" lang="en">lively, vivacious, cheerful</td>
+<td class="ant" lang="en">dull, gloomy</td>
+</tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">buckle</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> buckles, buckled, buckling</span></th>
 <td class="pron"><span class="bpron" lang="bn">বাক্‌ল</span><span class="ipa" lang="en">/ˈbʌkl/</span></td>
@@ -7083,6 +7175,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ant" lang="en">exhumation</td>
 </tr>
 <tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">burly</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">বার্লি</span><span class="ipa" lang="en">/ˈbɜːli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(of a man) big and strong</td>
+<td class="bn" lang="bn">বিশালদেহী</td>
+<td class="ex" lang="en">Two burly security guards stood at the door.</td>
+<td class="syn" lang="en">brawny, hefty, strapping</td>
+<td class="ant" lang="en">slight, puny</td>
+</tr>
+<tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">burning</span><span class="band b7" title="IELTS Band 7">7</span></th>
 <td class="pron"><span class="bpron" lang="bn">বার্নিং</span><span class="ipa" lang="en">/ˈbɜː.nɪŋ/</span></td>
 <td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
@@ -7274,7 +7376,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 3</p>
       <h2 id="h-C">C<span class="lc">c</span></h2>
       <p class="chap-range" lang="en"><span>cabinet</span> — <span>cynical</span></p>
-      <p class="chap-count">560 words</p>
+      <p class="chap-count">574 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -7830,6 +7932,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> The newspaper printed a caricature of the minister with an enormous nose.<span class="sense"><span class="sn">2.</span> Young people are often caricatured as lazy and addicted to their phones.</span></td>
 <td class="syn" lang="en">cartoon, parody, satire</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">caring</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">কেয়ারিং</span><span class="ipa" lang="en">/ˈkeərɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="noun">n.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> kind and helpful, and showing that you care about others<span class="sense"><span class="sn">2.</span> <i class="spos">n.</i> the work of looking after people</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> যত্নশীল<span class="sense"><span class="sn">2.</span> সেবা, পরিচর্যা</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Nurses need to be patient and caring.<span class="sense"><span class="sn">2.</span> Many women still do most of the caring for elderly relatives.</span></td>
+<td class="syn" lang="en">kind, compassionate, loving</td>
+<td class="ant" lang="en">uncaring, cold</td>
 </tr>
 <tr data-topics="t12 t12.3 t18 t18.6" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">carnival</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> carnivals</span></th>
@@ -8481,6 +8593,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">aid organisation, foundation, generosity</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">charming</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> charm, charmingly, charmer</span></th>
+<td class="pron"><span class="bpron" lang="bn">চার্মিং</span><span class="ipa" lang="en">/ˈtʃɑːmɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> very pleasant or attractive<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of a person) polite, friendly and likeable in a way that makes people like you</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> মনোমুগ্ধকর, মনোরম<span class="sense"><span class="sn">2.</span> আকর্ষণীয় ও মিষ্টভাষী (ব্যক্তি)</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> We stayed in a charming little guesthouse by the river.<span class="sense"><span class="sn">2.</span> Our tour guide was a charming old man who told wonderful stories.</span></td>
+<td class="syn" lang="en">delightful, appealing, enchanting</td>
+<td class="ant" lang="en">unpleasant, repellent</td>
+</tr>
 <tr data-topics="t9 t9.4 t15 t15.5" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">charter</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> charters, chartered</span></th>
 <td class="pron"><span class="bpron" lang="bn">চার্টার</span><span class="ipa" lang="en">/ˈtʃɑːtə(r)/</span></td>
@@ -8541,6 +8663,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">barrier, roadblock</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">cheeky</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> cheekily, cheek</span></th>
+<td class="pron"><span class="bpron" lang="bn">চিকি</span><span class="ipa" lang="en">/ˈtʃiːki/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">slightly rude or disrespectful, often in a funny way</td>
+<td class="bn" lang="bn">দুষ্টু-বেয়াদব (মজার ভঙ্গিতে)</td>
+<td class="ex" lang="en">The boy gave his teacher a cheeky grin.</td>
+<td class="syn" lang="en">impudent, mischievous, saucy</td>
+<td class="ant" lang="en">polite, respectful</td>
+</tr>
 <tr data-topics="t20 t20.3 t20.4" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">cheerful</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> cheerfully, cheerfulness, cheer</span></th>
 <td class="pron"><span class="bpron" lang="bn">চিয়ারফুল</span><span class="ipa" lang="en">/ˈtʃɪəfl/</span></td>
@@ -8570,6 +8702,26 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">We should cherish our cultural traditions.</td>
 <td class="syn" lang="en">treasure, value, prize</td>
 <td class="ant" lang="en">neglect, disregard</td>
+</tr>
+<tr data-topics="" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">cherubic</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
+<td class="pron"><span class="bpron" lang="bn">চেরুবিক</span><span class="ipa" lang="en">/tʃəˈruːbɪk/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">having a round, sweet, innocent face like a small child</td>
+<td class="bn" lang="bn">শিশুর মতো নিষ্পাপ মুখের</td>
+<td class="ex" lang="en">The singer had a cherubic face and a powerful voice.</td>
+<td class="syn" lang="en">angelic, innocent, chubby-cheeked</td>
+<td class="ant" lang="en">sinister</td>
+</tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">chic</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">শিক</span><span class="ipa" lang="en">/ʃiːk/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="noun">n.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> fashionable and elegant<span class="sense"><span class="sn">2.</span> <i class="spos">n.</i> stylish elegance</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> কেতাদুরস্ত, রুচিশীল<span class="sense"><span class="sn">2.</span> রুচিশীল সৌন্দর্য</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The hotel lobby has a chic, minimalist design.<span class="sense"><span class="sn">2.</span> Parisian women are often admired for their effortless chic.</span></td>
+<td class="syn" lang="en">stylish, elegant, fashionable</td>
+<td class="ant" lang="en">unfashionable, dowdy</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">chiefly</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> chief</span></th>
@@ -8620,6 +8772,26 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Brick kiln chimneys release thick smoke around Dhaka every winter.</td>
 <td class="syn" lang="en">flue, smokestack</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">chirpy</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> chirp</span></th>
+<td class="pron"><span class="bpron" lang="bn">চার্পি</span><span class="ipa" lang="en">/ˈtʃɜːpi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(informal) lively and cheerful</td>
+<td class="bn" lang="bn">হাসিখুশি, ফুরফুরে</td>
+<td class="ex" lang="en">You're very chirpy this morning!</td>
+<td class="syn" lang="en">cheerful, perky, bright</td>
+<td class="ant" lang="en">glum, gloomy</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">chivalrous</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> chivalry, chivalrously</span></th>
+<td class="pron"><span class="bpron" lang="bn">শিভালরাস</span><span class="ipa" lang="en">/ˈʃɪvlrəs/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(of a man) polite and kind, especially towards women</td>
+<td class="bn" lang="bn">বীরোচিত ভদ্র</td>
+<td class="ex" lang="en">It was chivalrous of him to give up his seat for the elderly lady.</td>
+<td class="syn" lang="en">gallant, courteous, gentlemanly</td>
+<td class="ant" lang="en">rude, discourteous</td>
 </tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">chlorophyll</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
@@ -8710,6 +8882,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Describe the stages in chronological order.</td>
 <td class="syn" lang="en">sequential, consecutive</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">chubby</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">চাবি</span><span class="ipa" lang="en">/ˈtʃʌbi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">slightly fat in a way that looks pleasant</td>
+<td class="bn" lang="bn">গোলগাল, নাদুসনুদুস</td>
+<td class="ex" lang="en">The baby reached out with her chubby little hands.</td>
+<td class="syn" lang="en">plump, podgy, rounded</td>
+<td class="ant" lang="en">skinny, thin</td>
 </tr>
 <tr data-topics="t12 t12.6" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">chunk</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> chunks, chunking</span></th>
@@ -8980,6 +9162,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> A clerical error meant that hundreds of students received the wrong results.<span class="sense"><span class="sn">2.</span> The priest wore a white clerical collar.</span></td>
 <td class="syn" lang="en">administrative, office; religious</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">clever</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> cleverly, cleverness</span></th>
+<td class="pron"><span class="bpron" lang="bn">ক্লেভার</span><span class="ipa" lang="en">/ˈklevə(r)/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> quick at learning and understanding things<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> showing skill or originality</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> good with your hands (clever with)</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> বুদ্ধিমান<span class="sense"><span class="sn">2.</span> চতুর, কৌশলী</span><span class="sense"><span class="sn">3.</span> হাতের কাজে দক্ষ</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> She is clever enough to solve the puzzle in minutes.<span class="sense"><span class="sn">2.</span> It was a clever idea to use old bottles as plant pots.</span><span class="sense"><span class="sn">3.</span> He's very clever with tools.</span></td>
+<td class="syn" lang="en">intelligent, bright, smart</td>
+<td class="ant" lang="en">stupid, dull</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">cliché</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -11611,6 +11803,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">fleet, column, procession</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">cool</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> coolness, coolly</span></th>
+<td class="pron"><span class="bpron" lang="bn">কুল</span><span class="ipa" lang="en">/kuːl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="verb">v.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> fairly cold in a pleasant way<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> calm and not excited</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> (informal) fashionable or very good</span><span class="sense"><span class="sn">4.</span> <i class="spos">adj.</i> unfriendly</span><span class="sense"><span class="sn">5.</span> <i class="spos">v.</i> to become or make colder</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> শীতল, ঠান্ডা<span class="sense"><span class="sn">2.</span> শান্ত, ধীরস্থির</span><span class="sense"><span class="sn">3.</span> দারুণ, স্টাইলিশ</span><span class="sense"><span class="sn">4.</span> অনাগ্রহী, শীতল</span><span class="sense"><span class="sn">5.</span> ঠান্ডা হওয়া বা করা</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The evenings are cool in the hills.<span class="sense"><span class="sn">2.</span> She stayed cool during the job interview.</span><span class="sense"><span class="sn">3.</span> He thinks his new sunglasses look cool.</span><span class="sense"><span class="sn">4.</span> They gave us a cool reception.</span><span class="sense"><span class="sn">5.</span> Let the cake cool before cutting it.</span></td>
+<td class="syn" lang="en">chilly, calm, trendy</td>
+<td class="ant" lang="en">warm, anxious</td>
+</tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">cooperate</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> cooperation, cooperative, cooperatively, cooperating</span></th>
 <td class="pron"><span class="bpron" lang="bn">কোঅপারেইট</span><span class="ipa" lang="en">/kəʊˈɒp.ər.eɪt/</span></td>
@@ -12311,6 +12513,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">belief, faith, doctrine</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">creepy</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> creep</span></th>
+<td class="pron"><span class="bpron" lang="bn">ক্রিপি</span><span class="ipa" lang="en">/ˈkriːpi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">causing an unpleasant feeling of fear or unease</td>
+<td class="bn" lang="bn">গা শিরশির করা</td>
+<td class="ex" lang="en">There was a creepy man watching us from across the street.</td>
+<td class="syn" lang="en">eerie, disturbing, sinister</td>
+<td class="ant" lang="en">pleasant, comforting</td>
+</tr>
 <tr data-topics="t20 t20.4" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">crestfallen</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
 <td class="pron"><span class="bpron" lang="bn">ক্রেস্টফলেন</span><span class="ipa" lang="en">/ˈkrestfɔːlən/</span></td>
@@ -12360,6 +12572,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">The world faces a climate crisis.</td>
 <td class="syn" lang="en">emergency, disaster, predicament</td>
 <td class="ant" lang="en">calm, stability, solution</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">crispy</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">ক্রিসপি</span><span class="ipa" lang="en">/ˈkrɪspi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">pleasantly hard and breaking easily when bitten</td>
+<td class="bn" lang="bn">মচমচে</td>
+<td class="ex" lang="en">I love crispy fried onions on top of my rice.</td>
+<td class="syn" lang="en">crunchy, crisp, brittle</td>
+<td class="ant" lang="en">soggy, soft</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">criteria</span><span class="band b6" title="IELTS Band 6">6</span></th>
@@ -12491,6 +12713,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">disintegrate, decay, collapse</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t14 t14.1" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">crunchy</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> crunch</span></th>
+<td class="pron"><span class="bpron" lang="bn">ক্রাঞ্চি</span><span class="ipa" lang="en">/ˈkrʌntʃi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">firm and making a loud noise when you bite it</td>
+<td class="bn" lang="bn">কুড়মুড়ে</td>
+<td class="ex" lang="en">Raw carrots are crunchy and healthy snacks.</td>
+<td class="syn" lang="en">crisp, crispy</td>
+<td class="ant" lang="en">soft, mushy</td>
+</tr>
 <tr data-topics="t5 t5.5" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">crusade</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> crusades, crusader</span></th>
 <td class="pron"><span class="bpron" lang="bn">ক্রুসেড</span><span class="ipa" lang="en">/kruːˈseɪd/</span></td>
@@ -12550,6 +12782,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Many employees dislike working in small, open cubicles.</td>
 <td class="syn" lang="en">booth, compartment, stall</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">cuddly</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> cuddle</span></th>
+<td class="pron"><span class="bpron" lang="bn">কাডলি</span><span class="ipa" lang="en">/ˈkʌdli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> soft and pleasant to hold close<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of a person) slightly plump in a pleasant, attractive way</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> জড়িয়ে ধরার মতো নরম<span class="sense"><span class="sn">2.</span> গোলগাল ও আদুরে</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> She still sleeps with a cuddly toy rabbit.<span class="sense"><span class="sn">2.</span> Her grandfather was a warm, cuddly man with a white beard.</span></td>
+<td class="syn" lang="en">huggable, soft, cosy</td>
+<td class="ant" lang="en">prickly, stiff</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">cuisine</span><span class="band b6" title="IELTS Band 6">6</span></th>
@@ -12902,8 +13144,8 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
     <div class="chap-meta">
       <p class="chap-kicker">Chapter 4</p>
       <h2 id="h-D">D<span class="lc">d</span></h2>
-      <p class="chap-range" lang="en"><span>dairy</span> — <span>dystopia</span></p>
-      <p class="chap-count">375 words</p>
+      <p class="chap-range" lang="en"><span>dainty</span> — <span>dystopia</span></p>
+      <p class="chap-count">380 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -12920,6 +13162,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
         <th scope="col">Antonyms</th>
       </tr></thead>
       <tbody>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">dainty</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> daintily</span></th>
+<td class="pron"><span class="bpron" lang="bn">ডেইন্টি</span><span class="ipa" lang="en">/ˈdeɪnti/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> small, delicate and pretty<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of food) small and pleasant to eat</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> ছোট, নাজুক ও সুন্দর<span class="sense"><span class="sn">2.</span> ছোট ও সুস্বাদু (খাবার)</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> She served tea in dainty porcelain cups.<span class="sense"><span class="sn">2.</span> The café is famous for its dainty sandwiches and cakes.</span></td>
+<td class="syn" lang="en">delicate, petite, graceful</td>
+<td class="ant" lang="en">clumsy, heavy</td>
+</tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">dairy</span><span class="band b7" title="IELTS Band 7">7</span></th>
 <td class="pron"><span class="bpron" lang="bn">ডেয়ারি</span><span class="ipa" lang="en">/ˈdeə.ri/</span></td>
@@ -12969,6 +13221,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> The firefighters carried out a daring rescue.<span class="sense"><span class="sn">2.</span> The film was praised for its daring storyline.</span><span class="sense"><span class="sn">3.</span> The mission required great daring and skill.</span></td>
 <td class="syn" lang="en">bold, brave, adventurous</td>
 <td class="ant" lang="en">timid, cautious</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">darling</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">ডার্লিং</span><span class="ipa" lang="en">/ˈdɑːlɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="noun">n.</abbr> / <abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> a way of addressing someone you love<span class="sense"><span class="sn">2.</span> <i class="spos">n.</i> a person who is very popular with a particular group</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> much loved; very attractive</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> প্রিয়, সোনা (সম্বোধন)<span class="sense"><span class="sn">2.</span> প্রিয়পাত্র</span><span class="sense"><span class="sn">3.</span> খুব প্রিয়; চমৎকার</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Come here, darling, and look at this.<span class="sense"><span class="sn">2.</span> The young actor became the darling of the critics.</span><span class="sense"><span class="sn">3.</span> What a darling little cottage!</span></td>
+<td class="syn" lang="en">dear, sweetheart, favourite</td>
+<td class="ant" lang="en">enemy</td>
 </tr>
 <tr data-topics="t3 t3.5 t11 t11.6" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">database</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -13619,6 +13881,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Passengers faced long delays at the airport because of heavy fog.<span class="sense"><span class="sn">2.</span> Many couples now delay having children until their thirties.</span><span class="sense"><span class="sn">3.</span> Road works delayed the ambulance by nearly twenty minutes.</span></td>
 <td class="syn" lang="en">postponement, hold-up, lag</td>
 <td class="ant" lang="en">acceleration</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">delectable</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
+<td class="pron"><span class="bpron" lang="bn">ডিলেক্টেবল</span><span class="ipa" lang="en">/dɪˈlektəbl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">extremely pleasant to taste or look at</td>
+<td class="bn" lang="bn">অতি সুস্বাদু, লোভনীয়</td>
+<td class="ex" lang="en">The bakery displayed a delectable range of cakes.</td>
+<td class="syn" lang="en">delicious, scrumptious, appetising</td>
+<td class="ant" lang="en">unappetising, disgusting</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">delegate</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> delegation, delegated</span></th>
@@ -14939,6 +15211,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Despite her diminutive size, she was a powerful athlete.<span class="sense"><span class="sn">2.</span> 'Bob' is a diminutive of 'Robert'.</span></td>
 <td class="syn" lang="en">tiny, small, petite</td>
 <td class="ant" lang="en">huge, giant</td>
+</tr>
+<tr data-topics="t16 t16.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">dingy</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> dinginess</span></th>
+<td class="pron"><span class="bpron" lang="bn">ডিনজি</span><span class="ipa" lang="en">/ˈdɪndʒi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">dark and dirty</td>
+<td class="bn" lang="bn">অন্ধকার ও নোংরা</td>
+<td class="ex" lang="en">Many students live in dingy rooms near the university.</td>
+<td class="syn" lang="en">gloomy, drab, grimy</td>
+<td class="ant" lang="en">bright, clean</td>
 </tr>
 <tr data-topics="t10 t10.1" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">dinosaur</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> dinosaurs</span></th>
@@ -16310,6 +16592,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">—</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">drab</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> drabness</span></th>
+<td class="pron"><span class="bpron" lang="bn">ড্র্যাব</span><span class="ipa" lang="en">/dræb/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">without colour or interest; boring</td>
+<td class="bn" lang="bn">নিষ্প্রভ, একঘেয়ে</td>
+<td class="ex" lang="en">The city centre was full of drab grey buildings.</td>
+<td class="syn" lang="en">dull, dreary, colourless</td>
+<td class="ant" lang="en">bright, colourful</td>
+</tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">draft</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> drafted</span></th>
 <td class="pron"><span class="bpron" lang="bn">ড্রাফট</span><span class="ipa" lang="en">/drɑːft/</span></td>
@@ -16682,7 +16974,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 5</p>
       <h2 id="h-E">E<span class="lc">e</span></h2>
       <p class="chap-range" lang="en"><span>e-learning</span> — <span>eyewitness</span></p>
-      <p class="chap-count">268 words</p>
+      <p class="chap-count">272 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -16928,6 +17220,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Free primary education has greatly increased literacy in Bangladesh.<span class="sense"><span class="sn">2.</span> Health education campaigns teach mothers about safe drinking water.</span><span class="sense"><span class="sn">3.</span> She was educated at a girls' school in Rajshahi.</span><span class="sense"><span class="sn">4.</span> Campaigns aim to educate the public about the dangers of plastic.</span></td>
 <td class="syn" lang="en">schooling, teaching, learning</td>
 <td class="ant" lang="en">ignorance</td>
+</tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">eerie</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> eerily, eeriness</span></th>
+<td class="pron"><span class="bpron" lang="bn">ইয়ারি</span><span class="ipa" lang="en">/ˈɪəri/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">strange and frightening</td>
+<td class="bn" lang="bn">গা ছমছমে, অদ্ভুত ভীতিকর</td>
+<td class="ex" lang="en">An eerie silence fell over the empty building.</td>
+<td class="syn" lang="en">spooky, creepy, uncanny</td>
+<td class="ant" lang="en">comforting, normal</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">effective</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> effectively, effectiveness, effect</span></th>
@@ -17530,6 +17832,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ant" lang="en">repeal</td>
 </tr>
 <tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">enchanting</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> enchant, enchanted, enchantment</span></th>
+<td class="pron"><span class="bpron" lang="bn">এনচান্টিং</span><span class="ipa" lang="en">/ɪnˈtʃɑːntɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">very pleasant or attractive in a way that seems almost magical</td>
+<td class="bn" lang="bn">মোহনীয়, জাদুময়</td>
+<td class="ex" lang="en">The old town looks enchanting at night when the lanterns are lit.</td>
+<td class="syn" lang="en">captivating, delightful, magical</td>
+<td class="ant" lang="en">dull, unappealing</td>
+</tr>
+<tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">encompass</span><span class="band b7" title="IELTS Band 7">7</span></th>
 <td class="pron"><span class="bpron" lang="bn">ইনকামপাস</span><span class="ipa" lang="en">/ɪnˈkʌm.pəs/</span></td>
 <td class="pos" lang="en"><abbr title="verb">v.</abbr></td>
@@ -17588,6 +17900,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Plastic waste endangers sea life.</td>
 <td class="syn" lang="en">threaten, risk, jeopardise</td>
 <td class="ant" lang="en">protect, safeguard</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">endearing</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> endear, endearingly, endearment</span></th>
+<td class="pron"><span class="bpron" lang="bn">এনডিয়ারিং</span><span class="ipa" lang="en">/ɪnˈdɪərɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">making people feel love or affection</td>
+<td class="bn" lang="bn">স্নেহ জাগানো, মন কাড়া</td>
+<td class="ex" lang="en">He has an endearing habit of laughing at his own jokes.</td>
+<td class="syn" lang="en">lovable, appealing, charming</td>
+<td class="ant" lang="en">off-putting, annoying</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">endeavour</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -17658,6 +17980,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Tagore has an enduring influence.</td>
 <td class="syn" lang="en">lasting, long-lasting, permanent</td>
 <td class="ant" lang="en">temporary</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">energetic</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> energy, energetically, energise</span></th>
+<td class="pron"><span class="bpron" lang="bn">এনার্জেটিক</span><span class="ipa" lang="en">/ˌenəˈdʒetɪk/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> having or needing a lot of energy<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> done with great force and effort</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> কর্মচঞ্চল, প্রাণশক্তিতে ভরা<span class="sense"><span class="sn">2.</span> জোরালো</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Young children are naturally energetic.<span class="sense"><span class="sn">2.</span> The government launched an energetic campaign against smoking.</span></td>
+<td class="syn" lang="en">lively, dynamic, vigorous</td>
+<td class="ant" lang="en">lethargic, sluggish</td>
 </tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">enervated</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> enervate, enervating</span></th>
@@ -19391,7 +19723,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 6</p>
       <h2 id="h-F">F<span class="lc">f</span></h2>
       <p class="chap-range" lang="en"><span>fable</span> — <span>futile</span></p>
-      <p class="chap-count">246 words</p>
+      <p class="chap-count">252 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -19707,6 +20039,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Education is the best defence against fanaticism.</td>
 <td class="syn" lang="en">extremism, zealotry</td>
 <td class="ant" lang="en">moderation</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">fancy</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> fanciful</span></th>
+<td class="pron"><span class="bpron" lang="bn">ফ্যান্সি</span><span class="ipa" lang="en">/ˈfænsi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="verb">v.</abbr> / <abbr title="noun">n.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> decorated or complicated; expensive and fashionable<span class="sense"><span class="sn">2.</span> <i class="spos">v.</i> (British, informal) to want or like</span><span class="sense"><span class="sn">3.</span> <i class="spos">n.</i> a liking or desire</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> জমকালো, দামি<span class="sense"><span class="sn">2.</span> চাওয়া, পছন্দ করা</span><span class="sense"><span class="sn">3.</span> শখ, ঝোঁক</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> We had dinner at a fancy restaurant.<span class="sense"><span class="sn">2.</span> Do you fancy a cup of tea?</span><span class="sense"><span class="sn">3.</span> She took a fancy to the little house by the lake.</span></td>
+<td class="syn" lang="en">elaborate, luxurious; want</td>
+<td class="ant" lang="en">plain, simple</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">fantasy</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> fantasise, fantastic, fantastical</span></th>
@@ -20408,6 +20750,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">set, steady, stable</td>
 <td class="ant" lang="en">variable, flexible</td>
 </tr>
+<tr data-topics="t20 t20.4" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">flabbergasted</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">ফ্ল্যাবারগাস্টেড</span><span class="ipa" lang="en">/ˈflæbəɡɑːstɪd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(informal) extremely surprised</td>
+<td class="bn" lang="bn">হতবাক</td>
+<td class="ex" lang="en">I was flabbergasted when I saw the price of the ticket.</td>
+<td class="syn" lang="en">astounded, dumbfounded, stunned</td>
+<td class="ant" lang="en">unsurprised</td>
+</tr>
 <tr data-topics="t12 t12.3" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">flag</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> flags, flagged, flagging</span></th>
 <td class="pron"><span class="bpron" lang="bn">ফ্ল্যাগ</span><span class="ipa" lang="en">/flæɡ/</span></td>
@@ -20738,6 +21090,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">blush, rinse, wealthy</td>
 <td class="ant" lang="en">pale</td>
 </tr>
+<tr data-topics="t20 t20.4" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">flustered</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> fluster</span></th>
+<td class="pron"><span class="bpron" lang="bn">ফ্লাস্টার্ড</span><span class="ipa" lang="en">/ˈflʌstəd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">nervous and confused because of too much to do or too little time</td>
+<td class="bn" lang="bn">হকচকিয়ে যাওয়া, অস্থির</td>
+<td class="ex" lang="en">She got flustered when the examiner asked an unexpected question.</td>
+<td class="syn" lang="en">agitated, rattled, confused</td>
+<td class="ant" lang="en">calm, composed</td>
+</tr>
 <tr data-topics="t3 t3.6" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">flux</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
 <td class="pron"><span class="bpron" lang="bn">ফ্লাক্স</span><span class="ipa" lang="en">/flʌks/</span></td>
@@ -20857,6 +21219,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Her cooking videos have earned her over a million followers.<span class="sense"><span class="sn">2.</span> The religious leader was respected by thousands of followers.</span><span class="sense"><span class="sn">3.</span> Some people are natural leaders, while others prefer to be followers.</span></td>
 <td class="syn" lang="en">subscriber, fan, supporter, disciple</td>
 <td class="ant" lang="en">leader</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">foolish</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> fool, foolishly, foolishness</span></th>
+<td class="pron"><span class="bpron" lang="bn">ফুলিশ</span><span class="ipa" lang="en">/ˈfuːlɪʃ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> not showing good judgement<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> feeling embarrassed</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> নির্বোধ, বোকামিপূর্ণ<span class="sense"><span class="sn">2.</span> বোকা বোকা লাগা</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> It would be foolish to drive in this storm.<span class="sense"><span class="sn">2.</span> I felt foolish when I realised my mistake.</span></td>
+<td class="syn" lang="en">silly, unwise, stupid</td>
+<td class="ant" lang="en">wise, sensible</td>
 </tr>
 <tr data-topics="t11 t11.3" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">footage</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -21458,6 +21830,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">abnormal, unusual, enthusiast</td>
 <td class="ant" lang="en">normal</td>
 </tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">freckled</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> freckle</span></th>
+<td class="pron"><span class="bpron" lang="bn">ফ্রেকল্ড</span><span class="ipa" lang="en">/ˈfrekld/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">having small light-brown spots on the skin</td>
+<td class="bn" lang="bn">তিলযুক্ত (মুখ)</td>
+<td class="ex" lang="en">He was a red-haired boy with a freckled face.</td>
+<td class="syn" lang="en">spotted, speckled</td>
+<td class="ant" lang="en">unblemished</td>
+</tr>
 <tr data-topics="t9 t9.4" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">freedom</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> free, freely</span></th>
 <td class="pron"><span class="bpron" lang="bn">ফ্রিডাম</span><span class="ipa" lang="en">/ˈfriː.dəm/</span></td>
@@ -21517,6 +21899,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Floods are becoming more frequent in coastal areas.<span class="sense"><span class="sn">2.</span> Students frequent the café near the university.</span></td>
 <td class="syn" lang="en">regular, common, recurrent</td>
 <td class="ant" lang="en">rare, infrequent, occasional</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">fresh</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> freshly, freshness, freshen</span></th>
+<td class="pron"><span class="bpron" lang="bn">ফ্রেশ</span><span class="ipa" lang="en">/freʃ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (of food) recently produced, not frozen or preserved<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> new or different</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> (of air or water) clean and cool</span><span class="sense"><span class="sn">4.</span> <i class="spos">adj.</i> full of energy; not tired</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> টাটকা<span class="sense"><span class="sn">2.</span> নতুন</span><span class="sense"><span class="sn">3.</span> নির্মল</span><span class="sense"><span class="sn">4.</span> ঝরঝরে</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> We buy fresh fish from the market every morning.<span class="sense"><span class="sn">2.</span> The new manager brought fresh ideas to the company.</span><span class="sense"><span class="sn">3.</span> Open the window and let in some fresh air.</span><span class="sense"><span class="sn">4.</span> I felt fresh after a good night's sleep.</span></td>
+<td class="syn" lang="en">new, raw, crisp</td>
+<td class="ant" lang="en">stale, rotten</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">freshwater</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -21880,7 +22272,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 7</p>
       <h2 id="h-G">G<span class="lc">g</span></h2>
       <p class="chap-range" lang="en"><span>gadget</span> — <span>gym</span></p>
-      <p class="chap-count">164 words</p>
+      <p class="chap-count">168 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -22306,6 +22698,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Science fiction is my favourite genre.</td>
 <td class="syn" lang="en">category, style, type</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">gentle</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> gently, gentleness</span></th>
+<td class="pron"><span class="bpron" lang="bn">জেন্টল</span><span class="ipa" lang="en">/ˈdʒentl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> calm, kind and soft in manner<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> not strong or extreme</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> (of a slope) not steep</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> কোমল, নম্র<span class="sense"><span class="sn">2.</span> মৃদু</span><span class="sense"><span class="sn">3.</span> ঢালু নয় এমন, মৃদু ঢাল</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> My father is a gentle man who never raises his voice.<span class="sense"><span class="sn">2.</span> A gentle breeze was blowing from the sea.</span><span class="sense"><span class="sn">3.</span> The path climbs a gentle slope to the temple.</span></td>
+<td class="syn" lang="en">kind, mild, tender</td>
+<td class="ant" lang="en">harsh, rough</td>
 </tr>
 <tr data-topics="t5 t5.1" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">gentrification</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -22777,6 +23179,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">aim, objective, target, ambition</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">good-natured</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> good-naturedly</span></th>
+<td class="pron"><span class="bpron" lang="bn">গুড-নেচার্ড</span><span class="ipa" lang="en">/ˌɡʊd ˈneɪtʃəd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">kind, friendly and patient</td>
+<td class="bn" lang="bn">সদাশয়, ভালো স্বভাবের</td>
+<td class="ex" lang="en">The crowd was noisy but good-natured.</td>
+<td class="syn" lang="en">kind, friendly, easy-going</td>
+<td class="ant" lang="en">ill-natured, grumpy</td>
+</tr>
 <tr data-topics="t13 t13.6 t20 t20.5" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">goodwill</span><span class="band b7" title="IELTS Band 7">7</span></th>
 <td class="pron"><span class="bpron" lang="bn">গুডউইল</span><span class="ipa" lang="en">/ˌɡʊdˈwɪl/</span></td>
@@ -22836,6 +23248,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Laws govern how companies use our data.</td>
 <td class="syn" lang="en">rule, control, regulate</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">graceful</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> gracefully, gracefulness</span></th>
+<td class="pron"><span class="bpron" lang="bn">গ্রেসফুল</span><span class="ipa" lang="en">/ˈɡreɪsfl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> moving in a smooth, attractive way<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> polite and kind in a difficult situation</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> সাবলীল ও সুন্দর ভঙ্গির<span class="sense"><span class="sn">2.</span> মার্জিত, ভদ্রোচিত</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The dancer made a graceful leap across the stage.<span class="sense"><span class="sn">2.</span> He gave a graceful speech after losing the election.</span></td>
+<td class="syn" lang="en">elegant, fluid, poised</td>
+<td class="ant" lang="en">clumsy, awkward</td>
 </tr>
 <tr data-topics="t20 t20.3" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">gracious</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> graciously, graciousness</span></th>
@@ -23517,6 +23939,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">enthusiasm, zest, relish, vigour</td>
 <td class="ant" lang="en">apathy, indifference</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">gutsy</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> guts</span></th>
+<td class="pron"><span class="bpron" lang="bn">গাটসি</span><span class="ipa" lang="en">/ˈɡʌtsi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(informal) brave and determined</td>
+<td class="bn" lang="bn">সাহসী</td>
+<td class="ex" lang="en">It was a gutsy decision to leave her job and start a business.</td>
+<td class="syn" lang="en">brave, bold, plucky</td>
+<td class="ant" lang="en">cowardly, timid</td>
+</tr>
 <tr data-topics="t2 t2.6 t7 t7.4" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">guzzle</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> guzzles, guzzled, guzzling, guzzler</span></th>
 <td class="pron"><span class="bpron" lang="bn">গাজল</span><span class="ipa" lang="en">/ˈɡʌzl/</span></td>
@@ -23549,7 +23981,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 8</p>
       <h2 id="h-H">H<span class="lc">h</span></h2>
       <p class="chap-range" lang="en"><span>habitat</span> — <span>hysteria</span></p>
-      <p class="chap-count">191 words</p>
+      <p class="chap-count">197 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -23766,6 +24198,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">greeting, clasp</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">handsome</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> handsomely</span></th>
+<td class="pron"><span class="bpron" lang="bn">হ্যান্ডসাম</span><span class="ipa" lang="en">/ˈhænsəm/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (of a man) physically attractive<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of an amount) large</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> (of a building or object) attractive and impressive</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> সুদর্শন<span class="sense"><span class="sn">2.</span> বেশ বড় (পরিমাণ)</span><span class="sense"><span class="sn">3.</span> দৃষ্টিনন্দন</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Her brother is a tall, handsome young man.<span class="sense"><span class="sn">2.</span> She sold her old car for a handsome profit.</span><span class="sense"><span class="sn">3.</span> The museum is housed in a handsome Victorian building.</span></td>
+<td class="syn" lang="en">good-looking, attractive, striking</td>
+<td class="ant" lang="en">unattractive, plain</td>
+</tr>
 <tr data-topics="t4 t4.6" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">hangover</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> hangovers</span></th>
 <td class="pron"><span class="bpron" lang="bn">হ্যাংওভার</span><span class="ipa" lang="en">/ˈhæŋəʊvə(r)/</span></td>
@@ -23855,6 +24297,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Schools need both modern hardware and trained teachers to make digital learning work.<span class="sense"><span class="sn">2.</span> You can buy nails and paint at the hardware shop.</span><span class="sense"><span class="sn">3.</span> The country spends billions on military hardware.</span></td>
 <td class="syn" lang="en">equipment, devices, machinery, tools</td>
 <td class="ant" lang="en">software</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">hardworking</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">হার্ডওয়ার্কিং</span><span class="ipa" lang="en">/ˌhɑːdˈwɜːkɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">putting a lot of effort into work</td>
+<td class="bn" lang="bn">পরিশ্রমী</td>
+<td class="ex" lang="en">Farmers in our village are some of the most hardworking people I know.</td>
+<td class="syn" lang="en">diligent, industrious, conscientious</td>
+<td class="ant" lang="en">lazy, idle</td>
 </tr>
 <tr data-topics="t14 t14.5 t2 t2.5" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">hardy</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> hardier, hardiest, hardiness</span></th>
@@ -24186,6 +24638,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">sincere, genuine, earnest, deep</td>
 <td class="ant" lang="en">insincere, half-hearted</td>
 </tr>
+<tr data-topics="t20 t20.4" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">heartwarming</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">হার্টওয়ার্মিং</span><span class="ipa" lang="en">/ˈhɑːtwɔːmɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">making you feel happy because something kind or good has happened</td>
+<td class="bn" lang="bn">হৃদয় ছুঁয়ে যাওয়া আনন্দের</td>
+<td class="ex" lang="en">It was heartwarming to see the whole village help rebuild the school.</td>
+<td class="syn" lang="en">touching, moving, uplifting</td>
+<td class="ant" lang="en">heartbreaking, depressing</td>
+</tr>
 <tr data-topics="t14 t14.1" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">hearty</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> heartily, heartiness</span></th>
 <td class="pron"><span class="bpron" lang="bn">হার্টি</span><span class="ipa" lang="en">/ˈhɑːti/</span></td>
@@ -24215,6 +24677,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Heatwaves are becoming more frequent.</td>
 <td class="syn" lang="en">hot spell</td>
 <td class="ant" lang="en">cold snap</td>
+</tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">heavenly</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> heaven</span></th>
+<td class="pron"><span class="bpron" lang="bn">হেভেনলি</span><span class="ipa" lang="en">/ˈhevnli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (informal) very pleasant<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> connected with heaven or the sky</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> স্বর্গীয়, অত্যন্ত মনোরম<span class="sense"><span class="sn">2.</span> স্বর্গীয়; আকাশের</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The food at the wedding was heavenly.<span class="sense"><span class="sn">2.</span> The ancient people worshipped the heavenly bodies.</span></td>
+<td class="syn" lang="en">divine, blissful, delightful</td>
+<td class="ant" lang="en">hellish, awful</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">heavily</span><span class="band b6" title="IELTS Band 6">6</span></th>
@@ -24806,6 +25278,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">destitute, displaced</td>
 <td class="ant" lang="en">housed</td>
 </tr>
+<tr data-topics="t16 t16.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">homely</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">হোমলি</span><span class="ipa" lang="en">/ˈhəʊmli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (British) simple and comfortable, making you feel at home<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (American) not attractive</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> ঘরোয়া, আন্তরিক<span class="sense"><span class="sn">2.</span> দেখতে সাধারণ, অসুন্দর</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The guesthouse has a homely atmosphere.<span class="sense"><span class="sn">2.</span> The heroine of the story is a homely but clever girl.</span></td>
+<td class="syn" lang="en">cosy, welcoming; plain</td>
+<td class="ant" lang="en">grand; attractive</td>
+</tr>
 <tr data-topics="t4 t4.5" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">homeopathy</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> homeopath, homeopathic</span></th>
 <td class="pron"><span class="bpron" lang="bn">হোমিওপ্যাথি</span><span class="ipa" lang="en">/ˌhəʊmiˈɒpəθi/</span></td>
@@ -25065,6 +25547,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Some locals were hostile to the new factory.</td>
 <td class="syn" lang="en">aggressive, antagonistic, unfriendly</td>
 <td class="ant" lang="en">friendly, welcoming, amicable</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">hot-headed</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">হট-হেডেড</span><span class="ipa" lang="en">/ˌhɒt ˈhedɪd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">acting too quickly without thinking; easily angered</td>
+<td class="bn" lang="bn">গরম মেজাজের, হঠকারী</td>
+<td class="ex" lang="en">A hot-headed player was sent off for pushing the referee.</td>
+<td class="syn" lang="en">impetuous, rash, fiery</td>
+<td class="ant" lang="en">calm, level-headed</td>
 </tr>
 <tr data-topics="t2 t2.5 t3 t3.2" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">hotspot</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> hotspots</span></th>
@@ -25488,7 +25980,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 9</p>
       <h2 id="h-I">I<span class="lc">i</span></h2>
       <p class="chap-range" lang="en"><span>icon</span> — <span>itinerary</span></p>
-      <p class="chap-count">305 words</p>
+      <p class="chap-count">306 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -28325,6 +28817,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">funding, finance, capital</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t4 t4.6" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">invigorating</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> invigorate, invigorated</span></th>
+<td class="pron"><span class="bpron" lang="bn">ইনভিগোরেটিং</span><span class="ipa" lang="en">/ɪnˈvɪɡəreɪtɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">making you feel healthy and full of energy</td>
+<td class="bn" lang="bn">প্রাণবন্ত করে তোলে এমন</td>
+<td class="ex" lang="en">An early morning swim is really invigorating.</td>
+<td class="syn" lang="en">refreshing, energising, bracing</td>
+<td class="ant" lang="en">tiring, exhausting</td>
+</tr>
 <tr data-topics="t18 t18.1" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">invincible</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> invincibility</span></th>
 <td class="pron"><span class="bpron" lang="bn">ইনভিনসিবল</span><span class="ipa" lang="en">/ɪnˈvɪnsəbl/</span></td>
@@ -28567,7 +29069,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 10</p>
       <h2 id="h-J">J<span class="lc">j</span></h2>
       <p class="chap-range" lang="en"><span>jackpot</span> — <span>juxtaposition</span></p>
-      <p class="chap-count">38 words</p>
+      <p class="chap-count">41 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -28744,6 +29246,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">shared, common, combined</td>
 <td class="ant" lang="en">individual, separate</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">jolly</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">জলি</span><span class="ipa" lang="en">/ˈdʒɒli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="adverb">adv.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> happy and cheerful<span class="sense"><span class="sn">2.</span> <i class="spos">adv.</i> (British, informal) very</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> হাসিখুশি<span class="sense"><span class="sn">2.</span> খুবই</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Our new neighbour is a jolly man who always says hello.<span class="sense"><span class="sn">2.</span> That was a jolly good meal.</span></td>
+<td class="syn" lang="en">cheerful, merry, jovial</td>
+<td class="ant" lang="en">gloomy, miserable</td>
+</tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">jolt</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> jolted, jolting, jolts</span></th>
 <td class="pron"><span class="bpron" lang="bn">জৌল্ট</span><span class="ipa" lang="en">/dʒəʊlt/</span></td>
@@ -28794,6 +29306,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">cheerful, jolly, genial, good-humoured</td>
 <td class="ant" lang="en">grumpy, morose</td>
 </tr>
+<tr data-topics="t20 t20.4" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">joyful</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> joy, joyfully, joyous</span></th>
+<td class="pron"><span class="bpron" lang="bn">জয়ফুল</span><span class="ipa" lang="en">/ˈdʒɔɪfl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">very happy, or causing people to be happy</td>
+<td class="bn" lang="bn">আনন্দময়</td>
+<td class="ex" lang="en">Eid is a joyful occasion for the whole family.</td>
+<td class="syn" lang="en">happy, cheerful, elated</td>
+<td class="ant" lang="en">sorrowful, miserable</td>
+</tr>
 <tr data-topics="t20 t20.4" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">jubilant</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> jubilantly, jubilation</span></th>
 <td class="pron"><span class="bpron" lang="bn">জুবিল্যান্ট</span><span class="ipa" lang="en">/ˈdʒuːbɪlənt/</span></td>
@@ -28843,6 +29365,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Many working mothers juggle a full-time job and childcare.<span class="sense"><span class="sn">2.</span> A street performer juggled five balls in front of the museum.</span></td>
 <td class="syn" lang="en">balance, manage, handle; manipulate</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">juicy</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> juice, juiciness</span></th>
+<td class="pron"><span class="bpron" lang="bn">জুসি</span><span class="ipa" lang="en">/ˈdʒuːsi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> containing a lot of juice<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (informal) interesting because shocking or scandalous</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> (informal) attractive or profitable</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> রসালো<span class="sense"><span class="sn">2.</span> মুখরোচক (খবর)</span><span class="sense"><span class="sn">3.</span> লোভনীয়, লাভজনক</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Summer is the season for sweet, juicy lychees.<span class="sense"><span class="sn">2.</span> She couldn't wait to share the juicy gossip with her friends.</span><span class="sense"><span class="sn">3.</span> He was offered a juicy contract by a foreign club.</span></td>
+<td class="syn" lang="en">succulent, moist, ripe</td>
+<td class="ant" lang="en">dry, shrivelled</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">jumble</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> jumbled, jumbles</span></th>
@@ -29315,7 +29847,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 12</p>
       <h2 id="h-L">L<span class="lc">l</span></h2>
       <p class="chap-range" lang="en"><span>label</span> — <span>lyric</span></p>
-      <p class="chap-count">167 words</p>
+      <p class="chap-count">171 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -29561,6 +30093,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Thousands of prisoners languish in jail waiting for their trials.<span class="sense"><span class="sn">2.</span> The project languished for years because of a lack of funding.</span></td>
 <td class="syn" lang="en">decline, stagnate, suffer, waste away</td>
 <td class="ant" lang="en">flourish, thrive</td>
+</tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">lanky</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">ল্যাংকি</span><span class="ipa" lang="en">/ˈlæŋki/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">very tall and thin, and moving awkwardly</td>
+<td class="bn" lang="bn">লম্বা ও রোগা</td>
+<td class="ex" lang="en">A lanky teenager was playing basketball.</td>
+<td class="syn" lang="en">gangly, tall, thin</td>
+<td class="ant" lang="en">stocky, squat</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">lapse</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -30131,6 +30673,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Poor diet causes lethargy.</td>
 <td class="syn" lang="en">tiredness, sluggishness</td>
 <td class="ant" lang="en">energy</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">level-headed</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">লেভেল-হেডেড</span><span class="ipa" lang="en">/ˌlevl ˈhedɪd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">calm and sensible, especially in a difficult situation</td>
+<td class="bn" lang="bn">ঠান্ডা মাথার</td>
+<td class="ex" lang="en">We need a level-headed leader in a crisis.</td>
+<td class="syn" lang="en">calm, sensible, composed</td>
+<td class="ant" lang="en">rash, impulsive</td>
 </tr>
 <tr data-topics="t7 t7.3" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">leverage</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
@@ -30852,6 +31404,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">draw, raffle, sweepstake; gamble</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">lovable</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">লাভেবল</span><span class="ipa" lang="en">/ˈlʌvəbl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">having qualities that make people love you</td>
+<td class="bn" lang="bn">ভালোবাসার মতো, প্রিয়</td>
+<td class="ex" lang="en">The main character of the cartoon is a clumsy but lovable dog.</td>
+<td class="syn" lang="en">adorable, endearing, likeable</td>
+<td class="ant" lang="en">hateful, unlikeable</td>
+</tr>
 <tr data-topics="t20 t20.5 t7 t7.4" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">loyal</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> loyally, loyalty, loyalties, loyalist</span></th>
 <td class="pron"><span class="bpron" lang="bn">লয়াল</span><span class="ipa" lang="en">/ˈlɔɪəl/</span></td>
@@ -30972,6 +31534,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">hide, skulk, lie in wait; linger</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t14 t14.1" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">luscious</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
+<td class="pron"><span class="bpron" lang="bn">লাশাস</span><span class="ipa" lang="en">/ˈlʌʃəs/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> having a strong, pleasant taste; juicy<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of hair, colours, etc.) thick, rich and attractive</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> রসালো ও সুস্বাদু<span class="sense"><span class="sn">2.</span> ঘন, সমৃদ্ধ</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> We ate luscious ripe mangoes straight from the tree.<span class="sense"><span class="sn">2.</span> The garden was full of luscious green plants.</span></td>
+<td class="syn" lang="en">succulent, juicy, rich</td>
+<td class="ant" lang="en">dry, unappetising</td>
+</tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">lush</span><span class="band b7" title="IELTS Band 7">7</span></th>
 <td class="pron"><span class="bpron" lang="bn">লাশ</span><span class="ipa" lang="en">/lʌʃ/</span></td>
@@ -31014,7 +31586,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 13</p>
       <h2 id="h-M">M<span class="lc">m</span></h2>
       <p class="chap-range" lang="en"><span>macabre</span> — <span>myth</span></p>
-      <p class="chap-count">314 words</p>
+      <p class="chap-count">318 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -31811,6 +32383,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">scant, inadequate, sparse</td>
 <td class="ant" lang="en">abundant, generous, ample</td>
 </tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">mean</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> meant</span></th>
+<td class="pron"><span class="bpron" lang="bn">মিন</span><span class="ipa" lang="en">/miːn/</span></td>
+<td class="pos" lang="en"><abbr title="verb">v.</abbr> / <abbr title="adjective">adj.</abbr> / <abbr title="noun">n.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> to have a particular meaning<span class="sense"><span class="sn">2.</span> <i class="spos">v.</i> to intend</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> unkind or unpleasant</span><span class="sense"><span class="sn">4.</span> <i class="spos">adj.</i> not willing to spend money</span><span class="sense"><span class="sn">5.</span> <i class="spos">n.</i> the average value</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> অর্থ বোঝানো<span class="sense"><span class="sn">2.</span> উদ্দেশ্য করা</span><span class="sense"><span class="sn">3.</span> নিষ্ঠুর, খারাপ আচরণের</span><span class="sense"><span class="sn">4.</span> কৃপণ</span><span class="sense"><span class="sn">5.</span> গড়</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> What does this word mean?<span class="sense"><span class="sn">2.</span> I didn't mean to hurt your feelings.</span><span class="sense"><span class="sn">3.</span> It was mean of you to laugh at him.</span><span class="sense"><span class="sn">4.</span> He's too mean to buy anyone a gift.</span><span class="sense"><span class="sn">5.</span> The mean of 2, 4 and 6 is 4.</span></td>
+<td class="syn" lang="en">signify; unkind; average</td>
+<td class="ant" lang="en">generous, kind</td>
+</tr>
 <tr data-topics="t2 t2.2" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">meander</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> meanders, meandered, meandering</span></th>
 <td class="pron"><span class="bpron" lang="bn">মিয়ান্ডার</span><span class="ipa" lang="en">/miˈændə(r)/</span></td>
@@ -32301,6 +32883,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">praiseworthy, commendable, laudable</td>
 <td class="ant" lang="en">blameworthy, unworthy</td>
 </tr>
+<tr data-topics="t20 t20.4" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">merry</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> merrily, merriment</span></th>
+<td class="pron"><span class="bpron" lang="bn">মেরি</span><span class="ipa" lang="en">/ˈmeri/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> happy and cheerful<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (informal) slightly drunk</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> আনন্দমুখর<span class="sense"><span class="sn">2.</span> হালকা নেশাগ্রস্ত</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The streets were filled with merry crowds during the festival.<span class="sense"><span class="sn">2.</span> A few guests got a little merry at the wedding party.</span></td>
+<td class="syn" lang="en">cheerful, joyful, jolly</td>
+<td class="ant" lang="en">sad, gloomy</td>
+</tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">mesmerising</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> mesmerise</span></th>
 <td class="pron"><span class="bpron" lang="bn">মেজমারাইজিং</span><span class="ipa" lang="en">/ˈmezməraɪzɪŋ/</span></td>
@@ -32779,6 +33371,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="bn" lang="bn">অতি ক্ষুদ্র; নগণ্য</td>
 <td class="ex" lang="en">Only a minuscule proportion of the budget is spent on mental health care.</td>
 <td class="syn" lang="en">tiny, minute, microscopic, negligible</td>
+<td class="ant" lang="en">huge, enormous</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">minute</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> minutely</span></th>
+<td class="pron"><span class="bpron" lang="bn">মাইনিউট</span><span class="ipa" lang="en">/maɪˈnjuːt/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> extremely small<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> very detailed and careful</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> অতি ক্ষুদ্র<span class="sense"><span class="sn">2.</span> সূক্ষ্ম, খুঁটিনাটি</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The scientists found minute traces of plastic in the water.<span class="sense"><span class="sn">2.</span> She examined the document in minute detail.</span></td>
+<td class="syn" lang="en">tiny, minuscule; detailed</td>
 <td class="ant" lang="en">huge, enormous</td>
 </tr>
 <tr data-topics="t10 t10.3" data-band="6">
@@ -33830,6 +34432,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> The environmental movement is growing.<span class="sense"><span class="sn">2.</span> The second movement of the symphony is slow.</span></td>
 <td class="syn" lang="en">motion; campaign</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t20 t20.4" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">moving</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> movingly</span></th>
+<td class="pron"><span class="bpron" lang="bn">মুভিং</span><span class="ipa" lang="en">/ˈmuːvɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> causing strong feelings, especially of sadness or sympathy<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> changing position; in motion</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> মর্মস্পর্শী<span class="sense"><span class="sn">2.</span> চলমান</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The survivor gave a moving account of the earthquake.<span class="sense"><span class="sn">2.</span> Never jump off a moving train.</span></td>
+<td class="syn" lang="en">touching, poignant, stirring</td>
+<td class="ant" lang="en">unmoving, dull</td>
 </tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">muddle</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> muddles, muddled, muddling</span></th>
@@ -35332,7 +35944,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 15</p>
       <h2 id="h-O">O<span class="lc">o</span></h2>
       <p class="chap-range" lang="en"><span>oasis</span> — <span>ozone</span></p>
-      <p class="chap-count">140 words</p>
+      <p class="chap-count">141 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -35598,6 +36210,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Most accidents occur at home.</td>
 <td class="syn" lang="en">happen, take place, arise</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">odd</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> oddly, oddity, oddness</span></th>
+<td class="pron"><span class="bpron" lang="bn">অড</span><span class="ipa" lang="en">/ɒd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> strange or unusual<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of a number) not divisible by two</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> not regular; happening occasionally</span><span class="sense"><span class="sn">4.</span> <i class="spos">adj.</i> not matching; separated from its pair</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> অদ্ভুত<span class="sense"><span class="sn">2.</span> বিজোড়</span><span class="sense"><span class="sn">3.</span> মাঝেমধ্যে</span><span class="sense"><span class="sn">4.</span> জোড়াছাড়া</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> It's odd that she hasn't replied to my message.<span class="sense"><span class="sn">2.</span> 1, 3 and 5 are odd numbers.</span><span class="sense"><span class="sn">3.</span> He does the odd job for neighbours at weekends.</span><span class="sense"><span class="sn">4.</span> He was wearing odd socks.</span></td>
+<td class="syn" lang="en">strange, peculiar, unusual</td>
+<td class="ant" lang="en">normal, ordinary</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">odds</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -36761,7 +37383,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 16</p>
       <h2 id="h-P">P<span class="lc">p</span></h2>
       <p class="chap-range" lang="en"><span>pace</span> — <span>pyramid</span></p>
-      <p class="chap-count">481 words</p>
+      <p class="chap-count">489 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -37698,6 +38320,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">equal, classmate, contemporary</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">peevish</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> peevishly</span></th>
+<td class="pron"><span class="bpron" lang="bn">পিভিশ</span><span class="ipa" lang="en">/ˈpiːvɪʃ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">easily annoyed, especially by unimportant things</td>
+<td class="bn" lang="bn">খিটখিটে</td>
+<td class="ex" lang="en">The long wait made the passengers tired and peevish.</td>
+<td class="syn" lang="en">irritable, grumpy, petulant</td>
+<td class="ant" lang="en">good-humoured, cheerful</td>
+</tr>
 <tr data-topics="t12 t12.6" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">pejorative</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> pejoratively</span></th>
 <td class="pron"><span class="bpron" lang="bn">পিজরেটিভ</span><span class="ipa" lang="en">/pɪˈdʒɒrətɪv/</span></td>
@@ -38278,6 +38910,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">insecticide, chemical</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">petite</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">পেটিট</span><span class="ipa" lang="en">/pəˈtiːt/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(of a woman) small and thin in an attractive way</td>
+<td class="bn" lang="bn">ছোটখাটো গড়নের</td>
+<td class="ex" lang="en">She's petite, so she buys clothes in small sizes.</td>
+<td class="syn" lang="en">small, slight, dainty</td>
+<td class="ant" lang="en">large, tall</td>
+</tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">petition</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> petitioner</span></th>
 <td class="pron"><span class="bpron" lang="bn">পিটিশান</span><span class="ipa" lang="en">/pəˈtɪʃ.ən/</span></td>
@@ -38427,6 +39069,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Her phobia of flying meant she travelled to Europe by train.</td>
 <td class="syn" lang="en">fear, dread, aversion, horror</td>
 <td class="ant" lang="en">liking, fondness</td>
+</tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">phony</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> phoney</span></th>
+<td class="pron"><span class="bpron" lang="bn">ফোনি</span><span class="ipa" lang="en">/ˈfəʊni/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="noun">n.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (informal) not real or honest; pretending<span class="sense"><span class="sn">2.</span> <i class="spos">n.</i> a person who pretends to be what they are not</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> ভুয়া, মেকি<span class="sense"><span class="sn">2.</span> ভণ্ড</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> He gave the police a phony address.<span class="sense"><span class="sn">2.</span> Everyone soon realised he was a phony.</span></td>
+<td class="syn" lang="en">fake, false, bogus</td>
+<td class="ant" lang="en">genuine, real</td>
 </tr>
 <tr data-topics="t19 t19.3" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">photograph</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> photographer, photography, photographic</span></th>
@@ -38657,6 +39309,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> A new gas pipeline will supply industrial zones near Chattogram.<span class="sense"><span class="sn">2.</span> Several new bridges are in the pipeline to connect the southern districts.</span><span class="sense"><span class="sn">3.</span> Universities need a steady pipeline of qualified science teachers.</span></td>
 <td class="syn" lang="en">pipe, conduit, duct; development, preparation</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">piquant</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> piquancy</span></th>
+<td class="pron"><span class="bpron" lang="bn">পিকান্ট</span><span class="ipa" lang="en">/ˈpiːkənt/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> having a pleasantly sharp or spicy taste<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> interesting and exciting</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> ঝাঁঝালো সুস্বাদু<span class="sense"><span class="sn">2.</span> কৌতূহল জাগানো</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The fish was served with a piquant mustard sauce.<span class="sense"><span class="sn">2.</span> The novel tells a piquant story of love and revenge.</span></td>
+<td class="syn" lang="en">spicy, tangy, stimulating</td>
+<td class="ant" lang="en">bland, dull</td>
 </tr>
 <tr data-topics="t18 t18.3 t3 t3.5" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">piracy</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> pirate</span></th>
@@ -38908,6 +39570,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">believable, credible, likely</td>
 <td class="ant" lang="en">implausible, unlikely, unbelievable</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">playful</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> playfully, playfulness</span></th>
+<td class="pron"><span class="bpron" lang="bn">প্লেফুল</span><span class="ipa" lang="en">/ˈpleɪfl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> full of fun and wanting to play<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> not meant seriously; done for fun</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> খেলাপ্রিয়, চঞ্চল<span class="sense"><span class="sn">2.</span> মজার ছলে করা</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Our kitten is very playful in the evening.<span class="sense"><span class="sn">2.</span> She gave him a playful push.</span></td>
+<td class="syn" lang="en">frisky, mischievous, light-hearted</td>
+<td class="ant" lang="en">serious, solemn</td>
+</tr>
 <tr data-topics="t19 t19.6 t19.2" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">playwright</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> playwrights</span></th>
 <td class="pron"><span class="bpron" lang="bn">প্লেরাইট</span><span class="ipa" lang="en">/ˈpleɪraɪt/</span></td>
@@ -39008,6 +39680,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">trick, tactic, scheme, manoeuvre</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">plucky</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> pluck</span></th>
+<td class="pron"><span class="bpron" lang="bn">প্লাকি</span><span class="ipa" lang="en">/ˈplʌki/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">brave and determined, especially in a difficult situation</td>
+<td class="bn" lang="bn">সাহসী, দমে না যাওয়া</td>
+<td class="ex" lang="en">The plucky little team beat the champions.</td>
+<td class="syn" lang="en">brave, courageous, gutsy</td>
+<td class="ant" lang="en">cowardly, timid</td>
+</tr>
 <tr data-topics="t8 t8.1" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">plumber</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> plumbers, plumbing</span></th>
 <td class="pron"><span class="bpron" lang="bn">প্লামার</span><span class="ipa" lang="en">/ˈplʌmə(r)/</span></td>
@@ -39039,6 +39721,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ant" lang="en">soar, rocket, rise</td>
 </tr>
 <tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">plump</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> plumpness</span></th>
+<td class="pron"><span class="bpron" lang="bn">প্লাম্প</span><span class="ipa" lang="en">/plʌmp/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="verb">v.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> having a soft, round body; slightly fat<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of fruit or food) full and round</span><span class="sense"><span class="sn">3.</span> <i class="spos">v.</i> to choose something after thinking (plump for)</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> মোটাসোটা, গোলগাল<span class="sense"><span class="sn">2.</span> রসালো, ভরাট</span><span class="sense"><span class="sn">3.</span> বেছে নেওয়া</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The cook was a plump, cheerful woman.<span class="sense"><span class="sn">2.</span> The market sells plump, juicy tomatoes.</span><span class="sense"><span class="sn">3.</span> In the end we plumped for the cheaper hotel.</span></td>
+<td class="syn" lang="en">chubby, rounded, full</td>
+<td class="ant" lang="en">thin, slender</td>
+</tr>
+<tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">plunge</span><span class="band b6" title="IELTS Band 6">6</span></th>
 <td class="pron"><span class="bpron" lang="bn">প্লাঞ্জ</span><span class="ipa" lang="en">/plʌndʒ/</span></td>
 <td class="pos" lang="en"><abbr title="verb">v.</abbr> / <abbr title="noun">n.</abbr></td>
@@ -39067,6 +39759,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> The ticket costs $50 plus tax.<span class="sense"><span class="sn">2.</span> The flexible hours are a big plus.</span><span class="sense"><span class="sn">3.</span> The course is for students aged 18-plus.</span></td>
 <td class="syn" lang="en">and, in addition to</td>
 <td class="ant" lang="en">minus</td>
+</tr>
+<tr data-topics="t16 t16.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">plush</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">প্লাশ</span><span class="ipa" lang="en">/plʌʃ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="noun">n.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (informal) expensive, comfortable and attractive<span class="sense"><span class="sn">2.</span> <i class="spos">n.</i> a soft cloth with a thick surface</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> বিলাসবহুল<span class="sense"><span class="sn">2.</span> মখমলের মতো কাপড়</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> They stayed in a plush hotel near the beach.<span class="sense"><span class="sn">2.</span> The seats were covered in red plush.</span></td>
+<td class="syn" lang="en">luxurious, lavish, opulent</td>
+<td class="ant" lang="en">shabby, basic</td>
 </tr>
 <tr data-topics="t4 t4.3" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">pneumonia</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> pneumonias</span></th>
@@ -41600,7 +42302,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 17</p>
       <h2 id="h-Q">Q<span class="lc">q</span></h2>
       <p class="chap-range" lang="en"><span>quadruple</span> — <span>quotient</span></p>
-      <p class="chap-count">28 words</p>
+      <p class="chap-count">29 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -41837,6 +42539,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">complaint, criticism, objection; nitpick</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">quick-witted</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">কুইক-উইটেড</span><span class="ipa" lang="en">/ˌkwɪk ˈwɪtɪd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">able to think and react quickly and cleverly</td>
+<td class="bn" lang="bn">উপস্থিত বুদ্ধিসম্পন্ন</td>
+<td class="ex" lang="en">A quick-witted student answered the trick question at once.</td>
+<td class="syn" lang="en">sharp, clever, astute</td>
+<td class="ant" lang="en">slow-witted, dull</td>
+</tr>
 <tr data-topics="t12 t12.3" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">quintessential</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> quintessentially, quintessence</span></th>
 <td class="pron"><span class="bpron" lang="bn">কুইন্টিসেনশাল</span><span class="ipa" lang="en">/ˌkwɪntɪˈsenʃl/</span></td>
@@ -41909,7 +42621,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 18</p>
       <h2 id="h-R">R<span class="lc">r</span></h2>
       <p class="chap-range" lang="en"><span>racial</span> — <span>ruthless</span></p>
-      <p class="chap-count">334 words</p>
+      <p class="chap-count">337 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -42265,6 +42977,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">The bus skidded off the mountain road and fell into a ravine.</td>
 <td class="syn" lang="en">gorge, canyon, gully</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">ravishing</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> ravishingly</span></th>
+<td class="pron"><span class="bpron" lang="bn">র‍্যাভিশিং</span><span class="ipa" lang="en">/ˈrævɪʃɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">extremely beautiful</td>
+<td class="bn" lang="bn">অপূর্ব সুন্দর</td>
+<td class="ex" lang="en">The bride looked ravishing in her red sari.</td>
+<td class="syn" lang="en">stunning, gorgeous, dazzling</td>
+<td class="ant" lang="en">hideous, plain</td>
 </tr>
 <tr data-topics="t14 t14.4 t7 t7.6" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">raw</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> rawness</span></th>
@@ -42975,6 +43697,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Please refrain from using phones in the exam.</td>
 <td class="syn" lang="en">avoid, abstain, hold back</td>
 <td class="ant" lang="en">indulge, continue</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">refreshing</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> refresh, refreshingly, refreshment</span></th>
+<td class="pron"><span class="bpron" lang="bn">রিফ্রেশিং</span><span class="ipa" lang="en">/rɪˈfreʃɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> making you feel less tired or hot<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> pleasantly new or different</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> সতেজকারী<span class="sense"><span class="sn">2.</span> নতুনত্বে ভরা, মনভালো করা</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> A glass of cold lemon juice is very refreshing in summer.<span class="sense"><span class="sn">2.</span> It's refreshing to meet a politician who answers questions honestly.</span></td>
+<td class="syn" lang="en">invigorating, reviving, cooling</td>
+<td class="ant" lang="en">tiring, stale</td>
 </tr>
 <tr data-topics="" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">refugee</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> refuge</span></th>
@@ -45026,6 +45758,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">love affair, love story, glamour</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">rosy</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">রোজি</span><span class="ipa" lang="en">/ˈrəʊzi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> pink and healthy-looking<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> likely to be good or successful</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> গোলাপি আভাযুক্ত<span class="sense"><span class="sn">2.</span> আশাব্যঞ্জক</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The baby had rosy cheeks.<span class="sense"><span class="sn">2.</span> The future doesn't look very rosy for the company.</span></td>
+<td class="syn" lang="en">pink, glowing; hopeful</td>
+<td class="ant" lang="en">pale; bleak</td>
+</tr>
 <tr data-topics="t14 t14.5 t8 t8.4" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">rotate</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> rotates, rotated, rotating, rotation, rotational</span></th>
 <td class="pron"><span class="bpron" lang="bn">রোটেট</span><span class="ipa" lang="en">/rəʊˈteɪt/</span></td>
@@ -45278,7 +46020,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 19</p>
       <h2 id="h-S">S<span class="lc">s</span></h2>
       <p class="chap-range" lang="en"><span>sabbatical</span> — <span>systematic</span></p>
-      <p class="chap-count">659 words</p>
+      <p class="chap-count">671 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -46015,6 +46757,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">fragment, bit; abandon, discard</td>
 <td class="ant" lang="en">keep, retain</td>
 </tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">scrawny</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্ক্রনি</span><span class="ipa" lang="en">/ˈskrɔːni/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">very thin in a way that looks weak or unhealthy</td>
+<td class="bn" lang="bn">হাড্ডিসার</td>
+<td class="ex" lang="en">A scrawny stray cat waited outside the kitchen.</td>
+<td class="syn" lang="en">skinny, bony, gaunt</td>
+<td class="ant" lang="en">plump, brawny</td>
+</tr>
 <tr data-topics="t3 t3.5 t4 t4.4" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">screen</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> screens, screened, screening</span></th>
 <td class="pron"><span class="bpron" lang="bn">স্ক্রিন</span><span class="ipa" lang="en">/skriːn/</span></td>
@@ -46054,6 +46806,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> The actors rehearsed the script for weeks before filming.<span class="sense"><span class="sn">2.</span> Bangla script developed from the ancient Brahmi writing system.</span><span class="sense"><span class="sn">3.</span> Examiners mark thousands of scripts each summer.</span><span class="sense"><span class="sn">4.</span> The episode was scripted by a team of young writers.</span></td>
 <td class="syn" lang="en">screenplay, text; writing system</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">scrumptious</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্ক্রাম্পশাস</span><span class="ipa" lang="en">/ˈskrʌmpʃəs/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(informal) extremely tasty</td>
+<td class="bn" lang="bn">অসাধারণ সুস্বাদু</td>
+<td class="ex" lang="en">My grandmother makes a scrumptious mango pickle.</td>
+<td class="syn" lang="en">delicious, mouth-watering, tasty</td>
+<td class="ant" lang="en">disgusting, unappetising</td>
 </tr>
 <tr data-topics="t20 t20.3" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">scruple</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> scruples</span></th>
@@ -47225,6 +47987,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">thoughtless, careless</td>
 <td class="ant" lang="en">far-sighted</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">short-tempered</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">শর্ট-টেম্পার্ড</span><span class="ipa" lang="en">/ˌʃɔːt ˈtempəd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">becoming angry very easily</td>
+<td class="bn" lang="bn">অল্পতেই রেগে যাওয়া</td>
+<td class="ex" lang="en">He gets short-tempered when he hasn't slept.</td>
+<td class="syn" lang="en">irritable, irascible, touchy</td>
+<td class="ant" lang="en">patient, easy-going</td>
+</tr>
 <tr data-topics="t14 t14.6 t2 t2.2" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">shortage</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> short, shorten</span></th>
 <td class="pron"><span class="bpron" lang="bn">শর্টিজ</span><span class="ipa" lang="en">/ˈʃɔː.tɪdʒ/</span></td>
@@ -47534,6 +48306,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Silicon is the basic material for almost all electronic devices.</td>
 <td class="syn" lang="en">—</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">silly</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> silliness</span></th>
+<td class="pron"><span class="bpron" lang="bn">সিলি</span><span class="ipa" lang="en">/ˈsɪli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> showing little thought or judgement<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> not practical or serious; ridiculous</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> বোকামিপূর্ণ<span class="sense"><span class="sn">2.</span> হাস্যকর</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Don't make silly mistakes in the exam.<span class="sense"><span class="sn">2.</span> He was wearing a silly hat at the party.</span></td>
+<td class="syn" lang="en">foolish, absurd, childish</td>
+<td class="ant" lang="en">sensible, serious</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">silt</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -48005,6 +48787,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">small farmer</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">smart</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> smartly, smartness</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্মার্ট</span><span class="ipa" lang="en">/smɑːt/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="verb">v.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> intelligent<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (British) clean, neat and well-dressed</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> (of a device) connected and able to work independently</span><span class="sense"><span class="sn">4.</span> <i class="spos">v.</i> to feel a sharp stinging pain</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> বুদ্ধিমান<span class="sense"><span class="sn">2.</span> পরিপাটি</span><span class="sense"><span class="sn">3.</span> স্মার্ট (যন্ত্র)</span><span class="sense"><span class="sn">4.</span> জ্বালা করা</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> She's smart enough to work it out herself.<span class="sense"><span class="sn">2.</span> You look very smart in that suit.</span><span class="sense"><span class="sn">3.</span> Smart meters show how much electricity you use.</span><span class="sense"><span class="sn">4.</span> The smoke made my eyes smart.</span></td>
+<td class="syn" lang="en">clever; well-dressed</td>
+<td class="ant" lang="en">stupid; scruffy</td>
+</tr>
 <tr data-topics="t3 t3.4" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">smartphone</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> smartphones</span></th>
 <td class="pron"><span class="bpron" lang="bn">স্মার্টফোন</span><span class="ipa" lang="en">/ˈsmɑːtfəʊn/</span></td>
@@ -48154,6 +48946,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> The president snubbed the summit by sending a junior minister.<span class="sense"><span class="sn">2.</span> The decision not to invite the ambassador was seen as a diplomatic snub.</span></td>
 <td class="syn" lang="en">rebuff, ignore, slight</td>
 <td class="ant" lang="en">welcome</td>
+</tr>
+<tr data-topics="t16 t16.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">snug</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> snugly</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্নাগ</span><span class="ipa" lang="en">/snʌɡ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> warm, comfortable and protected<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> fitting closely</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> আরামদায়ক, উষ্ণ<span class="sense"><span class="sn">2.</span> আঁটসাঁট</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The children were snug in bed while the storm raged outside.<span class="sense"><span class="sn">2.</span> The jacket is a snug fit.</span></td>
+<td class="syn" lang="en">cosy, comfortable, warm</td>
+<td class="ant" lang="en">uncomfortable, cold</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">so-called</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -48544,6 +49346,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">The film's soundtrack topped the music charts for weeks.</td>
 <td class="syn" lang="en">score, music</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">sour</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> sourly, sourness</span></th>
+<td class="pron"><span class="bpron" lang="bn">সাওয়ার</span><span class="ipa" lang="en">/ˈsaʊə(r)/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="verb">v.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> having a sharp taste like lemon<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (of milk) bad because no longer fresh</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> unfriendly or bad-tempered</span><span class="sense"><span class="sn">4.</span> <i class="spos">v.</i> to become unfriendly or bad (go sour/sour)</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> টক<span class="sense"><span class="sn">2.</span> নষ্ট হয়ে টক</span><span class="sense"><span class="sn">3.</span> বিরক্ত, তিক্ত মেজাজের</span><span class="sense"><span class="sn">4.</span> খারাপ হয়ে যাওয়া</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Green mangoes are very sour.<span class="sense"><span class="sn">2.</span> The milk has gone sour.</span><span class="sense"><span class="sn">3.</span> He gave me a sour look.</span><span class="sense"><span class="sn">4.</span> Their friendship soured after the argument.</span></td>
+<td class="syn" lang="en">acidic, tart; bad-tempered</td>
+<td class="ant" lang="en">sweet; pleasant</td>
 </tr>
 <tr data-topics="t11 t11.3 t2 t2.2" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">source</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> sources, sourced, sourcing</span></th>
@@ -49065,6 +49877,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">unplanned, natural, impulsive</td>
 <td class="ant" lang="en">planned, rehearsed, deliberate</td>
 </tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">spooky</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্পুকি</span><span class="ipa" lang="en">/ˈspuːki/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(informal) strange and frightening, like a ghost</td>
+<td class="bn" lang="bn">ভুতুড়ে</td>
+<td class="ex" lang="en">The old mansion looks spooky in the moonlight.</td>
+<td class="syn" lang="en">eerie, creepy, ghostly</td>
+<td class="ant" lang="en">reassuring, ordinary</td>
+</tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">sporadic</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> sporadically</span></th>
 <td class="pron"><span class="bpron" lang="bn">স্পোর‍্যাডিক</span><span class="ipa" lang="en">/spəˈræd.ɪk/</span></td>
@@ -49164,6 +49986,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> Fake news spreads quickly.<span class="sense"><span class="sn">2.</span> Vaccines slowed the spread of the disease.</span><span class="sense"><span class="sn">3.</span> Chocolate spread is popular with children.</span></td>
 <td class="syn" lang="en">extend, circulate, expand</td>
 <td class="ant" lang="en">contain</td>
+</tr>
+<tr data-topics="t5 t5.4" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">sprightly</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্প্রাইটলি</span><span class="ipa" lang="en">/ˈspraɪtli/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(especially of an old person) active and full of energy</td>
+<td class="bn" lang="bn">চটপটে (বিশেষত বয়স্ক মানুষ)</td>
+<td class="ex" lang="en">My sprightly 80-year-old grandmother still walks to the market every day.</td>
+<td class="syn" lang="en">lively, spry, nimble</td>
+<td class="ant" lang="en">sluggish, frail</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">sprinkle</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> sprinkled, sprinkling, sprinkler</span></th>
@@ -50004,6 +50836,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> People stockpiled food in the lockdown.<span class="sense"><span class="sn">2.</span> The government keeps a stockpile of medicines in case of a pandemic.</span></td>
 <td class="syn" lang="en">hoard, store</td>
 <td class="ant" lang="en">—</td>
+</tr>
+<tr data-topics="" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">stocky</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্টকি</span><span class="ipa" lang="en">/ˈstɒki/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">short, broad and strong</td>
+<td class="bn" lang="bn">খাটো ও মজবুত গড়নের</td>
+<td class="ex" lang="en">The wrestler was a stocky man with huge arms.</td>
+<td class="syn" lang="en">sturdy, thickset, solid</td>
+<td class="ant" lang="en">lanky, slender</td>
 </tr>
 <tr data-topics="t20 t20.3" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">stoic</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> stoical, stoically, stoicism</span></th>
@@ -51525,6 +52367,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">nourishment, food</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">svelte</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
+<td class="pron"><span class="bpron" lang="bn">স্ভেল্ট</span><span class="ipa" lang="en">/svelt/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(of a person) slim and elegant</td>
+<td class="bn" lang="bn">ছিপছিপে ও রুচিশীল</td>
+<td class="ex" lang="en">The model looked svelte in a black dress.</td>
+<td class="syn" lang="en">slender, slim, graceful</td>
+<td class="ant" lang="en">plump, stout</td>
+</tr>
 <tr data-topics="t4 t4.4" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">swab</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> swabs, swabbed</span></th>
 <td class="pron"><span class="bpron" lang="bn">সোয়াব</span><span class="ipa" lang="en">/swɒb/</span></td>
@@ -51594,6 +52446,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en"><span class="sn">1.</span> The new government introduced sweeping reforms to the education system.<span class="sense"><span class="sn">2.</span> Avoid sweeping generalisations such as "all young people are lazy".</span></td>
 <td class="syn" lang="en">wide-ranging, extensive; general</td>
 <td class="ant" lang="en">limited, narrow</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">sweet</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> sweetly, sweetness, sweeten</span></th>
+<td class="pron"><span class="bpron" lang="bn">সুইট</span><span class="ipa" lang="en">/swiːt/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr> / <abbr title="noun">n.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> tasting like sugar<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> pleasant, kind and gentle</span><span class="sense"><span class="sn">3.</span> <i class="spos">adj.</i> attractive, especially because small</span><span class="sense"><span class="sn">4.</span> <i class="spos">n.</i> (British) a small piece of sweet food; a dessert</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> মিষ্টি<span class="sense"><span class="sn">2.</span> মিষ্টি স্বভাবের</span><span class="sense"><span class="sn">3.</span> আদুরে, সুন্দর</span><span class="sense"><span class="sn">4.</span> মিষ্টান্ন</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> This mango is very sweet.<span class="sense"><span class="sn">2.</span> It was sweet of you to remember my birthday.</span><span class="sense"><span class="sn">3.</span> What a sweet little puppy!</span><span class="sense"><span class="sn">4.</span> Children shouldn't eat too many sweets.</span></td>
+<td class="syn" lang="en">sugary; kind; lovely</td>
+<td class="ant" lang="en">bitter; unkind</td>
 </tr>
 <tr data-topics="t4 t4.1" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">swell</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> swelled, swollen, swelling</span></th>
@@ -51897,7 +52759,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 20</p>
       <h2 id="h-T">T<span class="lc">t</span></h2>
       <p class="chap-range" lang="en"><span>tablet</span> — <span>tyranny</span></p>
-      <p class="chap-count">299 words</p>
+      <p class="chap-count">304 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -52144,6 +53006,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">knot, mess, muddle; twist</td>
 <td class="ant" lang="en">order</td>
 </tr>
+<tr data-topics="t14 t14.1" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">tangy</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> tang</span></th>
+<td class="pron"><span class="bpron" lang="bn">ট্যাঙ্গি</span><span class="ipa" lang="en">/ˈtæŋi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">having a strong, sharp but pleasant taste or smell</td>
+<td class="bn" lang="bn">টক-ঝাল চটকদার স্বাদের</td>
+<td class="ex" lang="en">Tamarind gives the sauce a tangy flavour.</td>
+<td class="syn" lang="en">sharp, zesty, tart</td>
+<td class="ant" lang="en">bland, mild</td>
+</tr>
 <tr data-topics="t2 t2.3 t7 t7.6" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">tannery</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> tanneries, tan, tanned, tanning</span></th>
 <td class="pron"><span class="bpron" lang="bn">ট্যানারি</span><span class="ipa" lang="en">/ˈtænəri/</span></td>
@@ -52273,6 +53145,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">The joke was tasteless.</td>
 <td class="syn" lang="en">bland; vulgar</td>
 <td class="ant" lang="en">tasty; tasteful</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">tasty</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> tastiness</span></th>
+<td class="pron"><span class="bpron" lang="bn">টেস্টি</span><span class="ipa" lang="en">/ˈteɪsti/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> having a pleasant flavour<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> (informal) interesting or attractive</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> সুস্বাদু<span class="sense"><span class="sn">2.</span> আকর্ষণীয়</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> Street food in Old Dhaka is cheap and tasty.<span class="sense"><span class="sn">2.</span> The company made a tasty offer for the property.</span></td>
+<td class="syn" lang="en">delicious, flavourful, appetising</td>
+<td class="ant" lang="en">bland, tasteless</td>
 </tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">tawdry</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
@@ -52843,6 +53725,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Most terrestrial animals need fresh water.</td>
 <td class="syn" lang="en">land-based, earthly</td>
 <td class="ant" lang="en">aquatic</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">terrific</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> terrifically</span></th>
+<td class="pron"><span class="bpron" lang="bn">টেরিফিক</span><span class="ipa" lang="en">/təˈrɪfɪk/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> (informal) extremely good<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> very great in amount or degree</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> দুর্দান্ত<span class="sense"><span class="sn">2.</span> প্রচণ্ড</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> You did a terrific job organising the event.<span class="sense"><span class="sn">2.</span> The car was travelling at a terrific speed.</span></td>
+<td class="syn" lang="en">excellent, superb, fantastic</td>
+<td class="ant" lang="en">awful, dreadful</td>
 </tr>
 <tr data-topics="t20 t20.4" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">terrify</span><span class="band b7" title="IELTS Band 7">7</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> terrifies, terrified, terrifyingly</span></th>
@@ -53703,6 +54595,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Totalitarian regimes control the media.</td>
 <td class="syn" lang="en">dictatorial</td>
 <td class="ant" lang="en">democratic</td>
+</tr>
+<tr data-topics="t20 t20.4" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">touching</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> touchingly</span></th>
+<td class="pron"><span class="bpron" lang="bn">টাচিং</span><span class="ipa" lang="en">/ˈtʌtʃɪŋ/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">causing feelings of sadness, sympathy or love</td>
+<td class="bn" lang="bn">হৃদয়স্পর্শী</td>
+<td class="ex" lang="en">The film ends with a touching scene between a father and his son.</td>
+<td class="syn" lang="en">moving, poignant, heartwarming</td>
+<td class="ant" lang="en">unmoving, callous</td>
 </tr>
 <tr data-topics="" data-band="8+">
 <th scope="row" class="hw"><span class="word" lang="en">touchstone</span><span class="band b8" title="IELTS Band 8+">8+</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> touchstones</span></th>
@@ -54834,6 +55736,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">turn, bend, distort; unexpected change</td>
 <td class="ant" lang="en">straighten</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">two-faced</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">টু-ফেসড</span><span class="ipa" lang="en">/ˌtuː ˈfeɪst/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">saying different things to different people; not sincere</td>
+<td class="bn" lang="bn">দুমুখো</td>
+<td class="ex" lang="en">Don't trust him; he's completely two-faced.</td>
+<td class="syn" lang="en">hypocritical, deceitful, insincere</td>
+<td class="ant" lang="en">sincere, honest</td>
+</tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">twofold</span><span class="band b7" title="IELTS Band 7">7</span></th>
 <td class="pron"><span class="bpron" lang="bn">টুফোল্ড</span><span class="ipa" lang="en">/ˈtuː.fəʊld/</span></td>
@@ -54916,7 +55828,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 21</p>
       <h2 id="h-U">U<span class="lc">u</span></h2>
       <p class="chap-range" lang="en"><span>U-turn</span> — <span>utter</span></p>
-      <p class="chap-count">149 words</p>
+      <p class="chap-count">150 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -55122,6 +56034,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">The summer heat was unbearable.</td>
 <td class="syn" lang="en">intolerable, unendurable, insufferable</td>
 <td class="ant" lang="en">bearable, tolerable</td>
+</tr>
+<tr data-topics="" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">unbelievable</span><span class="band b6" title="IELTS Band 6">6</span><span class="fam" lang="en"><span class="fam-l">Other forms:</span> unbelievably</span></th>
+<td class="pron"><span class="bpron" lang="bn">আনবিলিভেবল</span><span class="ipa" lang="en">/ˌʌnbɪˈliːvəbl/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> very surprising; difficult to believe<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> so unlikely that it cannot be true</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> অবিশ্বাস্য<span class="sense"><span class="sn">2.</span> বিশ্বাসযোগ্য নয়</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> The view from the top of the mountain was unbelievable.<span class="sense"><span class="sn">2.</span> His excuse for being late was completely unbelievable.</span></td>
+<td class="syn" lang="en">incredible, astonishing, unimaginable</td>
+<td class="ant" lang="en">believable, ordinary</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">unbiased</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -57464,7 +58386,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 23</p>
       <h2 id="h-W">W<span class="lc">w</span></h2>
       <p class="chap-range" lang="en"><span>wage</span> — <span>wry</span></p>
-      <p class="chap-count">130 words</p>
+      <p class="chap-count">132 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -57580,6 +58502,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">Modern warfare uses advanced technology.</td>
 <td class="syn" lang="en">war, combat, conflict</td>
 <td class="ant" lang="en">peace</td>
+</tr>
+<tr data-topics="t20 t20.3" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">warm-hearted</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">ওয়ার্ম-হার্টেড</span><span class="ipa" lang="en">/ˌwɔːm ˈhɑːtɪd/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">kind, friendly and sympathetic</td>
+<td class="bn" lang="bn">দরদি, উষ্ণ হৃদয়ের</td>
+<td class="ex" lang="en">Our landlady is a warm-hearted woman who treats us like family.</td>
+<td class="syn" lang="en">kind, generous, caring</td>
+<td class="ant" lang="en">cold-hearted, unkind</td>
 </tr>
 <tr data-topics="t20 t20.3" data-band="6">
 <th scope="row" class="hw"><span class="word" lang="en">warmth</span><span class="band b6" title="IELTS Band 6">6</span></th>
@@ -58341,6 +59273,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">wind turbine</td>
 <td class="ant" lang="en">—</td>
 </tr>
+<tr data-topics="t20 t20.3" data-band="8+">
+<th scope="row" class="hw"><span class="word" lang="en">winsome</span><span class="band b8" title="IELTS Band 8+">8+</span></th>
+<td class="pron"><span class="bpron" lang="bn">উইনসাম</span><span class="ipa" lang="en">/ˈwɪnsəm/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">attractive and pleasant in an innocent way</td>
+<td class="bn" lang="bn">নিষ্পাপ আকর্ষণীয়</td>
+<td class="ex" lang="en">She greeted us with a winsome smile.</td>
+<td class="syn" lang="en">charming, engaging, endearing</td>
+<td class="ant" lang="en">unappealing</td>
+</tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">wireless</span><span class="band b7" title="IELTS Band 7">7</span></th>
 <td class="pron"><span class="bpron" lang="bn">ওয়ায়ারলেস</span><span class="ipa" lang="en">/ˈwaɪə.ləs/</span></td>
@@ -58871,8 +59813,8 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
     <div class="chap-meta">
       <p class="chap-kicker">Chapter 25</p>
       <h2 id="h-Y">Y<span class="lc">y</span></h2>
-      <p class="chap-range" lang="en"><span>yacht</span> — <span>youthful</span></p>
-      <p class="chap-count">17 words</p>
+      <p class="chap-range" lang="en"><span>yacht</span> — <span>yummy</span></p>
+      <p class="chap-count">18 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -59059,6 +60001,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="syn" lang="en">young, energetic, fresh</td>
 <td class="ant" lang="en">old, elderly</td>
 </tr>
+<tr data-topics="t14 t14.1" data-band="6">
+<th scope="row" class="hw"><span class="word" lang="en">yummy</span><span class="band b6" title="IELTS Band 6">6</span></th>
+<td class="pron"><span class="bpron" lang="bn">ইয়ামি</span><span class="ipa" lang="en">/ˈjʌmi/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en">(informal) tasting very good</td>
+<td class="bn" lang="bn">মজাদার (খাবার)</td>
+<td class="ex" lang="en">These pancakes are really yummy!</td>
+<td class="syn" lang="en">tasty, delicious</td>
+<td class="ant" lang="en">yucky, disgusting</td>
+</tr>
 </tbody>
     </table>
   </div>
@@ -59071,7 +60023,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
       <p class="chap-kicker">Chapter 26</p>
       <h2 id="h-Z">Z<span class="lc">z</span></h2>
       <p class="chap-range" lang="en"><span>zany</span> — <span>zygote</span></p>
-      <p class="chap-count">16 words</p>
+      <p class="chap-count">17 words</p>
     </div>
   </header>
   <div class="table-wrap">
@@ -59177,6 +60129,16 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 <td class="ex" lang="en">My grandmother has a real zest for life.</td>
 <td class="syn" lang="en">enthusiasm, energy, gusto</td>
 <td class="ant" lang="en">apathy</td>
+</tr>
+<tr data-topics="t14 t14.1" data-band="7">
+<th scope="row" class="hw"><span class="word" lang="en">zesty</span><span class="band b7" title="IELTS Band 7">7</span></th>
+<td class="pron"><span class="bpron" lang="bn">জেস্টি</span><span class="ipa" lang="en">/ˈzesti/</span></td>
+<td class="pos" lang="en"><abbr title="adjective">adj.</abbr></td>
+<td class="en" lang="en"><span class="sn">1.</span> having a strong, pleasant and slightly spicy or lemony taste<span class="sense"><span class="sn">2.</span> <i class="spos">adj.</i> full of energy and enthusiasm</span></td>
+<td class="bn" lang="bn"><span class="sn">1.</span> চনমনে স্বাদের<span class="sense"><span class="sn">2.</span> উদ্যমী</span></td>
+<td class="ex" lang="en"><span class="sn">1.</span> She made a zesty lime and chilli dressing.<span class="sense"><span class="sn">2.</span> The band gave a zesty performance.</span></td>
+<td class="syn" lang="en">tangy, lively, spicy</td>
+<td class="ant" lang="en">bland, dull</td>
 </tr>
 <tr data-topics="" data-band="7">
 <th scope="row" class="hw"><span class="word" lang="en">zigzag</span><span class="band b7" title="IELTS Band 7">7</span></th>
@@ -76831,7 +77793,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
   <p class="folio"><span lang="en">IELTS Vocabulary</span><span lang="en">Parts</span></p>
 </section>
 
-<p class="colophon"><span class="mark" aria-hidden="true">❦</span>The End · 5802 words · 819 collocations · 638 idioms &amp; phrases · 500 phrasal verbs · 742 IELTS Parts entries · 8501 entries in total</p>
+<p class="colophon"><span class="mark" aria-hidden="true">❦</span>The End · 5898 words · 819 collocations · 638 idioms &amp; phrases · 500 phrasal verbs · 742 IELTS Parts entries · 8597 entries in total</p>
 </main>
 <script>
 (function(){
@@ -77468,7 +78430,7 @@ main section.chapter, main section.topic { content-visibility: auto; contain-int
 </script>
 <script>
 (function(){
-  var BUILD = "9f457a9c96d9", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/dictionary/";
+  var BUILD = "8213e4b1bca0", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/dictionary/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
