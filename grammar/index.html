@@ -3,7 +3,7 @@
 <head>
 <script>
 (function(){
-  var BUILD = "89ea003b89b0", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/grammar/";
+  var BUILD = "14f1c22c633f", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/grammar/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
@@ -222,6 +222,25 @@ html[data-theme="dark"] .chapter h3 .n{color:var(--gilt)}
 .ck-mean{margin:10px 0 0;padding:10px 16px;border-radius:6px;border-left:4px solid var(--good);background:var(--tint)}
 .ck-mean.bad{border-left-color:#c9a24a}
 .ck-mean b{color:var(--ink)}
+.ck-lead{max-width:78ch;margin:0}
+.ck-how{max-width:78ch;margin:6px 0 0;font-size:15px}.ck-how summary{cursor:pointer;color:var(--accent);font-weight:600}.ck-how p{margin:8px 0 0;color:var(--muted)}
+.ck-mode{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.ck-mode button{font:inherit;font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--page);color:var(--ink);cursor:pointer}
+.ck-mode button[aria-pressed="true"]{background:var(--cloth);border-color:var(--cloth);color:#fff}
+.ck-sent .err,.ck-sent .gap{cursor:pointer}.ck-sent .err:focus-visible{outline:2px solid var(--accent)}
+.ck-issues li.flash{animation:ckflash 1.6s ease}@keyframes ckflash{0%,40%{box-shadow:0 0 0 3px var(--gilt)}100%{box-shadow:none}}
+.ck-apply{font:inherit;font-size:12px;margin-left:auto;padding:2px 10px;border-radius:999px;border:1px solid var(--cloth);background:transparent;color:var(--accent);cursor:pointer}
+.ck-apply:hover{background:var(--cloth);color:#fff}
+.ck-use{font:inherit;font-size:12px;margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--cloth);background:var(--cloth);color:#fff;cursor:pointer}
+.ck-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 0}
+.ck-stat{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;background:var(--page)}.ck-stat b{display:block;font-family:var(--display);font-size:22px;color:var(--ink)}.ck-stat span{font-size:12.5px;color:var(--muted)}
+.ck-meter{height:8px;border-radius:99px;background:var(--tint);overflow:hidden;margin:10px 0 2px}.ck-meter i{display:block;height:100%;background:#2e7d4f;border-radius:99px}.ck-meter.low i{background:#c9a24a}
+.ck-adv{margin:8px 0 0;padding-left:20px}.ck-adv li{margin:4px 0}
+.ck-mist{margin-top:18px;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--page)}
+.ck-mist h3{margin:0 0 4px;font-family:var(--display);font-size:20px}.ck-mist ol{margin:8px 0 0;padding-left:22px}.ck-mist li{margin:6px 0}
+.ck-mist .cnt{display:inline-block;min-width:26px;text-align:center;font-weight:700;color:#fff;background:var(--cloth);border-radius:99px;padding:0 7px;margin-right:6px;font-size:13px}
+.ck-mist .rst{font:inherit;font-size:12px;margin-top:8px;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--muted);cursor:pointer}
+
 .ck-paras{margin:6px 0 0;padding-left:22px}.ck-paras li{margin:10px 0}.ck-paras .ck-sent{margin:0}
 .ck-chg{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .ck-box{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;background:var(--page)}
@@ -171817,15 +171836,22 @@ A's
 <section class="sheet checker" id="checker" aria-labelledby="ck-h">
   <h2 id="ck-h">Grammar Checker</h2>
   <p class="sub">Write a sentence or a paragraph and check it instantly</p>
-  <p style="max-width:78ch;margin:0">Type or paste your text. The checker runs entirely in your browser, with no AI and no internet needed. It looks for the most common IELTS learner errors (<span id="ck-rules">over 400</span> rules and spellings): agreement, articles, tenses, verb forms, prepositions, plurals, word choice, punctuation, capitals and spelling. Every word is also checked against a spelling dictionary of about 170,000 words (British and American spellings), and misspelt words get the closest suggestions. A meaning check also tells you whether every sentence is complete (subject + main verb) and flags things that do not make sense, such as a missing subject, a half sentence, impossible word order, “The cow is flying”, “drink rice” or “Yesterday I will”. It also suggests up to three paraphrases of your sentences with more academic vocabulary and structures. Each error is marked, explained and linked to the chapter that teaches the rule, and you also get style tips for a Band 7+ version. It cannot catch every possible mistake, so always reread your work.</p>
+  <p class="ck-lead">Type or paste your text: it is checked in your browser, with no AI and no internet needed.</p>
+  <details class="ck-how"><summary>How it works</summary><p>Type or paste your text. The checker runs entirely in your browser, with no AI and no internet needed. It looks for the most common IELTS learner errors (<span id="ck-rules">over 400</span> rules and spellings): agreement, articles, tenses, verb forms, prepositions, plurals, word choice, punctuation, capitals and spelling. Every word is also checked against a spelling dictionary of about 170,000 words (British and American spellings), and misspelt words get the closest suggestions. A meaning check also tells you whether every sentence is complete (subject + main verb) and flags things that do not make sense, such as a missing subject, a half sentence, impossible word order, “The cow is flying”, “drink rice” or “Yesterday I will”. It also suggests up to three paraphrases of your sentences with more academic vocabulary and structures. Each error is marked, explained and linked to the chapter that teaches the rule, and you also get style tips for a Band 7+ version. It cannot catch every possible mistake, so always reread your work. Choose <b>Task 1</b> or <b>Task 2</b> to see your word count against the target (150 / 250 words) and writing stats. Click a marked word to jump to its explanation, and use <b>Apply</b> to accept a single fix. <b>My frequent mistakes</b> remembers which kinds of error you make most and links each one to its chapter.</p></details>
   <div class="ck-in">
     <label class="sr" for="ck-text">Your text</label>
-    <textarea id="ck-text" maxlength="3000" placeholder="e.g. Nowadays many people is using smartphone for study, it help them to learn more faster." spellcheck="false"></textarea>
+    <textarea id="ck-text" maxlength="5000" placeholder="e.g. Nowadays many people is using smartphone for study, it help them to learn more faster." spellcheck="false"></textarea>
     <div class="ck-bar">
       <button type="button" class="ckbtn" id="ck-go">Check grammar</button>
       <button type="button" class="ckbtn ghost" id="ck-clear">Clear</button>
       <label class="ck-auto"><input type="checkbox" id="ck-live" checked> Check as I type</label>
-      <span class="ck-count" id="ck-count">0 / 3000</span>
+      <span class="ck-count" id="ck-count">0 words</span>
+    </div>
+    <div class="ck-mode" role="group" aria-label="What are you writing?"><span>Writing for:</span>
+      <button type="button" data-mode="free" aria-pressed="true">Free text</button>
+      <button type="button" data-mode="t1" aria-pressed="false">Task 1 · 150 words</button>
+      <button type="button" data-mode="t2" aria-pressed="false">Task 2 · 250 words</button>
+      <button type="button" data-mode="sp" aria-pressed="false">Speaking</button>
     </div>
     <div class="ck-try"><span>Try an example:</span>
       <button type="button" data-ex="The number of student who studies abroad have increased dramatically since last ten years.">Task 1</button>
@@ -171835,6 +171861,7 @@ A's
   </div>
   <p class="ck-status" id="ck-status" aria-live="polite"></p>
   <div class="ck-out" id="ck-out"></div>
+  <div class="ck-mist" id="ck-mist" hidden></div>
 </section>
 <section class="chapter" data-bn="Sentences and their building blocks" data-en="The Sentence" data-n="1">
 <header class="chap-head"><span class="big-letter" aria-hidden="true">1</span><div class="chap-meta"><p class="chap-kicker">Chapter 1</p><h2 lang="en">The Sentence</h2><p class="bn-h">Sentences and their building blocks</p></div><label class="donebox"><input type="checkbox" class="done"> Mark as done</label></header>
@@ -174159,7 +174186,7 @@ async function pushRemote(){
   if (!remote) return;
   if (writing) { dirty = true; return; }
   writing = true;
-  try { await remote.set({ done: Object.assign({}, done), updated: Date.now() }); setSync("☁️ Synced", "Your marks are saved to your account and sync across your devices"); }
+  try { await remote.set({ done: Object.assign({}, done), mistakes: (typeof mist !== "undefined" ? mist : null), updated: Date.now() }); setSync("☁️ Synced", "Your marks are saved to your account and sync across your devices"); }
   catch (e) { setSync("⚠️ Not synced", "Could not save to your account. Your marks are still saved in this browser."); }
   writing = false;
   if (dirty) { dirty = false; pushRemote(); }
@@ -174184,6 +174211,7 @@ refreshProgress();
     let changed = false;
     Object.keys(theirs).forEach(k => { if (ids.has(k) && !done[k]) { done[k] = 1; } });
     Object.keys(done).forEach(k => { if (!theirs[k]) changed = true; });
+    if (typeof mist !== "undefined") { const tm = snap.exists && snap.data() && snap.data().mistakes; const mm = mergeMist(mist, tm); if (JSON.stringify(mm) !== JSON.stringify(tm || null)) changed = true; mist = mm; store.set("gram-mistakes", JSON.stringify(mist)); renderMist(); }
     remote = ref;
     store.set("gram-done", JSON.stringify(done)); refreshProgress();
     if (changed || !snap.exists) await pushRemote(); else setSync("☁️ Synced", "Your marks are saved to your account and sync across your devices");
@@ -174192,6 +174220,7 @@ refreshProgress();
       const d = (s.data() && s.data().done) || {};
       const next = {}; Object.keys(d).forEach(k => { if (ids.has(k)) next[k] = 1; });
       if (JSON.stringify(Object.keys(next).sort()) !== JSON.stringify(Object.keys(done).sort())) { done = next; store.set("gram-done", JSON.stringify(done)); refreshProgress(); }
+      if (typeof mist !== "undefined" && s.data() && s.data().mistakes) { const mm = mergeMist(mist, s.data().mistakes); if (JSON.stringify(mm) !== JSON.stringify(mist)) { mist = mm; store.set("gram-mistakes", JSON.stringify(mist)); renderMist(); } }
     }, () => setSync("⚠️ Not synced", "Live sync stopped. Your marks are still saved in this browser."));
   } catch (e) { setSync("💾 This device"); }
 })();
@@ -174237,6 +174266,8 @@ function run(){
 
 
 /* grammar checker: rule-based, runs in the browser */
+
+
 
 
 
@@ -174346,7 +174377,15 @@ const GC = (() => {
   rule(/\bto (went|came|saw|took|gave|made|ate|wrote|bought|got|found|knew|goes|does|has|gets|makes|takes|helps|wants)\b/gi, m => { const w = m[1].toLowerCase(); const b = PAST_BASE[w] || THIRD_BASE[w]; return mk("to " + b, "Verb form", `An infinitive is "to" + the base verb: "to ${b}".`, 15); });
   rule(/\b(am|is|are|was|were) (agree|disagree)\b/gi, m => mk(cap(m[1], m[2].toLowerCase() + ({ is: "s", was: "d", were: "d" }[m[1].toLowerCase()] || "")), "Verb form", `"Agree" is a verb, not an adjective, so do not use "be" with it: "I agree", not "I am agree".`, 30));
   rule(/\b(am|is|are|was|were)( not)? (knowing|understanding|believing|owning|belonging|preferring|wanting|needing|liking|loving|hating|seeming|containing|consisting|meaning|remembering|recognising|recognizing)\b/gi, m => { const b = STATIVE[m[3].toLowerCase()]; return mk(`${b} (simple tense)`, "Stative verb", `"${b}" is a stative verb and is not normally used in continuous tenses. Use the simple form, e.g. "I ${b}" or "she ${BASE[b] || b + "s"}".`, 12, false); });
-  rule(/\b(have|has) (gone|been|seen|done|visited|finished|started|bought|met|eaten|written|taken|given|made|come|lost|won|studied|worked|lived|travelled|traveled|left|arrived|moved|changed|increased|decreased|risen|fallen) ([\w\s]{0,25}?)(yesterday|last (?:week|month|year|night|summer|winter|time)|ago|in (?:19|20)\d\d)\b/gi, m => mk(`past simple (e.g. "${PAST_SIMPLE[m[2].toLowerCase()] || m[2]}")`, "Tense", `A finished past time ("${m[4]}") needs the past simple, not the present perfect.`, 12, false));
+  rule(/\b(have|has) (gone|been|seen|done|visited|finished|started|bought|met|eaten|written|taken|given|made|come|lost|won|studied|worked|lived|travelled|traveled|left|arrived|moved|changed|increased|decreased|risen|fallen) ([\w\s]{0,25}?)(yesterday|last (?:week|month|year|night|summer|winter|time|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|ago|in (?:19|20)\d\d)\b/gi, m => {
+    const aux = m[1], pp = m[2].toLowerCase(), before = m.input.slice(Math.max(0, m.index - 12), m.index);
+    let past;
+    if (pp === "been") past = /^to\b/i.test(m[3]) ? "went" : (/\b(you|we|they)\s*$/i.test(before) || (/^have$/i.test(aux) && !/\bI\s*$/.test(before)) ? "were" : "was");
+    else if (pp === "gone") past = "went";
+    else past = PAST_SIMPLE[pp] || ({ seen: "saw", done: "did", eaten: "ate", written: "wrote", taken: "took", given: "gave", come: "came", risen: "rose", fallen: "fell" })[pp] || pp;
+    if (pp === "been" && /^to\b/i.test(m[3])) return mk(cap(aux, past) + " " + m[3].replace(/^to\b/i, "to").trim() + " " + m[4], "Tense", `A finished past time ("${m[4]}") needs the past simple: "went to …", not "${aux} been to …".`, 12, true);
+    return Object.assign(mk(cap(aux, past), "Tense", `A finished past time ("${m[4]}") needs the past simple ("${past}"), not the present perfect ("${aux} ${pp}").`, 12, true), { offset: m.index, len: aux.length + 1 + m[2].length });
+  });
   rule(/\b(I|we|they|you|he|she|it)( am| is| are)? (live|lives|living|work|works|working|study|studies|studying|stay|stays|staying|know|knows|teach|teaches|teaching|learn|learns|learning) (here |there |in [A-Z]\w+ |at \w+ )?(since|for (?:\w+ )?(?:years|months|weeks|days|a long time))/gi, m => mk(`${m[1]} ${/^(he|she|it)$/i.test(m[1]) ? "has" : "have"} ${PP[m[3].toLowerCase().replace(/(ies|s|ing)$/, "")] || "been …"} …`, "Tense", `With "since" or "for" + a period up to now, use the present perfect (have/has + past participle) or present perfect continuous.`, 12, false));
   rule(/\b(look|looking|looked|looks) forward to (\w+)\b/gi, m => { const w = m[2].toLowerCase(); if (/ing$/.test(w) || /^(the|your|our|my|his|her|their|it|this|that|a|an|seeing|meeting|hearing)$/.test(w)) return null; return mk(m[1] + " forward to " + (w.endsWith("e") && w !== "see" ? w.slice(0, -1) : w) + "ing", "Gerund", `In "look forward to", "to" is a preposition, so it is followed by -ing: "look forward to ${w.endsWith("e") && w !== "see" ? w.slice(0, -1) : w}ing".`, 16); });
   rule(/\b(am|is|are|was|were|get|got|getting) used to (\w+)\b/gi, m => { const w = m[2].toLowerCase(); if (/ing$/.test(w) || !(w in BASE)) return null; const g = (w.endsWith("e") && !/(ee|ye|oe)$/.test(w) ? w.slice(0, -1) : w) + "ing"; return mk(m[1] + " used to " + g, "Gerund", `"Be/get used to" means "be accustomed to"; "to" is a preposition, so use -ing: "used to ${g}".`, 11); });
@@ -174397,6 +174436,10 @@ const GC = (() => {
   P(/\bhard working\s+(?=[a-z]+)/gi, "hard-working ", "Hyphen", `Before a noun, "hard-working" takes a hyphen: "a hard-working student".`, 31);
   P(/(^|[.!?]\s+)At the end,/g, m => m[1] + "In the end,", "Word choice", `"In the end" means "finally / after all". "At the end" needs "of": "at the end of the film".`, 21);
   P(/\bThere are (?=(?:a lot of|lots of|plenty of)\s+(?:traffic|pollution|water|money|time|information|advice|noise|work|furniture|equipment|rain|food|crime|knowledge|evidence|research|homework|luggage|news)\b)/g, "There is ", "Subject-verb agreement", `With an uncountable noun, use "There is a lot of …".`, 27);
+  P(/\b(go|goes|went|going|gone)\s+to\s+(market|cinema|park|station|airport|bank|library|beach|zoo|office|shop|supermarket|mall|gym|doctor|dentist|theatre|theater|museum|stadium|post office|bus stop|river|sea|seaside|mountains|village)\b/gi, m => m[1] + " to the " + m[2], "Article", m => `Use "the" with places like this: "go to the ${m[2].toLowerCase()}". (Only a few places go without "the": go to school, to work, to bed, to hospital, to church.)`, 6);
+  P(/\b(have|has|had|having|got|get|gets|caught|catch|suffer(?:s|ed|ing)? from|developed|develop)\s+(fever|cold|headache|cough|sore throat|toothache|backache|stomach ?ache|earache|temperature|runny nose)\b(?!\s+(?:hands|feet|water|weather|day|drinks?|medicine|tablets?)\b)/gi, m => m[1] + " " + (/^(earache|headache|ache)/i.test(m[2]) ? "an " : "a ") + m[2], "Article", m => `Common illnesses like this take "a/an": "${m[1].toLowerCase()} ${/^(earache)/i.test(m[2]) ? "an" : "a"} ${m[2].toLowerCase()}".`, 6);
+  P(/\b(explain|explains|explained|explaining|describe|describes|described|describing|introduce|introduces|introduced|introducing|suggest|suggests|suggested|suggesting|report|reported|announce|announced)\s+(me|him|her|us|them)\s+((?:the|a|an|this|that|these|those|my|his|her|our|their|your|some|its)\s+[a-z]+(?:\s+(?!to\b|and\b|but\b|because\b)[a-z]+)?)/gi, m => `${m[1]} ${m[3]} to ${m[2]}`, "Verb pattern", m => `"${m[1]}" is not followed directly by a person. The pattern is "${m[1].toLowerCase()} something to someone": "${m[1].toLowerCase()} ${m[3]} to ${m[2].toLowerCase()}".`, 17);
+  P(/\b(I|you|we|they|he|she|[A-Z][a-z]+)\s+(lived|worked|studied|stayed|been|knew|had|taught|played|used|loved|wanted|waited|known)\b([^.!?]{0,50}?\b(?:for|since)\b[^.!?]*?\b(?:still|until now|till now|so far|up to now|now)\b)/g, m => { if (/^(The|This|That|It|There|In|On|At|When|If|After|Before)$/.test(m[1])) return null; const pp = { knew: "known", been: "been" }[m[2]] || m[2]; return `${m[1]} ${/^(he|she|[A-Z][a-z]+)$/.test(m[1]) && m[1] !== "I" ? "has" : "have"} ${pp}${m[3]}`; }, "Tense", `The action started in the past and is still true now ("still/now"), so use the present perfect: "have lived", "has worked".`, 12);
   P(/\bmarried with\b/gi, "married to", "Preposition", `We say "married to someone".`, 21);
   P(/\bangry on\b/gi, "angry with", "Preposition", `We are "angry with" a person and "angry about" a situation.`, 21);
   P(/\bdespite of\b/gi, "despite", "Preposition", `Use "despite" or "in spite of", never "despite of".`, 22);
@@ -174718,15 +174761,15 @@ const GC = (() => {
       const COLL = /^(government|team|family|class|staff|committee|audience|crew|company|public|jury|band|group|majority|council|army|club|board|management|police)$/.test(n.w);
       const vw = v.w, fx = BE_FIX[num][vw];
       if (COLL) continue;
-      if (fx && COLL && num === "sg") { out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, fx), type: "Subject–verb agreement", explanation: `"${n.raw}" is a group noun. In British English a plural verb is possible when you mean the members, but "${fx}" (singular) is the safer choice in IELTS writing.`, chapter: 13, sure: false }); continue; }
-      if (fx) { out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, fx), type: "Subject–verb agreement", explanation: num === "sg" ? `"${n.raw}" is singular (one), so the verb must be singular: "${fx}", not "${v.raw}".` : `"${n.raw}" is plural (more than one), so the verb must be plural: "${fx}", not "${v.raw}".`, chapter: 13, sure: true }); continue; }
+      if (fx && COLL && num === "sg") { out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, fx), type: "Subject-verb agreement", explanation: `"${n.raw}" is a group noun. In British English a plural verb is possible when you mean the members, but "${fx}" (singular) is the safer choice in IELTS writing.`, chapter: 13, sure: false }); continue; }
+      if (fx) { out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, fx), type: "Subject-verb agreement", explanation: num === "sg" ? `"${n.raw}" is singular (one), so the verb must be singular: "${fx}", not "${v.raw}".` : `"${n.raw}" is plural (more than one), so the verb must be plural: "${fx}", not "${v.raw}".`, chapter: 13, sure: true }); continue; }
       const nounish = /n/.test((POS && POS.get(vw)) || "") && (!after || /[,;:.!?]/.test(afterGap) || PREPW.has(after.w) || after.w === "to");
       if ((qn || nounish) && !fx) continue;
       if (num === "sg" && BASE[vw] && !(POS && /n/.test(POS.get(vw) || "") && !/v/.test(POS.get(vw) || ""))) {
         const nx = toks[j + 2]; if (nx && /^(to)$/.test(nx.w) && vw === "need") {}
-        out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, BASE[vw]), type: "Subject–verb agreement", explanation: `"${n.raw}" is singular, so a present-simple verb needs -s: "${BASE[vw]}".`, chapter: 13, sure: true });
+        out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, BASE[vw]), type: "Subject-verb agreement", explanation: `"${n.raw}" is singular, so a present-simple verb needs -s: "${BASE[vw]}".`, chapter: 13, sure: true });
       } else if (num === "pl" && THIRD_TO_BASE[vw]) {
-        out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, THIRD_TO_BASE[vw]), type: "Subject–verb agreement", explanation: `"${n.raw}" is plural, so the verb takes no -s: "${THIRD_TO_BASE[vw]}".`, chapter: 13, sure: true });
+        out.push({ start: v.s, end: v.e, original: v.raw, correction: cap(v.raw, THIRD_TO_BASE[vw]), type: "Subject-verb agreement", explanation: `"${n.raw}" is plural, so the verb takes no -s: "${THIRD_TO_BASE[vw]}".`, chapter: 13, sure: true });
       }
     }
     let m;
@@ -174780,6 +174823,36 @@ const GC = (() => {
     while ((m = ls.exec(text))) { const w = m[2].toLowerCase(); if (nounNumber(w) === "pl" && !/^(times|years|days|hours|minutes|months|weeks|dollars|pounds|taka|miles|kilometres|kilometers|percent)$/.test(w) && !/\bno\s*$/i.test(text.slice(0, m.index))) out.push({ start: m.index, end: m.index + 4, original: m[1], correction: cap(m[1], "fewer"), type: "Quantifier", explanation: `"${m[2]}" is plural and countable, so use "fewer": "fewer ${m[2]}". "Less" is for uncountable nouns (less traffic).`, chapter: 7, sure: true }); }
     const rs = /\b(said|told \w+|thought|believed|knew|explained)\s+(?:that\s+)?(he|she|they|we|I|it)\s+(will|can|is going to|are going to|am going to)\b/g;
     while ((m = rs.exec(text))) { const v = m[3], i = m.index + m[0].length - v.length, to = { will: "would", can: "could", "is going to": "was going to", "are going to": "were going to", "am going to": "was going to" }[v]; out.push({ start: i, end: i + v.length, original: v, correction: to, type: "Reported speech", explanation: `After a past reporting verb ("${m[1].split(" ")[0]}"), move the tense back: "${to}". Keep "${v}" only if it is still true or still in the future.`, chapter: 19, sure: false }); }
+
+    const fq = /(^|[.!?]\s+|,\s*|\band\s+|\bbut\s+)(I|you|we|they|he|she|it|[A-Z][a-z]+|(?:my|his|her|our|their|the) [a-z]+)\s+([a-z]+)\b([^.!?,]{0,40}?)\s+(always|never|usually|seldom|rarely|hardly ever)(?=\s*[.!?]|$)/g;
+    while ((m = fq.exec(text))) {
+      const subj = m[2], v = m[3], rest = m[4], adv = m[5];
+      if (/^(The|This|That|There|It|In|On|At|When|If)$/.test(subj) && !/^it$/i.test(subj)) continue;
+      const lv = v.toLowerCase(); if (/^(not|also|very|really)$/.test(lv) || /\b(than|as|like|almost|nearly|not)\b/i.test(rest)) continue;
+      const isBe = /^(am|is|are|was|were)$/.test(lv), isAux = /^(can|could|will|would|should|must|may|might|have|has|had|do|does|did)$/.test(lv);
+      if (!isBe && !isAux && !(POS && /[vsd]/.test(POS.get(lv) || "")) && !PAST_BASE[lv] && !IRREG.has(lv)) continue;
+      const st = m.index + m[1].length, en = m.index + m[0].length;
+      const to = isBe || isAux ? `${subj} ${v} ${adv}${rest}` : `${subj} ${adv} ${v}${rest}`;
+      out.push({ start: st, end: en, original: text.slice(st, en), correction: to, type: "Word order", explanation: `Frequency adverbs like "${adv}" usually go before the main verb (or after "be" and helping verbs): "${to}".`, chapter: 20, sure: true });
+    }
+
+    const bnSeen = new Set();
+    for (const bn of [/(^|[.!?]\s+|,\s+|;\s+|\b(?:that|because|since|although|and|but|so|while|whereas|if|when)\s+)((?:[A-Z]?[a-z]+\s+)?)([A-Za-z]+)\s+([a-z]+)\b/g, /(^|[.!?]\s+|,\s+|;\s+|\b(?:that|because|since|although|and|but|so|while|whereas|if|when)\s+)()([A-Za-z]+)\s+([a-z]+)\b/g])
+    while ((m = bn.exec(text))) {
+      const adj = m[2].trim().toLowerCase(), nw = m[3].toLowerCase(), vw = m[4];
+      if (adj && !(/a/.test((POS && POS.get(adj)) || "") || ADJ0.has(adj)) ) continue;
+      if (adj && (CLOSED.has(adj) || DETW.has(adj) || AUXW.has(adj) || SUBJW.has(adj))) continue;
+      if (CLOSED.has(nw) || DETW.has(nw) || SUBJW.has(nw) || AUXW.has(nw) || /^(it|this|that|there|here|what|who|which|everyone|everybody|someone|nobody|everything|something|nothing|anyone|one|each|people|police)$/.test(nw)) continue;
+      const t = (POS && POS.get(nw)) || ""; if (!/n/.test(t) || /v/.test(t)) continue;
+      if (!(UNCOUNT.has(nw) || /(tion|sion|ment|ness|ity|ism|ogy|ics|ance|ence|ship|hood|dom|ure)$/.test(nw))) continue;
+      if (nounNumber(nw) !== "sg" || !BASE[vw] || /^(need|dare)$/.test(vw)) continue;
+      const nx = text.slice(m.index + m[0].length).match(/^\s+([a-z]+)/); if (nx && /^(to)$/.test(nx[1]) && /^(have|used)$/.test(vw)) continue;
+      const i = m.index + m[0].length - vw.length; if (bnSeen.has(i)) continue; bnSeen.add(i);
+      out.push({ start: i, end: i + vw.length, original: vw, correction: BASE[vw], type: "Subject-verb agreement", explanation: `"${m[3]}" is singular (an uncountable noun), so the verb needs -s: "${(m[2] + m[3]).trim()} ${BASE[vw]}".`, chapter: 13, sure: true });
+    }
+    m = null;
+    const soc = /\b(for|in|to|of|on|into|from|by|with)\s+the\s+(society|nature|humanity|mankind)\b(?!\s+(?:of|that|which|who|in|we)\b)/gi;
+    while ((m = soc.exec(text))) { const i = m.index + m[1].length + 1; out.push({ start: i, end: i + 4 + m[2].length, original: "the " + m[2], correction: m[2], type: "Article", explanation: `When you mean ${m[2].toLowerCase()} in general, use no article: "${m[1].toLowerCase()} ${m[2].toLowerCase()}". Use "the" only for a specific one ("the society of ancient Rome").`, chapter: 6, sure: false }); }
     return out;
   }
   /* paraphrase ideas: rule-based rewrites of a correct sentence (no AI) */
@@ -174859,13 +174932,15 @@ const GC = (() => {
     return upperFirst(lowerFirst(obj)) + " " + aux + " " + pp + by + rest + end;
   }
   function structures(sent) {
-    const out = []; const s = sent.trim(); const end = (s.match(/[.!?]$/) || ["."])[0]; const body = s.replace(/[.!?]$/, "");
+    const s0 = sent.trim(); const intro = (s0.match(/^((?:[A-Z][a-z]+(?:\s+[a-z]+){0,3}|[A-Z][a-z]+\s+[a-z]+'s\s+[a-z]+),\s+)(?=[A-Za-z])/) || [""])[0];
+    if (intro && !/^(I|We|They|He|She|It|Some|Many|Most|People|There)\b/.test(intro)) { const inner = structures(upperFirst(s0.slice(intro.length))); return inner.filter(x => !/^(In my view|It could be argued|Because|Although|As )/.test(x[0]) || true).map(([t, l]) => [intro + lowerFirst(t), l]); }
+    const out = []; const s = s0; const end = (s.match(/[.!?]$/) || ["."])[0]; const body = s.replace(/[.!?]$/, "");
     let m;
     if ((m = body.match(/^I (?:think|believe|feel) (?:that )?(.+)$/i))) out.push([`In my view, ${m[1]}${end}`, "I think … → In my view, …"], [`It could be argued that ${m[1]}${end}`, "I think … → It could be argued that … (impersonal)"]);
     if ((m = body.match(/^(.+?),? because (.+)$/i)) && !/^because/i.test(body)) out.push([`Because ${m[2]}, ${lowerFirst(m[1])}${end}`, "clause order reversed (Because … , …)"], [`${upperFirst(m[2])}; as a result, ${lowerFirst(m[1])}${end}`, "because → ; as a result, (cause first)"]);
     if ((m = body.match(/^(.+?),? but (.+)$/i)) && !/\bnot only\b|\bbut also\b/i.test(body)) out.push([`Although ${lowerFirst(m[1])}, ${m[2]}${end}`, "… but … → Although …, …"], [`${m[1]}; however, ${m[2]}${end}`, "but → ; however,"]);
     if ((m = body.match(/^(.+?), so (.+)$/i))) out.push([`${m[1]}; consequently, ${m[2]}${end}`, ", so → ; consequently,"], [`As ${lowerFirst(m[1])}, ${m[2]}${end}`, "… so … → As …, …"]);
-    if ((m = body.match(/^(.+?) (is|are) (?:very |extremely |really )?important (for) (.+)$/i)) && !/^it$/i.test(m[1])) out.push([`${m[1]} ${m[2]} of great importance ${m[3]} ${m[4]}${end}`, "important → of great importance"], [`${m[1]} ${m[2] === "is" ? "plays" : "play"} a vital role in the lives of ${m[4]}${end}`, "is important for → plays a vital role in the lives of"]);
+    if ((m = body.match(/^(.+?) (is|are) (?:very |extremely |really )?important (for) (.+)$/i)) && !/^it$/i.test(m[1])) { out.push([`${m[1]} ${m[2]} of great importance ${m[3]} ${m[4]}${end}`, "important → of great importance"]); if (/^(students|children|people|young people|individuals|everyone|families|teenagers|adults|citizens|workers|employees|the elderly|elderly people|patients|learners|parents|employers|women|men)\b/i.test(m[4])) out.push([`${m[1]} ${m[2] === "is" ? "plays" : "play"} a vital role in the lives of ${m[4]}${end}`, "is important for → plays a vital role in the lives of"]); }
     if ((m = body.match(/^It is (?:very |really )?important to (.+)$/i))) out.push([`It is essential to ${m[1]}${end}`, "important → essential"], [`One should ${m[1]}${end}`, "It is important to … → One should …"]);
     if ((m = body.match(/^There (is|are) (?:a lot of|lots of|many) (.+)$/i))) out.push([`There ${m[1]} a considerable number of ${m[2]}${end}`, "many → a considerable number of"]);
     if ((m = body.match(/^If (.+?), (.+)$/i))) out.push([`${upperFirst(m[2])} if ${lowerFirst(m[1])}${end}`, "if-clause moved to the end"]);
@@ -174963,25 +175038,75 @@ const dictEl = document.getElementById("dict-data");
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 ck.text.value = store.get("gram-ck-last") || "";
 try { if (store.get("gram-ck-live") === "0") ck.live.checked = false; } catch (e) {}
-const updCount = () => { ck.count.textContent = ck.text.value.length + " / 3000"; };
+let ckMode = store.get("gram-ck-mode") || "free";
+const TARGET = { t1: 150, t2: 250 };
+const wcount = t => (t.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+const updCount = () => { const n = wcount(ck.text.value); ck.count.textContent = TARGET[ckMode] ? n + " / " + TARGET[ckMode] + " words" : n + (n === 1 ? " word" : " words") + " · " + ck.text.value.length + " / 5000"; ck.count.style.color = TARGET[ckMode] && n < TARGET[ckMode] ? "" : TARGET[ckMode] ? "#2e7d4f" : ""; };
+document.querySelectorAll(".ck-mode button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.mode === ckMode ? "true" : "false"); b.addEventListener("click", () => { ckMode = b.dataset.mode; store.set("gram-ck-mode", ckMode); document.querySelectorAll(".ck-mode button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); updCount(); if (ck.text.value.trim()) runCheck(false); }); });
+const LINKERS = ["however", "therefore", "moreover", "furthermore", "in addition", "additionally", "although", "even though", "whereas", "while", "because", "since", "as a result", "consequently", "for example", "for instance", "such as", "in contrast", "on the other hand", "firstly", "secondly", "thirdly", "finally", "in conclusion", "to conclude", "overall", "nevertheless", "nonetheless", "despite", "in spite of", "similarly", "likewise", "thus", "hence", "meanwhile", "besides", "unless", "in other words", "on the whole", "to sum up", "as well as", "not only", "in particular", "especially", "first of all", "lastly"];
+function writingStats(src) {
+  const words = wcount(src);
+  const sents = (src.match(/[^.!?\n]+[.!?]*/g) || []).map(s => s.trim()).filter(s => wcount(s) > 3 || /[.!?]$/.test(s) && wcount(s) > 0);
+  const lens = sents.map(wcount);
+  const avg = lens.length ? Math.round(lens.reduce((a, b) => a + b, 0) / lens.length) : 0, longest = lens.length ? Math.max(...lens) : 0;
+  const paras = src.split(/\n\s*\n|\n/).filter(x => x.trim()).length;
+  const low = " " + src.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+  const used = {}; LINKERS.forEach(l => { const n = low.split(" " + l + " ").length - 1; if (n) used[l] = n; });
+  const complex = sents.filter(s => /\b(although|though|because|since|while|whereas|if|when|unless|which|who|whom|whose|where|until|once|so that|even though)\b/i.test(s)).length;
+  const passive = (src.match(/\b(is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?(\w+ed|built|made|taken|given|seen|done|known|shown|written|spoken|chosen|sold|bought|taught|found|held|kept|paid|sent|spent|grown|drawn|driven|eaten|left|lost|met|put|read|run|set|told|understood|won)\b/gi) || []).length;
+  return { words, sents: sents.length, avg, longest, paras, used, complex, passive };
+}
 let ckTimer;
 function copyBtn(txt) {
   const b = el("button", "ck-copy", "Copy"); b.type = "button";
   b.addEventListener("click", () => { try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied"; }, () => { b.textContent = "Blocked"; }); } catch (e) { b.textContent = "Blocked"; } });
   return b;
 }
-function runCheck(scroll) {
+let mist = { t: {}, checks: 0, resetAt: 0 };
+try { const m0 = JSON.parse(store.get("gram-mistakes") || "null"); if (m0 && m0.t) mist = m0; } catch (e) {}
+let lastRecorded = "";
+function mergeMist(a, b) {
+  if (!b || !b.t) return a; if (!a || !a.t) return b;
+  if ((b.resetAt || 0) !== (a.resetAt || 0)) return (b.resetAt || 0) > (a.resetAt || 0) ? b : a;
+  const t = {}; new Set([...Object.keys(a.t), ...Object.keys(b.t)]).forEach(k => { const x = a.t[k] || { n: 0 }, y = b.t[k] || { n: 0 }; t[k] = x.n >= y.n ? x : y; });
+  return { t, checks: Math.max(a.checks || 0, b.checks || 0), resetAt: a.resetAt || 0 };
+}
+function saveMist(push) { store.set("gram-mistakes", JSON.stringify(mist)); renderMist(); if (push) pushRemote(); }
+function recordMistakes(src, issues) {
+  if (src === lastRecorded || !issues.length && !src.trim()) return; lastRecorded = src;
+  mist.checks = (mist.checks || 0) + 1;
+  const seen = new Set();
+  issues.forEach(it => { const k = it.type; if (seen.has(k)) return; seen.add(k); const o = mist.t[k] || { n: 0, ch: it.chapter }; o.n++; o.ch = it.chapter || o.ch; o.ex = (it.original || "").trim().slice(0, 40) + " → " + (it.correction || "").trim().slice(0, 40); mist.t[k] = o; });
+  saveMist(true);
+}
+function renderMist() {
+  const box = document.getElementById("ck-mist"); if (!box) return;
+  const list = Object.entries(mist.t || {}).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+  box.replaceChildren(); box.hidden = !list.length;
+  if (!list.length) return;
+  box.append(el("h3", null, "My frequent mistakes"), el("p", "ck-note", "From your last " + mist.checks + (mist.checks === 1 ? " check" : " checks") + " (counted when you press Check grammar). Study the chapters for the ones at the top." + (remote ? " Synced to your account." : "")));
+  const ol = el("ol");
+  list.forEach(([k, o]) => { const li = el("li"); li.append(el("span", "cnt", String(o.n)), el("b", null, k)); if (o.ex) li.append(el("span", "n", "  e.g. " + o.ex)); const target = chaps.find(c => +c.dataset.n === o.ch); if (target) { const a = el("a", "go", " · Chapter " + o.ch + " →"); a.href = "#" + target.id; li.append(a); } ol.append(li); });
+  const rst = el("button", "rst", "Reset this list"); rst.type = "button";
+  rst.addEventListener("click", () => { if (rst.dataset.sure) { mist = { t: {}, checks: 0, resetAt: Date.now() }; saveMist(true); } else { rst.dataset.sure = "1"; rst.textContent = "Click again to reset"; setTimeout(() => { rst.dataset.sure = ""; rst.textContent = "Reset this list"; }, 3000); } });
+  box.append(ol, rst);
+}
+const NONLIT = /^(\?|past tense|add a verb|join it to a main clause|a person or animal as subject|a real action|check he\/she|add, remove or move a word|will \+ verb|swim|.*\.\.\.|.*….*|.*\[.*|.*e\.g\..*|past simple.*|.* \/ .*)$/i;
+const canApply = it => typeof it.correction === "string" && it.correction.trim() !== "" && !NONLIT.test(it.correction.trim()) && it.end >= it.start;
+function applyFix(it) { const v = ck.text.value; if (v.slice(it.start, it.end) !== it.original && it.original) return; ck.text.value = v.slice(0, it.start) + it.correction + v.slice(it.end); updCount(); store.set("gram-ck-last", ck.text.value); runCheck(false); }
+function runCheck(scroll, record) {
   const src = ck.text.value;
   ck.out.replaceChildren();
   if (!src.trim()) { ck.status.textContent = ""; return; }
   const latin = (src.match(/[A-Za-z]/g) || []).length, other = (src.match(/[\u0980-\u09FF\u0900-\u097F\u0600-\u06FF]/g) || []).length;
   if (other > 0 && other >= latin / 4) { ck.status.textContent = ""; const v0 = el("div", "ck-verdict bad"); v0.append(el("b", null, "!"), el("span", null, latin ? "Part of this text is not in English. The checker only checks English, so please remove the Bangla (or other) text." : "This text is not in English. The checker only checks English sentences.")); ck.out.append(v0); return; }
   const r = GC.check(src);
+  if (record) recordMistakes(src, r.issues);
   ck.status.textContent = r.stats.words + (r.stats.words === 1 ? " word" : " words") + " · " + r.stats.sentences + (r.stats.sentences === 1 ? " sentence" : " sentences") + " checked · " + dictNote();
   const issues = r.issues;
   const sure = issues.filter(i => i.sure).length, maybe = issues.length - sure;
   const v = el("div", "ck-verdict " + (issues.length ? "bad" : "ok"));
-  v.append(el("b", null, issues.length ? String(issues.length) : "✓"), el("span", null, issues.length ? (sure + (sure === 1 ? " error" : " errors") + (maybe ? " and " + maybe + " possible " + (maybe === 1 ? "problem" : "problems") : "") + " found") : "No common errors found. Well done! Check the style tips below."));
+  v.append(el("b", null, issues.length ? String(issues.length) : "✓"), el("span", null, issues.length ? ((sure ? sure + (sure === 1 ? " error" : " errors") : "") + (sure && maybe ? " and " : "") + (maybe ? maybe + " possible " + (maybe === 1 ? "problem" : "problems") : "") + " found") : "No common errors found. Well done! Check the style tips below."));
   ck.out.append(v);
   const mIss = issues.filter(i => GC.meaningTypes.includes(i.type) || /^Meaning problem|contradict|is in the future/.test(i.explanation));
   const mv = el("p", "ck-mean " + (mIss.length ? "bad" : "ok"));
@@ -174992,16 +175117,21 @@ function runCheck(scroll) {
     const b1 = el("div", "ck-box"); b1.append(el("span", "lbl", "Your text, with errors marked"));
     const box = el("p", "ck-sent"); let pos = 0;
     const spans = []; issues.map(i => [i.start, i.end, i.sure, i.type]).sort((a, b) => a[0] - b[0]).forEach(s => { const l = spans[spans.length - 1]; if (l && s[0] < l[1]) { l[1] = Math.max(l[1], s[1]); l[2] = l[2] || s[2]; l[3] += ", " + s[3]; } else spans.push(s.slice()); });
-    spans.forEach(([s, e, sr, ty]) => { if (s > pos) box.append(src.slice(pos, s)); const sp = e > s ? el("span", "err" + (sr ? "" : " maybe"), src.slice(s, e)) : el("span", "gap" + (sr ? "" : " maybe"), "\u00a0"); sp.title = ty; box.append(sp); pos = Math.max(pos, e); });
+    spans.forEach(([s, e, sr, ty]) => { if (s > pos) box.append(src.slice(pos, s)); const sp = e > s ? el("span", "err" + (sr ? "" : " maybe"), src.slice(s, e)) : el("span", "gap" + (sr ? "" : " maybe"), "\u00a0"); sp.title = ty + " (click to see why)"; sp.tabIndex = 0; sp.setAttribute("role", "button");
+      const idx = issues.findIndex(it => it.start >= s && it.start <= Math.max(s, e - 1) || it.start === s);
+      const go = () => { const li = document.getElementById("ck-i-" + idx); if (!li) return; li.scrollIntoView({ block: "center", behavior: "smooth" }); li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); };
+      sp.addEventListener("click", go); sp.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
+      box.append(sp); pos = Math.max(pos, e); });
     box.append(src.slice(pos)); b1.append(box); ck.out.append(b1);
-    if (sure) { const b2 = el("div", "ck-box"); const lab = el("span", "lbl", "Corrected version"); lab.append(copyBtn(r.corrected)); b2.append(lab, el("p", "ck-sent fixed", r.corrected)); if (maybe) b2.append(el("p", "ck-note", "Possible problems (marked in gold below) are not changed automatically: decide for yourself.")); ck.out.append(b2); }
+    if (sure) { const b2 = el("div", "ck-box"); const lab = el("span", "lbl", "Corrected version"); lab.append(copyBtn(r.corrected)); const ub = el("button", "ck-use", "Use this version"); ub.type = "button"; ub.title = "Put the corrected text in the box"; ub.addEventListener("click", () => { ck.text.value = r.corrected; updCount(); store.set("gram-ck-last", ck.text.value); runCheck(false); ck.text.scrollIntoView({ block: "nearest" }); }); lab.append(ub); b2.append(lab, el("p", "ck-sent fixed", r.corrected)); if (maybe) b2.append(el("p", "ck-note", "Possible problems (marked in gold below) are not changed automatically: decide for yourself.")); ck.out.append(b2); }
     const b3 = el("div", "ck-box"); b3.append(el("span", "lbl", "Errors explained"));
     const ul = el("ul", "ck-issues");
     issues.forEach((it, i) => {
-      const li = el("li", it.sure ? "" : "maybe"); const row = el("div", "row");
+      const li = el("li", it.sure ? "" : "maybe"); li.id = "ck-i-" + i; const row = el("div", "row");
       row.append(el("b", null, (i + 1) + "."), el("span", "typ", it.type));
       if (it.original) row.append(el("span", "no", it.original.trim() || it.original));
       row.append(el("span", "arrow", "→"), el("span", "yes", it.correction.trim() || it.correction));
+      if (canApply(it)) { const ab = el("button", "ck-apply", "Apply"); ab.type = "button"; ab.title = "Make only this change in your text"; ab.addEventListener("click", () => applyFix(it)); row.append(ab); }
       li.append(row, el("p", "why", it.explanation));
       const target = chaps.find(c => +c.dataset.n === it.chapter);
       if (target) { const a = el("a", "go", "Study the rule: Chapter " + it.chapter + " · " + target.dataset.en + " →"); a.href = "#" + target.id; li.append(a); }
@@ -175009,6 +175139,27 @@ function runCheck(scroll) {
     });
     b3.append(ul); ck.out.append(b3);
   }
+  { const st = writingStats(src), tg = TARGET[ckMode];
+    const b6 = el("div", "ck-box"); b6.append(el("span", "lbl", ckMode === "t1" ? "Writing stats · Task 1" : ckMode === "t2" ? "Writing stats · Task 2" : ckMode === "sp" ? "Speaking answer stats" : "Writing stats"));
+    if (tg) { const pct = Math.min(100, Math.round(st.words / tg * 100)); const mt = el("div", "ck-meter" + (st.words < tg ? " low" : "")); const bar = el("i"); bar.style.width = pct + "%"; mt.append(bar); b6.append(mt, el("p", "ck-note", st.words < tg ? `${st.words} of ${tg} words: ${tg - st.words} more needed. Answers under ${tg} words lose marks for Task Achievement / Response.` : `${st.words} words: the ${tg}-word minimum is reached.` + (st.words > tg * 1.6 ? " This is quite long; a longer answer is not marked higher and has more room for errors." : ""))); }
+    const g = el("div", "ck-stats");
+    const stat = (b, s) => { const d = el("div", "ck-stat"); d.append(el("b", null, String(b)), el("span", null, s)); g.append(d); };
+    stat(st.words, "words"); stat(st.sents, st.sents === 1 ? "sentence" : "sentences"); stat(st.avg, "words per sentence (average)"); stat(st.longest, "words in the longest sentence"); stat(st.paras, st.paras === 1 ? "paragraph" : "paragraphs"); stat(Object.keys(st.used).length, "different linking words"); stat(st.complex + " / " + st.sents, "complex sentences"); stat(st.passive, "passive forms");
+    b6.append(g);
+    const adv = [];
+    if (Object.keys(st.used).length) adv.push("Linkers used: " + Object.entries(st.used).map(([k, n]) => k + (n > 1 ? " ×" + n : "")).join(", ") + ".");
+    const rep = Object.entries(st.used).filter(([k, n]) => n >= 3); if (rep.length) adv.push("You repeat " + rep.map(x => "\u201c" + x[0] + "\u201d").join(", ") + ". Vary your linkers (however → nevertheless, because → since, also → moreover).");
+    if (st.sents >= 3 && st.avg < 11) adv.push("Your sentences are short (about " + st.avg + " words). Join some with because, although, which or while for a higher Grammatical Range score.");
+    if (st.longest > 40) adv.push("One sentence has " + st.longest + " words. Split very long sentences so they stay clear and accurate.");
+    if (st.sents >= 3 && st.complex / st.sents < 0.3 && ckMode !== "sp") adv.push("Only " + st.complex + " of " + st.sents + " sentences are complex. Band 7 needs a mix of simple and complex sentences.");
+    if (ckMode === "t2" && st.words >= 120 && st.paras < 4) adv.push("Task 2 usually has 4–5 paragraphs: introduction, 2–3 body paragraphs and a conclusion. Press Enter twice between paragraphs.");
+    if (ckMode === "t1" && st.words >= 80 && st.paras < 3) adv.push("Task 1 usually has 3–4 paragraphs: introduction, overview and 1–2 detail paragraphs.");
+    if (ckMode === "t1" && !/\b(overall|in general|it is clear that|it is evident that)\b/i.test(src) && st.words >= 60) adv.push("No overview found. Task 1 needs a sentence that starts with \u201cOverall,\u201d and gives the main trends.");
+    if (ckMode === "t2" && st.words >= 150 && !/\b(in conclusion|to conclude|to sum up|in summary)\b/i.test(src)) adv.push("No conclusion signal found. End with a paragraph that starts with \u201cIn conclusion,\u201d.");
+    if (ckMode === "t2" && st.passive === 0 && st.words >= 150) adv.push("No passive form found. One or two passives (\u201cshould be banned\u201d, \u201cis often argued\u201d) make an essay sound more academic.");
+    if (ckMode === "sp") adv.push(st.words < 25 ? "This answer is short. In Part 1 give 2–3 sentences: answer, reason, example." : st.words > 60 ? "Good length for Part 3. In Part 1 keep answers to 2–4 sentences." : "Good length for a Part 1 answer: answer, reason and example.");
+    if (adv.length) { const ul2 = el("ul", "ck-adv"); adv.forEach(a => ul2.append(el("li", null, a))); b6.append(ul2); }
+    ck.out.append(b6); }
   if (r.suggestions.length || r.notes.length) {
     const b4 = el("div", "ck-box"); b4.append(el("span", "lbl", "Style tips for a Band 7+ version"));
     const ol = el("ol", "ck-sugg");
@@ -175032,12 +175183,12 @@ function runCheck(scroll) {
   if (scroll) ck.out.scrollIntoView({ block: "nearest" });
 }
 ck.text.addEventListener("input", () => { updCount(); store.set("gram-ck-last", ck.text.value); clearTimeout(ckTimer); if (ck.live.checked) ckTimer = setTimeout(() => runCheck(false), 500); });
-ck.text.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runCheck(true); } });
+ck.text.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runCheck(true, true); } });
 ck.live.addEventListener("change", () => store.set("gram-ck-live", ck.live.checked ? "1" : "0"));
-ck.go.addEventListener("click", () => runCheck(true));
+ck.go.addEventListener("click", () => runCheck(true, true));
 document.querySelectorAll(".ck-try button").forEach(b => b.addEventListener("click", () => { ck.text.value = b.dataset.ex; updCount(); store.set("gram-ck-last", ck.text.value); runCheck(false); }));
 ck.clear.addEventListener("click", () => { ck.text.value = ""; updCount(); store.set("gram-ck-last", ""); ck.out.replaceChildren(); ck.status.textContent = ""; ck.text.focus(); });
-updCount(); if (ck.text.value.trim()) runCheck(false);
+updCount(); renderMist(); if (ck.text.value.trim()) runCheck(false);
 /* to top */
 const tt = document.getElementById("totop");
 addEventListener("scroll", () => tt.classList.toggle("show", scrollY > 800), { passive: true });
