@@ -12,4 +12,4 @@ This dictionary contains the academic vocabulary you need for a Band 7–8+ scor
 
 Folder: `grammar/`
 
-This grammar book folder holds the self-updating offline copy of the IELTS English Grammar Book (32 chapters, IELTS Parts and an offline grammar and spelling checker).
+This grammar book folder holds the self-updating offline copy of the IELTS English Grammar Book (20 chapters in a five-phase roadmap, IELTS Parts and an offline grammar and spelling checker).
